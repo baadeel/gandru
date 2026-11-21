@@ -27,9 +27,9 @@ Screens (from Maqueta B): Inicio, Servicio (template), Blog (list), Post (articl
 - [x] T2 — Inicio page from `b/Inicio.dc.html`. Route: delegated. Commit `f96a37f`.
 - [x] T3 — Servicio (`/servicios/[slug]`), Quién soy, Contacto (layout) pages. Route: delegated (run A; writer trigger: 2+ non-trivial files). Commit `6f87f2c`.
 - [x] T4 — Blog list + Post detail behind a `PostRepository` port with an in-memory adapter (static seed). Route: delegated (run A; writer trigger). Commit `3f64a12`.
-- [ ] T5 — Contact form: server action + validation, behind a `ContactMessageRepository` port (in-memory/log adapter). Route: delegated (run B).
-- [ ] T6 — Panel del blog UI (list/create/edit posts) against the port; no auth yet. Route: delegated (run B).
-- [ ] T7 — Legal pages (aviso legal, privacidad, cookies) placeholders + 404 + sitemap/robots/metadata. Route: delegated (run B).
+- [x] T5 — Contact form: server action + validation, behind a `ContactMessageRepository` port (in-memory adapter). Route: delegated (run B; writer trigger: 2+ non-trivial files). Commit `596adef`.
+- [x] T6 — Panel del blog UI (list/create/edit/delete posts) against the port; no auth, dev guard. Route: delegated (run B; writer trigger). Commit `fd58365`.
+- [x] T7 — Legal pages (aviso legal, privacidad, cookies) placeholders + 404 + sitemap/robots/metadata. Route: delegated (run B; writer trigger). Commit `2914d6b`.
 - [ ] T8 — Supabase (BLOCKED: user decision on project): schema + RLS migrations, `@supabase/ssr`, Supabase adapters for both ports, panel auth.
 
 ## Acceptance criteria
@@ -75,6 +75,25 @@ Screens (from Maqueta B): Inicio, Servicio (template), Blog (list), Post (articl
   published posts (draft excluded) with formatted dates.
 - Not checked: visual comparison in a browser at desktop/phone widths.
 
+## Verification evidence (T5–T7)
+- T5 RED: 12 validation + 3 use-case tests written first; missing module → 2 files failed, then throwing stubs →
+  `19 failed`. GREEN after implementing `validateContactMessage`, `submitContactMessage`, the in-memory adapter
+  (one fix: phone regex rejected "(+34) …") → 42 passed.
+- T6 RED: 3 `getById` tests → `3 failed`; GREEN → 45 passed. Then 26 tests for body-text parse/format,
+  `slugify`, `validatePostForm`, `savePost` against `export {}` stubs → `26 failed`; GREEN → 71 passed.
+- T7: static pages/metadata, no meaningful RED (structural checks + smoke).
+- Final: `bun run lint` pass; `bun run test` 9 files / 71 tests pass; `bun run build` pass (33 pages, Proxy).
+- Smoke (`next start`): `/`, `/contacto`, `/quien-soy`, `/blog`, `/blog/articulo-ayudas`, known service,
+  `/aviso-legal`, `/privacidad`, `/cookies`, `/sitemap.xml` (23 URLs), `/robots.txt` (`Disallow: /panel`) → 200;
+  `/servicios/no-existe`, `/servicios/%E0`, `/no-existe` → 404 with the custom not-found (header + footer);
+  `/panel`, `/panel/nuevo`, `/panel/seed-1` → 404 without the flag, 200 with `PANEL_DEV_ENABLED=true`
+  (`noindex, nofollow`, dev notice). No-JS contact post: invalid → field errors + `aria-invalid` + echoed
+  values; valid → "Mensaje enviado", log line holds only the id; honeypot → same answer, nothing stored.
+  No-JS panel: publish → 303 to `/panel/<id>?guardado=published`, post visible on `/blog`, `/` and its page;
+  duplicate slug → field error in the action state; delete → 303 `/panel?eliminado=1`, list count drops.
+- Not checked: browser visual comparison at desktop/phone widths; JS-path interactions (toolbar, confirm,
+  pending state) only by build/type checks.
+
 ## Native review (RDD)
 - Assess `54441b2..dca1b5a` (untracked excluded): risk `medium`, `review_due: slice_budget_reached` (41 paths, 2177 lines).
 - Preflight STATUS stopped at `collect: intended_untracked_selection_required` (untracked: `.atl/`, `AGENTS.md`);
@@ -114,5 +133,34 @@ Screens (from Maqueta B): Inicio, Servicio (template), Blog (list), Post (articl
   (T7). The header CTA does not get `aria-current` on `/contacto` (mockup marks it).
 - Vitest runs with `pool: "threads"`: Bun cannot run Vitest's default child-process pool.
 
+- T5–T7 decisions and deviations:
+  - Contact module `src/modules/contact/{domain,application,infrastructure,index.ts}`; validation is a pure
+    function (no zod: small rule set, Spanish messages). Required: name, phone (9–15 digits), message, privacy;
+    email optional (format checked); municipality optional; work type must be a listed option; honeypot
+    `website`. The action (`src/app/(site)/contacto/actions.ts`) logs only the generated id.
+  - Attachments input is rendered **disabled** with a bracketed note: no file storage yet and the default 1 MB
+    server action body limit would reject photos (next.config is outside the edit surface). Re-enable in T8.
+  - Public pages moved into a `(site)` route group so the panel has no site footer; root `not-found.tsx`
+    renders its own header and footer.
+  - Panel gate: `src/lib/panel-access.ts#isPanelEnabled` is the single switch; `src/proxy.ts` returns a real
+    404 for `/panel*` (pages and action POSTs) when disabled; pages also call `assertPanelEnabled()`
+    (`connection()` + `notFound()`); actions return `rejected`. Panel layout sets `instant = false`.
+  - Panel editor deviations from Panel.dc.html: plain-text block syntax instead of a rich editor; toolbar has
+    Apartado/Subapartado/Lista/Resumen/Imagen/Aviso (no Negrita/Cursiva/Enlace: blocks have no inline
+    formatting); "Estado" is read-only and set by "Guardar borrador"/"Publicar" (no "Programado"); cover
+    image is a select over `src/content/images.ts` (no uploads); "Servicio relacionado" omitted (no domain
+    field); sidebar lacks "Imágenes" and "Consultas recibidas"; "Vista previa" became "Ver en la web" for
+    published posts. Post gained optional `seoTitle`/`seoDescription`, used by the post page metadata.
+  - Panel without JS: saves and deletes work; validation errors are returned in the action payload but not
+    rendered into the HTML of the request-time panel pages (the contact page, static, does render them).
+  - Root title template is now `%s · Proyectos Rústicos`; `site.url` reads `NEXT_PUBLIC_SITE_URL`.
+  - Proxy 404 for unknown service slugs only. Blog slugs are not checked in Proxy: posts live in the
+    repository and the Next docs say Proxy must not rely on shared modules/globals. Unknown `/blog/*` stays
+    200 + `noindex`, and its not-found UI arrives via the RSC payload (not in the initial HTML).
+  - `.env.example` is matched by `.gitignore` (`.env*`) and was added with `git add -f`.
+- Open: required contact fields still to confirm with the client; legal content must come from a lawyer.
+
 ## Next step
-T5 — Contact form: server action + validation behind a `ContactMessageRepository` port.
+T8 — BLOCKED on the user's Supabase decision (project, auth). Then: schema + RLS, Supabase adapters for
+`PostRepository` and `ContactMessageRepository` (wired in `src/modules/*/index.ts`), Supabase Auth replacing
+`PANEL_DEV_ENABLED`, file storage for contact attachments and post images.
