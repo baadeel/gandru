@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Source_Sans_3 } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { site } from "@/content/site";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -15,6 +16,7 @@ const sourceSans = Source_Sans_3({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: { default: "Proyectos Rústicos", template: "%s | Proyectos Rústicos" },
   description:
     "Proyectos y legalizaciones para fincas en Tenerife: estudio previo, proyecto técnico y tramitación de licencias en suelo rústico.",
