@@ -25,8 +25,8 @@ Screens (from Maqueta B): Inicio, Servicio (template), Blog (list), Post (articl
 ## Tasks
 - [x] T1 — Scaffold Next.js (bun), design tokens from Sistema de color, fonts, shared layout (header/nav/footer). Route: delegated (writer trigger: 2+ non-trivial files). Commit `aef3ad5`.
 - [x] T2 — Inicio page from `b/Inicio.dc.html`. Route: delegated. Commit `f96a37f`.
-- [ ] T3 — Servicio (`/servicios/[slug]`), Quién soy, Contacto (layout) pages. Route: delegated (run A).
-- [ ] T4 — Blog list + Post detail behind a `PostRepository` port with an in-memory adapter (static seed). Route: delegated (run A).
+- [x] T3 — Servicio (`/servicios/[slug]`), Quién soy, Contacto (layout) pages. Route: delegated (run A; writer trigger: 2+ non-trivial files). Commit `6f87f2c`.
+- [x] T4 — Blog list + Post detail behind a `PostRepository` port with an in-memory adapter (static seed). Route: delegated (run A; writer trigger). Commit `3f64a12`.
 - [ ] T5 — Contact form: server action + validation, behind a `ContactMessageRepository` port (in-memory/log adapter). Route: delegated (run B).
 - [ ] T6 — Panel del blog UI (list/create/edit posts) against the port; no auth yet. Route: delegated (run B).
 - [ ] T7 — Legal pages (aviso legal, privacidad, cookies) placeholders + 404 + sitemap/robots/metadata. Route: delegated (run B).
@@ -38,7 +38,8 @@ Screens (from Maqueta B): Inicio, Servicio (template), Blog (list), Post (articl
 - Blog/contact/panel data flow through Supabase with RLS enabled.
 
 ## Checks
-- `bun run lint`, `bun run build` per task. No test runner yet (exception: static UI tasks have no meaningful RED; structural checks instead).
+- `bun run lint`, `bun run test` (Vitest, added in T4), `bun run build` per task. Static UI pages have no meaningful RED
+  (exception: structural checks + HTTP smoke instead); domain/adapter logic is test-first.
 
 ## Progress
 - Repo initialized, branch `feat/web-maqueta-b` (base commit 54441b2).
@@ -60,6 +61,20 @@ Screens (from Maqueta B): Inicio, Servicio (template), Blog (list), Post (articl
 - Smoke: `next start` → `/` HTTP 200, `lang="es"`, title "Proyectos Rústicos", 7 images, `/_next/image` 200 image/jpeg.
 - Not checked: visual comparison in a browser at desktop/phone widths.
 
+## Verification evidence (T3 + T4)
+- T3 test-first exception: static UI pages, no meaningful RED. Checks: lint pass, build pass; `next start` smoke →
+  `/contacto`, `/quien-soy`, `/servicios/{proyectos-y-legalizaciones,palmeras-y-arbolado}` 200; per-service `<title>`.
+- T4 RED: 15 repository tests written first against a stub adapter (methods throw) → `15 failed`. GREEN after implementing
+  `InMemoryPostRepository` → `15 passed`. `post.test.ts` (reading time, category guard) and `content/blog.test.ts`
+  (search-param parsing/`blogHref` round trip, date format) were written after their small implementations (no RED observed).
+- Final: `bun run lint` pass; `bun run test` 3 files / 23 tests pass; `bun run build` pass (25 pages; `/blog` and unknown
+  `[slug]`s partial prerender, known slugs static).
+- Smoke: `/blog` shows "Empieza aquí" + featured + 6 cards + pagination (2 pages); `?tema=Ayudas` → "Blog: Ayudas" with
+  category description, no editorial picks; `?q=zzz` → empty state; `?pagina=2` marks page 2 current; post page renders
+  summary/note blocks, related "Más sobre …", share links; draft slug → not-found UI with `noindex`; home lists 3 newest
+  published posts (draft excluded) with formatted dates.
+- Not checked: visual comparison in a browser at desktop/phone widths.
+
 ## Native review (RDD)
 - Assess `54441b2..dca1b5a` (untracked excluded): risk `medium`, `review_due: slice_budget_reached` (41 paths, 2177 lines).
 - Preflight STATUS stopped at `collect: intended_untracked_selection_required` (untracked: `.atl/`, `AGENTS.md`);
@@ -73,5 +88,31 @@ Screens (from Maqueta B): Inicio, Servicio (template), Blog (list), Post (articl
 - Credentials band markup in mockup is malformed (empty cells); rendered as two centered items.
 - Footer photo credit ("Fotos de ejemplo: Unsplash") shows on every page; mockup shows it only on Inicio.
 
+- T3/T4 decisions:
+  - `Service` gained `name` (breadcrumbs, link lists, contact select) and `detail` (hero, includes, situations, steps, FAQ,
+    requirements). Only "Proyectos y legalizaciones" has mockup copy; the other five use bracketed placeholders, their
+    `summary` as the includes note (Agroalimentaria: the mockup's blog category description), and a reused photo.
+  - Root metadata now uses a `%s | Proyectos Rústicos` title template and `metadataBase` = `site.url`.
+  - Blog module: `src/modules/blog/{domain/post.ts, domain/post-repository.ts, infrastructure/in-memory-post-repository.ts,
+    index.ts}`; `getPostRepository()` in `index.ts` is the single adapter switch. Seed in `src/content/posts.ts`.
+    Public reads (`listPublished`, `getBySlug`, `listRecent`) return published posts only, newest first;
+    `listPublished` also takes `query` (title/excerpt, case- and accent-insensitive) because the mockup has a search box.
+    `save` rejects a slug used by another post. No `getById` yet (T6 may need it for editing drafts).
+  - Post body = structured plain-text blocks (`summary`, `heading` 2/3, `paragraph`, `list`, `image`, `note`) rendered by
+    `PostBody` (no raw HTML). Reading time computed from the body at 200 wpm.
+  - Blog URL params: `?q=&tema=&pagina=` (GET `next/form`), page size 6. "Empieza aquí" and the featured article are
+    editorial slug picks in `src/content/blog.ts`, shown only on the unfiltered first page.
+- Mockup deviations: pagination shows the real page count (2 with the seed) instead of a fixed 1–3; home "Del blog" now
+  shows the 3 newest seed posts (images differ from the home mockup); seed dates are formatted real dates instead of
+  "[Fecha]"; contact hero uses `site.responseTime` ("[plazo]") instead of "[plazo habitual]"; contact select values are
+  service slugs; "Anterior" is a disabled span on page 1; avatar/author bio placeholders kept; new copy only for the blog
+  empty state ("No hay artículos que coincidan con tu búsqueda.") and "Enlace copiado".
+- Open for T5: required fields chosen as name, phone, message and privacy consent (email optional) — confirm with the
+  client. The form posts `multipart/form-data` with `method="post"` and no action yet.
+- Open: unknown `/servicios/*` and `/blog/*` slugs render the not-found UI with HTTP 200 + `noindex` (documented Cache
+  Components behavior once streaming has started; `dynamicParams` is unavailable). A proxy check could return a real 404
+  (T7). The header CTA does not get `aria-current` on `/contacto` (mockup marks it).
+- Vitest runs with `pool: "threads"`: Bun cannot run Vitest's default child-process pool.
+
 ## Next step
-T3 — Servicio, Quién soy, Contacto (static UI) pages.
+T5 — Contact form: server action + validation behind a `ContactMessageRepository` port.
