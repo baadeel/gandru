@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Source_Sans_3 } from "next/font/google";
-import { SiteFooter } from "@/components/layout/SiteFooter";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -33,7 +32,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Saltar al contenido
         </a>
         {children}
-        <SiteFooter />
       </body>
     </html>
   );

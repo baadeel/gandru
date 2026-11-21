@@ -1,4 +1,5 @@
-import { estimateReadingMinutes, type Post, type PostBlock, type PostCategory, type PostImage } from "@/modules/blog/domain/post";
+import { estimateReadingMinutes, type Post, type PostBlock, type PostCategory } from "@/modules/blog/domain/post";
+import { photos } from "./images";
 import { site } from "./site";
 
 /**
@@ -42,21 +43,7 @@ const placeholderBody: PostBlock[] = [
   paragraph("[Párrafo corto de cierre.]"),
 ];
 
-const images = {
-  bancales: { src: "/images/bancales-anaga.jpg", alt: "Bancales de Anaga sobre el océano" },
-  racimo: { src: "/images/racimo-platanos.jpg", alt: "Racimo de plátanos verdes" },
-  costaNorte: {
-    src: "/images/costa-norte-tenerife.jpg",
-    alt: "Vista aérea de parcelas con bancales en la costa norte de Tenerife",
-  },
-  plataneras: { src: "/images/plataneras-tierra-roja.jpg", alt: "Fila de plataneras sobre tierra roja" },
-  palmera: { src: "/images/palmera-valle-bancales.jpg", alt: "Palmera canaria en un valle con bancales" },
-  pitas: { src: "/images/paisaje-seco-pitas.jpg", alt: "Paisaje seco con pitas en el sur de Tenerife" },
-  vina: {
-    src: "/images/vina-picon-palmeras.jpg",
-    alt: "Viña joven sobre picón con palmeras canarias y una casa de campo",
-  },
-} satisfies Record<string, PostImage>;
+const images = photos;
 
 type SeedInput = Pick<Post, "slug" | "category" | "coverImage" | "publishedAt"> &
   Partial<Pick<Post, "title" | "excerpt" | "status">>;

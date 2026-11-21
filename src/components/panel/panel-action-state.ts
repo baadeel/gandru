@@ -1,0 +1,32 @@
+import type { PostFormErrors } from "@/modules/blog";
+
+/** Editor values, as typed (also the defaults when editing a post). */
+export type PostEditorValues = {
+  title: string;
+  slug: string;
+  excerpt: string;
+  body: string;
+  category: string;
+  publishedOn: string;
+  coverImageSrc: string;
+  coverImageAlt: string;
+  seoTitle: string;
+  seoDescription: string;
+};
+
+export type PostEditorState = {
+  /** `rejected`: the panel is disabled. `not_found`: the post was deleted meanwhile. */
+  status: "idle" | "invalid" | "error" | "rejected" | "not_found";
+  /** Increments on every submission; remounts the fields with the echoed values. */
+  attempt: number;
+  fieldErrors?: PostFormErrors;
+  values?: PostEditorValues;
+};
+
+export const initialPostEditorState: PostEditorState = { status: "idle", attempt: 0 };
+
+export type PostEditorAction = (state: PostEditorState, formData: FormData) => Promise<PostEditorState>;
+
+export type DeletePostState = { status: "idle" | "rejected" | "error" };
+
+export type DeletePostAction = (state: DeletePostState, formData: FormData) => Promise<DeletePostState>;

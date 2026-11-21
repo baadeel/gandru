@@ -112,6 +112,30 @@ describe("InMemoryPostRepository", () => {
     });
   });
 
+  describe("getById", () => {
+    it("returns a post whatever its status", async () => {
+      const repository = new InMemoryPostRepository(seed);
+
+      expect((await repository.getById("4"))?.status).toBe("draft");
+      expect((await repository.getById("2"))?.slug).toBe("post-2");
+    });
+
+    it("returns null for an unknown id", async () => {
+      const repository = new InMemoryPostRepository(seed);
+
+      expect(await repository.getById("missing")).toBeNull();
+    });
+
+    it("returns a copy", async () => {
+      const repository = new InMemoryPostRepository(seed);
+
+      const post = await repository.getById("2");
+      post!.title = "Cambiado";
+
+      expect((await repository.getById("2"))?.title).toBe("Legalizar un almacén");
+    });
+  });
+
   describe("admin operations", () => {
     it("listAll includes drafts, newest first", async () => {
       const repository = new InMemoryPostRepository(seed);

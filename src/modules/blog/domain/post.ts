@@ -43,6 +43,10 @@ export type Post = {
   publishedAt: string;
   readingMinutes: number;
   status: PostStatus;
+  /** Search result title ("Título en Google"); defaults to `title`. */
+  seoTitle?: string;
+  /** Search result description; defaults to `excerpt`. */
+  seoDescription?: string;
 };
 
 const WORDS_PER_MINUTE = 200;

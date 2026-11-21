@@ -28,8 +28,8 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
     return {};
   }
   return {
-    title: post.title,
-    description: post.excerpt,
+    title: post.seoTitle ?? post.title,
+    description: post.seoDescription ?? post.excerpt,
     openGraph: { type: "article", publishedTime: post.publishedAt, images: [post.coverImage.src] },
   };
 }

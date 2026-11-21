@@ -64,6 +64,11 @@ export class InMemoryPostRepository implements PostRepository {
     return structuredClone(this.published().slice(0, Math.max(0, limit)));
   }
 
+  async getById(id: string): Promise<Post | null> {
+    const post = this.posts.find((item) => item.id === id);
+    return post ? structuredClone(post) : null;
+  }
+
   async listAll(): Promise<Post[]> {
     return structuredClone([...this.posts].sort(newestFirst));
   }

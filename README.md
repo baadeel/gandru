@@ -14,15 +14,39 @@ Website for proyectosrusticos.com, built from the "Maqueta B — Colores de Cana
 bun install
 bun run dev    # http://localhost:3000
 bun run lint
+bun run test   # Vitest
 bun run build
 ```
 
 ## Structure
 
-- `src/app/` — routes
+- `src/app/(site)/` — public routes (shared footer); `src/app/panel/` — blog panel
+- `src/modules/` — hexagonal modules (`blog`, `contact`): domain types and ports, use cases, in-memory
+  adapters, and an `index.ts` composition point that picks the adapter
 - `src/components/layout/` — site header, mobile menu, footer
 - `src/components/home/` — sections of the home page
 - `src/components/ui/` — reusable atoms
 - `src/content/` — typed static content (placeholders until the database exists)
 - `public/images/` — example photos (Unsplash) from the design
 - `odd/tasks/` — feature tracking documents
+
+## Blog panel (development only)
+
+`/panel` lists every post (drafts included) and creates, edits and deletes them. It has **no authentication
+yet**, so it is disabled unless the server runs with `PANEL_DEV_ENABLED=true`:
+
+```bash
+PANEL_DEV_ENABLED=true bun run dev
+```
+
+- When the variable is not exactly `true`, `src/proxy.ts` answers every `/panel` request (pages and server
+  actions) with an HTTP 404, the pages call `assertPanelEnabled()` (`src/lib/panel-guard.ts`) and the server
+  actions return a rejected result. Never set it in production.
+- Panel pages are `noindex` and `robots.txt` disallows `/panel`.
+- Data lives in memory (`InMemoryPostRepository`): changes are lost when the server process restarts.
+- **T8 replaces this switch with Supabase Auth** and the in-memory adapters with Supabase ones, wired in
+  `src/modules/*/index.ts`.
+
+The post body uses a plain-text syntax (`## Apartado`, `### Subapartado`, `- lista`, `+ resumen`,
+`![descripción](/images/foto.jpg) pie`, `! Título: aviso`), parsed into structured blocks
+(`src/modules/blog/domain/post-body-text.ts`); stored content is never rendered as raw HTML.

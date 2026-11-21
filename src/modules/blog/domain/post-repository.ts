@@ -23,13 +23,15 @@ export type PostPage = {
 /**
  * Port for blog post storage. Public reads (`listPublished`, `getBySlug`,
  * `listRecent`) only ever return published posts, newest first.
- * `listAll`, `save` and `delete` serve the future admin panel.
+ * `getById`, `listAll`, `save` and `delete` serve the blog panel.
  */
 export interface PostRepository {
   listPublished(query?: ListPublishedQuery): Promise<PostPage>;
   /** The published post with this slug, or `null`. */
   getBySlug(slug: string): Promise<Post | null>;
   listRecent(limit: number): Promise<Post[]>;
+  /** The post with this id whatever its status, or `null`. */
+  getById(id: string): Promise<Post | null>;
   /** Every post, drafts included, newest first. */
   listAll(): Promise<Post[]>;
   /** Inserts or replaces the post with the same id. Rejects a slug used by another post. */
