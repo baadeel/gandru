@@ -14,11 +14,21 @@ const sourceSans = Source_Sans_3({
   subsets: ["latin"],
 });
 
+const description =
+  "Proyectos y legalizaciones para fincas en Tenerife: estudio previo, proyecto técnico y tramitación de licencias en suelo rústico.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "Proyectos Rústicos", template: "%s | Proyectos Rústicos" },
-  description:
-    "Proyectos y legalizaciones para fincas en Tenerife: estudio previo, proyecto técnico y tramitación de licencias en suelo rústico.",
+  title: { default: site.name, template: `%s · ${site.name}` },
+  description,
+  openGraph: {
+    type: "website",
+    locale: "es_ES",
+    siteName: site.name,
+    title: site.name,
+    description,
+    images: [{ url: "/images/costa-norte-tenerife.jpg", alt: "Parcelas con bancales en la costa norte de Tenerife" }],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

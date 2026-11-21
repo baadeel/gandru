@@ -4,7 +4,8 @@
  */
 export const site = {
   name: "Proyectos Rústicos",
-  url: "https://proyectosrusticos.com",
+  /** Public origin (no trailing slash): `NEXT_PUBLIC_SITE_URL` or the production domain. */
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://proyectosrusticos.com").replace(/\/+$/, ""),
   tagline: "Ingeniería agrícola en Tenerife",
   engineerName: "[Nombre]",
   engineerRole: "Ingeniero Agrícola",

@@ -18,6 +18,19 @@ bun run test   # Vitest
 bun run build
 ```
 
+## Environment
+
+Copy `.env.example` to `.env.local`:
+
+- `NEXT_PUBLIC_SITE_URL` — public origin for `metadataBase`, sitemap and robots (inlined at build time;
+  defaults to `https://proyectosrusticos.com`).
+- `PANEL_DEV_ENABLED` — `true` enables the dev-only blog panel (see below).
+
+## Legal pages
+
+`/aviso-legal`, `/privacidad` and `/cookies` only contain the usual section headings with bracketed
+placeholders (`src/content/legal.ts`). **A lawyer must supply the content before launch.**
+
 ## Structure
 
 - `src/app/(site)/` — public routes (shared footer); `src/app/panel/` — blog panel
