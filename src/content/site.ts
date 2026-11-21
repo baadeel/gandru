@@ -4,10 +4,27 @@
  */
 export const site = {
   name: "Proyectos Rústicos",
+  url: "https://proyectosrusticos.com",
   tagline: "Ingeniería agrícola en Tenerife",
+  engineerName: "[Nombre]",
+  engineerRole: "Ingeniero Agrícola",
   licenseNumber: "[—]",
   phone: "[Teléfono]",
   email: "[Email]",
+  hours: "[Horario de atención]",
   studyPrice: "[precio]",
   responseTime: "[plazo]",
 } as const;
+
+/** Digits (and a leading +) of the phone number, for `tel:` and WhatsApp links. */
+function phoneDigits(): string {
+  return site.phone.replace(/[^\d+]/g, "");
+}
+
+export function phoneHref(): string {
+  return `tel:${phoneDigits()}`;
+}
+
+export function whatsappHref(): string {
+  return `https://wa.me/${phoneDigits().replace("+", "")}`;
+}

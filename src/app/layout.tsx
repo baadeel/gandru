@@ -15,7 +15,7 @@ const sourceSans = Source_Sans_3({
 });
 
 export const metadata: Metadata = {
-  title: "Proyectos Rústicos",
+  title: { default: "Proyectos Rústicos", template: "%s | Proyectos Rústicos" },
   description:
     "Proyectos y legalizaciones para fincas en Tenerife: estudio previo, proyecto técnico y tramitación de licencias en suelo rústico.",
 };
