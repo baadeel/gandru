@@ -4,6 +4,7 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { PhotoBackdrop } from "@/components/ui/PhotoBackdrop";
 import { site } from "@/content/site";
+import { sendContactMessage } from "./actions";
 
 export const metadata: Metadata = {
   title: "Pedir estudio previo",
@@ -33,7 +34,7 @@ export default function ContactPage() {
           </div>
         </section>
         <div className="site-container flex flex-wrap gap-16 pt-16 pb-20 md:pt-20 md:pb-24">
-          <ContactForm />
+          <ContactForm action={sendContactMessage} />
           <ContactAside />
         </div>
       </main>
