@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens from "Maqueta B: sistema de color" (Colores de Canarias, Tenerife).
+ * The default Tailwind palette is reset so components can only use these semantic colors.
+ */
+@theme {
+  --color-*: initial;
+
+  /* Primary action: toba roja */
+  --color-brand: #a65a3a;
+  --color-brand-hover: #8a4a2f;
+  --color-brand-active: #733d27;
+
+  /* Accent: toba oscura (links, highlighted headings, active nav) */
+  --color-accent: #8a4a2f;
+  --color-accent-hover: #733d27;
+  --color-accent-soft: #f4e7e0;
+
+  /* Surfaces: cal, jable, picón */
+  --color-surface: #ffffff;
+  --color-surface-sand: #ede4d0;
+  --color-surface-dark: #23211f;
+
+  /* Text */
+  --color-ink: #23211f;
+  --color-ink-muted: #4a4642;
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: #e6e1d8;
+
+  /* Disabled state */
+  --color-disabled: #d9d3c7;
+  --color-disabled-ink: #6e6a64;
+
+  /* Borders */
+  --color-border: #d8cdb4;
+  --color-border-field: #8a847b;
+
+  /* Feedback */
+  --color-error: #b3261e;
+  --color-success: #1d5b34;
+
+  /* Type scale (px values from the mockup) */
+  --text-caption: 0.8125rem; /* 13px */
+  --text-meta: 0.9375rem; /* 15px */
+  --text-body: 1.0625rem; /* 17px */
+  --text-lead: 1.1875rem; /* 19px */
+  --text-intro: 1.3125rem; /* 21px */
+  --text-section: clamp(2.125rem, 4vw, 3rem); /* 34px → 48px */
+  --text-hero: clamp(2.625rem, 6vw, 5.25rem); /* 42px → 84px */
+
+  --radius-card: 10px;
+}
+
+@theme inline {
+  --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Centered page column: 1240px max width with side gutters. */
+@utility site-container {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 20px;
+
+  @media (width >= 40rem) {
+    padding-inline: 32px;
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+
+  a {
+    color: var(--color-accent);
+    text-decoration-line: underline;
+    text-underline-offset: 4px;
+  }
+
+  a:hover {
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* Dark bands (picón, photos with overlay) use a white focus ring. */
+  .on-dark :focus-visible {
+    outline-color: var(--color-on-dark);
+  }
+}
