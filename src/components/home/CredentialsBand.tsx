@@ -5,10 +5,10 @@ import { site } from "@/content/site";
  * feasibility study before any investment, not on years of experience.
  */
 const credentials = [
-  { term: "Respuesta rápida", detail: `Te respondo en ${site.responseTime}` },
-  { term: "Estudio previo", detail: "Sabes si es viable antes de invertir" },
   { term: "Colegiado", detail: `Ingeniero Agrícola nº ${site.licenseNumber}` },
   { term: "Ámbito", detail: "Toda la isla de Tenerife" },
+  { term: "Respuesta rápida", detail: `Te respondo en ${site.responseTime}` },
+  { term: "Estudio previo", detail: "Sabes si es viable antes de invertir" },
 ];
 
 export function CredentialsBand() {
