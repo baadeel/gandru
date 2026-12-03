@@ -14,6 +14,19 @@ const inputClass =
   "min-h-12 w-full rounded-md border border-border-field bg-surface px-3.5 text-base font-normal text-ink aria-invalid:border-error";
 const errorClass = "text-meta text-error";
 
+/** Visible required marker; the `required` attribute carries the meaning for assistive tech. */
+function RequiredMark() {
+  return (
+    <span aria-hidden="true" className="ml-1 text-accent">
+      *
+    </span>
+  );
+}
+
+function OptionalMark() {
+  return <span className="ml-1.5 font-normal text-ink-muted">(opcional)</span>;
+}
+
 type ContactFormProps = {
   /** Server action that validates and stores the request. */
   action: ContactFormAction;
@@ -85,8 +98,11 @@ export function ContactForm({ action }: ContactFormProps) {
       // Remount after each attempt so the fields show the echoed values.
       key={state.attempt}
       action={formAction}
-      className="relative grid min-w-0 flex-[999_1_560px] grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] content-start gap-[22px]"
+      className="relative grid min-w-0 flex-[999_1_560px] grid-cols-1 content-start gap-[22px] sm:grid-cols-2"
     >
+      <p className="col-span-full text-meta text-ink-muted">
+        <span className="text-accent">*</span> Obligatorio
+      </p>
       {state.status === "invalid" && (
         <p role="alert" className="col-span-full rounded-md border border-error bg-surface p-4 font-semibold text-error">
           Revisa los campos marcados para poder enviar la consulta.
@@ -101,6 +117,7 @@ export function ContactForm({ action }: ContactFormProps) {
       <div className={fieldClass}>
         <label htmlFor="contacto-name" className={labelClass}>
           Nombre
+          <RequiredMark />
         </label>
         <input
           {...describe(state, "name")}
@@ -116,6 +133,7 @@ export function ContactForm({ action }: ContactFormProps) {
       <div className={fieldClass}>
         <label htmlFor="contacto-phone" className={labelClass}>
           Teléfono
+          <RequiredMark />
         </label>
         <input
           {...describe(state, "phone")}
@@ -131,6 +149,7 @@ export function ContactForm({ action }: ContactFormProps) {
       <div className={fieldClass}>
         <label htmlFor="contacto-email" className={labelClass}>
           Email
+          <OptionalMark />
         </label>
         <input
           {...describe(state, "email")}
@@ -145,13 +164,14 @@ export function ContactForm({ action }: ContactFormProps) {
       <div className={fieldClass}>
         <label htmlFor="contacto-municipality" className={labelClass}>
           Municipio de la finca
+          <OptionalMark />
         </label>
         <input
           {...describe(state, "municipality")}
           className={inputClass}
           type="text"
           maxLength={CONTACT_LIMITS.municipality}
-          placeholder="Ej.: La Orotava, Güímar, Granadilla"
+          placeholder="Ej.: La Orotava o Güímar"
           defaultValue={values?.municipality}
         />
         <FieldError state={state} field="municipality" />
@@ -159,6 +179,7 @@ export function ContactForm({ action }: ContactFormProps) {
       <div className={cn(fieldClass, "col-span-full")}>
         <label htmlFor="contacto-workType" className={labelClass}>
           Tipo de trabajo
+          <RequiredMark />
         </label>
         <select
           {...describe(state, "workType")}
@@ -177,6 +198,7 @@ export function ContactForm({ action }: ContactFormProps) {
       <div className={cn(fieldClass, "col-span-full")}>
         <label htmlFor="contacto-message" className={labelClass}>
           Qué necesitas
+          <RequiredMark />
         </label>
         <textarea
           {...describe(state, "message")}
@@ -205,6 +227,7 @@ export function ContactForm({ action }: ContactFormProps) {
           />
           <label htmlFor="contacto-privacyAccepted">
             He leído y acepto la <Link href="/privacidad">política de privacidad</Link>
+            <RequiredMark />
           </label>
         </div>
         <FieldError state={state} field="privacyAccepted" />
