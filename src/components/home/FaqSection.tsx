@@ -10,14 +10,14 @@ const faqs = [
 
 export function FaqSection() {
   return (
-    <section aria-labelledby="faq-titulo" className="bg-surface-sand">
+    <section aria-labelledby="faq-titulo">
       <div className="site-container flex flex-wrap gap-14 py-20 md:py-28">
         <SectionHeading id="faq-titulo" className="min-w-0 flex-[1_1_300px]">
           Preguntas frecuentes
         </SectionHeading>
         <div className="flex min-w-0 flex-[2_1_560px] flex-col gap-3">
           {faqs.map((faq) => (
-            <FaqItem key={faq.question} {...faq} className="bg-surface" questionClassName="text-xl" />
+            <FaqItem key={faq.question} {...faq} className="bg-surface-sand" questionClassName="text-xl" />
           ))}
         </div>
       </div>

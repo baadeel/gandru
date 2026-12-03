@@ -76,35 +76,35 @@ const requirements = [
 
 export function ProcessSection() {
   return (
-    <section id="proceso" aria-labelledby="proceso-titulo">
+    <section id="proceso" aria-labelledby="proceso-titulo" className="on-dark bg-surface-dark text-on-dark">
       <div className="site-container flex flex-col gap-12 py-20 md:py-28">
         <SectionHeading id="proceso-titulo">Cómo trabajo</SectionHeading>
         <ol className="grid grid-cols-1 gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, index) => (
-            <li key={step.title} className="flex flex-col gap-2">
-              <span className="font-display text-[52px] leading-none font-extrabold text-accent">
+            <li key={step.title} className="flex flex-col gap-2 border-t border-on-dark/15 pt-5">
+              <span className="font-display text-[52px] leading-none font-extrabold text-accent-on-dark">
                 {index + 1}
               </span>
               <strong className="font-display text-[21px]">{step.title}</strong>
-              <span className="leading-[1.55]">{step.description}</span>
-              <span className="text-ink-muted">{step.duration}</span>
+              <span className="leading-[1.55] text-on-dark-muted">{step.description}</span>
+              <span className="text-meta font-semibold text-on-dark-muted">{step.duration}</span>
             </li>
           ))}
         </ol>
 
         <aside
           aria-labelledby="proceso-requisitos-titulo"
-          className="flex flex-col gap-6 rounded-card bg-surface-sand p-6 sm:p-8"
+          className="flex flex-col gap-6 rounded-card border border-on-dark/15 bg-on-dark/5 p-6 sm:p-8"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
             <h3 id="proceso-requisitos-titulo" className="text-2xl font-extrabold">
               Qué necesito de ti
             </h3>
-            <span className="leading-normal text-ink-muted">Si te falta algo, lo pedimos juntos.</span>
+            <span className="leading-normal text-on-dark-muted">Si te falta algo, lo pedimos juntos.</span>
           </div>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {requirements.map((item) => (
-              <li key={item.label} className="flex items-center gap-3 rounded-lg bg-surface p-4 leading-snug">
+              <li key={item.label} className="flex items-center gap-3 rounded-lg bg-surface p-4 leading-snug text-ink">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
                   {item.icon}
                 </span>

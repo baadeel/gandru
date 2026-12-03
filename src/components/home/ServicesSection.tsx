@@ -29,7 +29,13 @@ function ServiceCard({ service, className }: { service: Service; className?: str
   return (
     <Link
       href={serviceHref(service.slug)}
-      className={cn("flex flex-col gap-2.5 rounded-card bg-surface-sand p-7 text-ink no-underline", className)}
+      className={cn(
+        "flex flex-col gap-2.5 rounded-card border border-border bg-surface p-7 text-ink no-underline",
+        "transition-[border-color,box-shadow] duration-200 ease-out motion-reduce:transition-none",
+        // Tailwind's `hover:` only applies under `@media (hover: hover)`, so touch screens keep the resting card.
+        "hover:border-accent/50 hover:text-ink hover:shadow-[0_12px_28px_-18px_rgb(0_0_0/0.35)]",
+        className,
+      )}
     >
       <strong className="font-display text-2xl font-bold text-accent">{service.title}</strong>
       {service.summary && <span className="leading-[1.55]">{service.summary}</span>}

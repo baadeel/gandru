@@ -14,6 +14,7 @@ export default function HomePage() {
     <>
       <SiteHeader variant="overlay" />
       <main id="contenido" className="flex-1">
+        {/* Section backgrounds alternate: dark hero → sand → surface → sand → dark → sand → surface → photo. */}
         <HomeHero />
         <CredentialsBand />
         <ServicesSection />
