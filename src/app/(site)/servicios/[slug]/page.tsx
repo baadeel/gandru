@@ -32,7 +32,7 @@ export default async function ServicePage({ params }: PageProps<"/servicios/[slu
 
   return (
     <>
-      <SiteHeader variant="solid" activeKey="servicios" />
+      <SiteHeader variant="solid" activeKey="servicios" activeServiceSlug={slug} />
       <main id="contenido" className="flex-1">
         <ServiceHero service={service} />
         <div className="site-container flex flex-wrap gap-16 py-20 md:py-28">
