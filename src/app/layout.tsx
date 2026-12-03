@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Source_Sans_3 } from "next/font/google";
 import { site } from "@/content/site";
 import "./globals.css";
@@ -29,6 +29,13 @@ export const metadata: Metadata = {
     description,
     images: [{ url: "/images/costa-norte-tenerife.jpg", alt: "Parcelas con bancales en la costa norte de Tenerife" }],
   },
+};
+
+/** `viewport-fit=cover` lets `env(safe-area-inset-*)` paddings clear the notch and home indicator. */
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
