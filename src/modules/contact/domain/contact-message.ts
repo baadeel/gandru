@@ -27,7 +27,13 @@ export type ContactMessageInput = {
 
 export type ContactField = "name" | "phone" | "email" | "municipality" | "workType" | "message" | "privacyAccepted";
 
-export type ContactFieldErrors = Partial<Record<ContactField, string>>;
+/**
+ * Why a field was rejected. Codes, not messages: the domain stays language-agnostic and the
+ * delivery edge (the server action) turns each code into copy in the visitor's language.
+ */
+export type ContactErrorCode = "required" | "invalid" | "too_long" | "not_offered";
+
+export type ContactFieldErrors = Partial<Record<ContactField, ContactErrorCode>>;
 
 export type ValidContactMessage = Omit<ContactMessage, "id" | "receivedAt">;
 
@@ -55,26 +61,22 @@ function clean(value: string | undefined): string {
   return (value ?? "").trim();
 }
 
-function phoneError(phone: string): string | undefined {
+function phoneError(phone: string): ContactErrorCode | undefined {
   if (!phone) {
-    return "Escribe un teléfono para poder llamarte.";
+    return "required";
   }
   const digits = phone.replace(/\D/g, "").length;
   if (phone.length > CONTACT_LIMITS.phone || !PHONE_CHARACTERS.test(phone) || phone.split("+").length > 2 || digits < PHONE_MIN_DIGITS || digits > PHONE_MAX_DIGITS) {
-    return "Escribe un teléfono válido, con al menos 9 cifras.";
+    return "invalid";
   }
   return undefined;
 }
 
-function emailError(email: string): string | undefined {
+function emailError(email: string): ContactErrorCode | undefined {
   if (email && (email.length > CONTACT_LIMITS.email || !EMAIL_FORMAT.test(email))) {
-    return "Escribe un email válido o deja el campo vacío.";
+    return "invalid";
   }
   return undefined;
-}
-
-function tooLong(limit: number): string {
-  return `Usa como máximo ${limit} caracteres.`;
 }
 
 /**
@@ -98,9 +100,9 @@ export function validateContactMessage(
   const fieldErrors: ContactFieldErrors = {};
 
   if (!name) {
-    fieldErrors.name = "Escribe tu nombre.";
+    fieldErrors.name = "required";
   } else if (name.length > CONTACT_LIMITS.name) {
-    fieldErrors.name = tooLong(CONTACT_LIMITS.name);
+    fieldErrors.name = "too_long";
   }
 
   const phoneProblem = phoneError(phone);
@@ -114,21 +116,21 @@ export function validateContactMessage(
   }
 
   if (municipality.length > CONTACT_LIMITS.municipality) {
-    fieldErrors.municipality = tooLong(CONTACT_LIMITS.municipality);
+    fieldErrors.municipality = "too_long";
   }
 
   if (!options.workTypes.includes(workType)) {
-    fieldErrors.workType = "Elige un tipo de trabajo de la lista.";
+    fieldErrors.workType = "not_offered";
   }
 
   if (!message) {
-    fieldErrors.message = "Cuéntame qué necesitas.";
+    fieldErrors.message = "required";
   } else if (message.length > CONTACT_LIMITS.message) {
-    fieldErrors.message = tooLong(CONTACT_LIMITS.message);
+    fieldErrors.message = "too_long";
   }
 
   if (!input.privacyAccepted) {
-    fieldErrors.privacyAccepted = "Tienes que aceptar la política de privacidad para enviar el formulario.";
+    fieldErrors.privacyAccepted = "required";
   }
 
   if (Object.keys(fieldErrors).length > 0) {

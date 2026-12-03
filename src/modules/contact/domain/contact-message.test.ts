@@ -97,4 +97,23 @@ describe("validateContactMessage", () => {
   it("flags a filled honeypot as spam without field errors", () => {
     expect(validateContactMessage(input({ website: "https://spam.example" }), { workTypes })).toEqual({ kind: "spam" });
   });
+
+  it("returns locale-agnostic error codes instead of messages", () => {
+    const result = validateContactMessage(
+      input({ name: "", phone: "12", email: "ana@", workType: "otra-cosa", message: "c".repeat(CONTACT_LIMITS.message + 1), privacyAccepted: undefined }),
+      { workTypes },
+    );
+
+    expect(result).toEqual({
+      kind: "invalid",
+      fieldErrors: {
+        name: "required",
+        phone: "invalid",
+        email: "invalid",
+        workType: "not_offered",
+        message: "too_long",
+        privacyAccepted: "required",
+      },
+    });
+  });
 });
