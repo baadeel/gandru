@@ -16,6 +16,15 @@ export function isPostCategory(value: unknown): value is PostCategory {
 
 export type PostStatus = "draft" | "published";
 
+/** Languages a post can be written in, in the order translations are listed. */
+export const POST_LOCALES = ["es", "en"] as const;
+
+export type PostLocale = (typeof POST_LOCALES)[number];
+
+export function isPostLocale(value: unknown): value is PostLocale {
+  return typeof value === "string" && (POST_LOCALES as readonly string[]).includes(value);
+}
+
 export type PostImage = { src: string; alt: string };
 
 /**
@@ -32,7 +41,12 @@ export type PostBlock =
 
 export type Post = {
   id: string;
+  /** Unique per locale: the same slug may exist in another language. */
   slug: string;
+  /** Language the post is written in; it is listed only on that language's blog. */
+  locale: PostLocale;
+  /** Shared by posts that are translations of each other (at most one per locale). */
+  translationKey: string;
   title: string;
   excerpt: string;
   body: PostBlock[];

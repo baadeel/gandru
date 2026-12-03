@@ -1,4 +1,12 @@
-import { isPostCategory, type PostBlock, type PostCategory, type PostImage, type PostStatus } from "../domain/post";
+import {
+  isPostCategory,
+  isPostLocale,
+  type PostBlock,
+  type PostCategory,
+  type PostImage,
+  type PostLocale,
+  type PostStatus,
+} from "../domain/post";
 import { parsePostBody } from "../domain/post-body-text";
 import { SLUG_MAX_LENGTH, slugify } from "../domain/slug";
 
@@ -18,6 +26,10 @@ export type PostFormInput = {
   coverImageAlt?: string;
   seoTitle?: string;
   seoDescription?: string;
+  /** Language of the post ("es" or "en"). */
+  locale?: string;
+  /** Id of a post in the other language that this post translates; empty for none. */
+  translationOf?: string;
   /** Which button was pressed: "publish" publishes, anything else saves a draft. */
   intent?: string;
 };
@@ -32,7 +44,9 @@ export type PostFormField =
   | "coverImageSrc"
   | "coverImageAlt"
   | "seoTitle"
-  | "seoDescription";
+  | "seoDescription"
+  | "locale"
+  | "translationOf";
 
 export type PostFormErrors = Partial<Record<PostFormField, string>>;
 
@@ -46,6 +60,7 @@ export type ValidPostForm = {
   coverImage: PostImage;
   seoTitle?: string;
   seoDescription?: string;
+  locale: PostLocale;
   status: PostStatus;
 };
 
@@ -106,7 +121,7 @@ function bodyError(text: string, blocks: PostBlock[], imageSources: readonly str
   return undefined;
 }
 
-/** Validates the panel editor form. Pure: slug uniqueness is checked by `savePost`. */
+/** Validates the panel editor form. Pure: slug uniqueness and translation links are checked by `savePost`. */
 export function validatePostForm(input: PostFormInput, options: PostFormOptions): PostFormValidation {
   const title = clean(input.title);
   const excerpt = clean(input.excerpt);
@@ -118,7 +133,8 @@ export function validatePostForm(input: PostFormInput, options: PostFormOptions)
   const coverImageAlt = clean(input.coverImageAlt);
   const seoTitle = clean(input.seoTitle);
   const seoDescription = clean(input.seoDescription);
-  const slug = slugify(clean(input.slug).replace(/^\/?blog\//, "") || title);
+  const locale = clean(input.locale);
+  const slug = slugify(clean(input.slug).replace(/^\/?(?:(?:es|en)\/)?blog\//, "") || title);
   const fieldErrors: PostFormErrors = {};
 
   if (!title) {
@@ -167,7 +183,11 @@ export function validatePostForm(input: PostFormInput, options: PostFormOptions)
     fieldErrors.seoDescription = tooLong(POST_FORM_LIMITS.seoDescription);
   }
 
-  if (Object.keys(fieldErrors).length > 0 || !isPostCategory(category)) {
+  if (!isPostLocale(locale)) {
+    fieldErrors.locale = "Elige el idioma del artículo.";
+  }
+
+  if (Object.keys(fieldErrors).length > 0 || !isPostCategory(category) || !isPostLocale(locale)) {
     return { kind: "invalid", fieldErrors };
   }
 
@@ -183,6 +203,7 @@ export function validatePostForm(input: PostFormInput, options: PostFormOptions)
       coverImage: { src: coverImageSrc, alt: coverImageAlt },
       ...(seoTitle && { seoTitle }),
       ...(seoDescription && { seoDescription }),
+      locale,
       status: input.intent === "publish" ? "published" : "draft",
     },
   };

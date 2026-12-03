@@ -5,6 +5,8 @@ import { InMemoryPostRepository } from "./in-memory-post-repository";
 function makePost(overrides: Partial<Post> & Pick<Post, "id">): Post {
   return {
     slug: `post-${overrides.id}`,
+    locale: "es",
+    translationKey: `key-${overrides.id}`,
     title: `Post ${overrides.id}`,
     excerpt: "Entradilla",
     body: [{ type: "paragraph", text: "Texto" }],
@@ -33,7 +35,7 @@ describe("InMemoryPostRepository", () => {
     it("returns only published posts, newest first", async () => {
       const repository = new InMemoryPostRepository(seed);
 
-      const result = await repository.listPublished();
+      const result = await repository.listPublished({ locale: "es" });
 
       expect(ids(result.items)).toEqual(["2", "3", "5", "1"]);
       expect(result.totalItems).toBe(4);
@@ -42,7 +44,7 @@ describe("InMemoryPostRepository", () => {
     it("filters by category", async () => {
       const repository = new InMemoryPostRepository(seed);
 
-      const result = await repository.listPublished({ category: "Legalizaciones" });
+      const result = await repository.listPublished({ locale: "es", category: "Legalizaciones" });
 
       expect(ids(result.items)).toEqual(["2", "5"]);
       expect(result.totalItems).toBe(2);
@@ -51,15 +53,15 @@ describe("InMemoryPostRepository", () => {
     it("filters by text in title or excerpt, ignoring case and accents", async () => {
       const repository = new InMemoryPostRepository(seed);
 
-      expect(ids((await repository.listPublished({ query: "ALMACEN" })).items)).toEqual(["2"]);
-      expect(ids((await repository.listPublished({ query: "nave agricola" })).items)).toEqual(["5"]);
+      expect(ids((await repository.listPublished({ locale: "es", query: "ALMACEN" })).items)).toEqual(["2"]);
+      expect(ids((await repository.listPublished({ locale: "es", query: "nave agricola" })).items)).toEqual(["5"]);
     });
 
     it("paginates with page metadata", async () => {
       const repository = new InMemoryPostRepository(seed);
 
-      const first = await repository.listPublished({ page: 1, pageSize: 3 });
-      const second = await repository.listPublished({ page: 2, pageSize: 3 });
+      const first = await repository.listPublished({ locale: "es", page: 1, pageSize: 3 });
+      const second = await repository.listPublished({ locale: "es", page: 2, pageSize: 3 });
 
       expect(ids(first.items)).toEqual(["2", "3", "5"]);
       expect(ids(second.items)).toEqual(["1"]);
@@ -69,7 +71,7 @@ describe("InMemoryPostRepository", () => {
     it("defaults to page 1 of 6 items and treats invalid pages as page 1", async () => {
       const repository = new InMemoryPostRepository(seed);
 
-      const result = await repository.listPublished({ page: 0 });
+      const result = await repository.listPublished({ locale: "es", page: 0 });
 
       expect(result).toMatchObject({ page: 1, pageSize: 6, totalPages: 1 });
     });
@@ -77,7 +79,7 @@ describe("InMemoryPostRepository", () => {
     it("returns no items for a page past the end", async () => {
       const repository = new InMemoryPostRepository(seed);
 
-      const result = await repository.listPublished({ page: 5, pageSize: 3 });
+      const result = await repository.listPublished({ locale: "es", page: 5, pageSize: 3 });
 
       expect(result.items).toEqual([]);
       expect(result.totalPages).toBe(2);
@@ -88,19 +90,19 @@ describe("InMemoryPostRepository", () => {
     it("returns the published post with that slug", async () => {
       const repository = new InMemoryPostRepository(seed);
 
-      expect((await repository.getBySlug("post-3"))?.id).toBe("3");
+      expect((await repository.getBySlug("es", "post-3"))?.id).toBe("3");
     });
 
     it("returns null for an unknown slug", async () => {
       const repository = new InMemoryPostRepository(seed);
 
-      expect(await repository.getBySlug("no-existe")).toBeNull();
+      expect(await repository.getBySlug("es", "no-existe")).toBeNull();
     });
 
     it("returns null for a draft", async () => {
       const repository = new InMemoryPostRepository(seed);
 
-      expect(await repository.getBySlug("post-4")).toBeNull();
+      expect(await repository.getBySlug("es", "post-4")).toBeNull();
     });
   });
 
@@ -108,7 +110,7 @@ describe("InMemoryPostRepository", () => {
     it("returns the newest published posts by publishedAt, up to the limit", async () => {
       const repository = new InMemoryPostRepository(seed);
 
-      expect(ids(await repository.listRecent(3))).toEqual(["2", "3", "5"]);
+      expect(ids(await repository.listRecent("es", 3))).toEqual(["2", "3", "5"]);
     });
   });
 
@@ -136,6 +138,54 @@ describe("InMemoryPostRepository", () => {
     });
   });
 
+  describe("per locale", () => {
+    const bilingual: Post[] = [
+      makePost({ id: "es-1", slug: "legalizar-almacen", translationKey: "almacen", publishedAt: "2026-02-01T09:00:00.000Z" }),
+      makePost({ id: "en-1", slug: "legalise-a-shed", locale: "en", translationKey: "almacen", title: "Legalise a shed" }),
+      makePost({ id: "es-2", slug: "ayudas", translationKey: "ayudas", publishedAt: "2026-03-01T09:00:00.000Z" }),
+      makePost({ id: "en-2", slug: "ayudas", locale: "en", translationKey: "solo-en", publishedAt: "2026-03-02T09:00:00.000Z" }),
+      makePost({ id: "en-3", slug: "draft-en", locale: "en", translationKey: "ayudas", status: "draft" }),
+    ];
+
+    it("lists, paginates and searches only the posts of the requested locale", async () => {
+      const repository = new InMemoryPostRepository(bilingual);
+
+      expect(ids((await repository.listPublished({ locale: "es" })).items)).toEqual(["es-2", "es-1"]);
+      expect(ids((await repository.listPublished({ locale: "en" })).items)).toEqual(["en-2", "en-1"]);
+      expect(ids((await repository.listPublished({ locale: "en", query: "shed" })).items)).toEqual(["en-1"]);
+      expect((await repository.listPublished({ locale: "en", pageSize: 1 })).totalPages).toBe(2);
+    });
+
+    it("finds a post by locale and slug, even when another locale uses the same slug", async () => {
+      const repository = new InMemoryPostRepository(bilingual);
+
+      expect((await repository.getBySlug("es", "ayudas"))?.id).toBe("es-2");
+      expect((await repository.getBySlug("en", "ayudas"))?.id).toBe("en-2");
+      expect(await repository.getBySlug("en", "legalizar-almacen")).toBeNull();
+    });
+
+    it("lists the recent posts of one locale", async () => {
+      const repository = new InMemoryPostRepository(bilingual);
+
+      expect(ids(await repository.listRecent("en", 5))).toEqual(["en-2", "en-1"]);
+    });
+
+    it("finds the published translations sharing a key, in locale order", async () => {
+      const repository = new InMemoryPostRepository(bilingual);
+
+      expect(ids(await repository.findTranslations("almacen"))).toEqual(["es-1", "en-1"]);
+      expect(ids(await repository.findTranslations("ayudas"))).toEqual(["es-2"]);
+      expect(await repository.findTranslations("missing")).toEqual([]);
+    });
+
+    it("save rejects a slug already used in the same locale only", async () => {
+      const repository = new InMemoryPostRepository(bilingual);
+
+      await expect(repository.save(makePost({ id: "es-3", slug: "legalizar-almacen" }))).rejects.toThrow(/slug/i);
+      await expect(repository.save(makePost({ id: "en-4", slug: "legalizar-almacen", locale: "en" }))).resolves.toBeUndefined();
+    });
+  });
+
   describe("admin operations", () => {
     it("listAll includes drafts, newest first", async () => {
       const repository = new InMemoryPostRepository(seed);
@@ -149,8 +199,8 @@ describe("InMemoryPostRepository", () => {
       await repository.save(makePost({ id: "6", publishedAt: "2026-05-01T09:00:00.000Z" }));
       await repository.save({ ...seed[0], title: "Título nuevo" });
 
-      expect(await repository.getBySlug("post-6")).not.toBeNull();
-      expect((await repository.getBySlug("post-1"))?.title).toBe("Título nuevo");
+      expect(await repository.getBySlug("es", "post-6")).not.toBeNull();
+      expect((await repository.getBySlug("es", "post-1"))?.title).toBe("Título nuevo");
       expect(await repository.listAll()).toHaveLength(6);
     });
 
@@ -165,19 +215,19 @@ describe("InMemoryPostRepository", () => {
 
       await repository.delete("2");
 
-      expect(await repository.getBySlug("post-2")).toBeNull();
+      expect(await repository.getBySlug("es", "post-2")).toBeNull();
       expect(await repository.listAll()).toHaveLength(4);
     });
 
     it("does not mutate the seed array or returned posts", async () => {
       const repository = new InMemoryPostRepository(seed);
 
-      const [first] = await repository.listRecent(1);
+      const [first] = await repository.listRecent("es", 1);
       first.title = "Cambiado";
       await repository.delete("1");
 
       expect(seed).toHaveLength(5);
-      expect((await repository.getBySlug("post-2"))?.title).toBe("Legalizar un almacén");
+      expect((await repository.getBySlug("es", "post-2"))?.title).toBe("Legalizar un almacén");
     });
   });
 });

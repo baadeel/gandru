@@ -7,6 +7,8 @@ import { savePost } from "./save-post";
 const existing: Post = {
   id: "p1",
   slug: "legalizar-almacen",
+  locale: "es",
+  translationKey: "almacen",
   title: "Legalizar un almacén",
   excerpt: "Entradilla",
   body: [{ type: "paragraph", text: "Texto" }],
@@ -26,11 +28,21 @@ const form: PostFormInput = {
   publishedOn: "2026-11-20",
   coverImageSrc: "/images/bancales-anaga.jpg",
   coverImageAlt: "Bancales de Anaga",
+  locale: "es",
   intent: "draft",
 };
 
-function setup() {
-  const repository = new InMemoryPostRepository([existing]);
+const english: Post = {
+  ...existing,
+  id: "p2",
+  slug: "legalise-a-shed",
+  locale: "en",
+  translationKey: "shed",
+  title: "Legalise a shed",
+};
+
+function setup(seed: Post[] = [existing]) {
+  const repository = new InMemoryPostRepository(seed);
   const deps = {
     repository,
     imageSources: ["/images/bancales-anaga.jpg"],
@@ -52,6 +64,8 @@ describe("savePost", () => {
     expect(saved).toMatchObject({
       id: "new-id",
       slug: "ayudas-para-regadio",
+      locale: "es",
+      translationKey: "new-id",
       status: "draft",
       author: "[Nombre]",
       publishedAt: "2026-11-20T12:00:00.000Z",
@@ -99,5 +113,64 @@ describe("savePost", () => {
     const { deps } = setup();
 
     expect(await savePost({ ...form, id: "missing" }, deps)).toEqual({ status: "not_found" });
+  });
+
+  describe("languages and translations", () => {
+    it("allows the same slug in another language", async () => {
+      const { repository, deps } = setup();
+
+      const result = await savePost({ ...form, slug: "legalizar-almacen", locale: "en", intent: "publish" }, deps);
+
+      expect(result.status).toBe("saved");
+      expect(await repository.getBySlug("en", "legalizar-almacen")).not.toBeNull();
+    });
+
+    it("links a new post to a post of the other language by sharing its translation key", async () => {
+      const { repository, deps } = setup([existing]);
+
+      const result = await savePost({ ...form, locale: "en", translationOf: "p1", intent: "publish" }, deps);
+
+      expect(result.status).toBe("saved");
+      expect(await repository.getById("new-id")).toMatchObject({ locale: "en", translationKey: "almacen" });
+      expect((await repository.findTranslations("almacen")).map((post) => post.id)).toEqual(["p1", "new-id"]);
+    });
+
+    it("keeps the link when an edited post still points at the same translation", async () => {
+      const linked: Post = { ...english, translationKey: "almacen" };
+      const { repository, deps } = setup([existing, linked]);
+
+      await savePost({ ...form, id: "p2", locale: "en", slug: "legalise-a-shed", translationOf: "p1" }, deps);
+
+      expect((await repository.getById("p2"))?.translationKey).toBe("almacen");
+    });
+
+    it("gives a post its own key again when the link is removed", async () => {
+      const linked: Post = { ...english, translationKey: "almacen" };
+      const { repository, deps } = setup([existing, linked]);
+
+      await savePost({ ...form, id: "p2", locale: "en", slug: "legalise-a-shed", translationOf: "" }, deps);
+
+      expect((await repository.getById("p2"))?.translationKey).toBe("p2");
+    });
+
+    it("rejects a translation in the same language or an unknown post", async () => {
+      const { repository, deps } = setup([existing, english]);
+
+      const sameLanguage = await savePost({ ...form, translationOf: "p1" }, deps);
+      const unknown = await savePost({ ...form, translationOf: "missing" }, deps);
+
+      expect(sameLanguage.status === "invalid" && sameLanguage.fieldErrors.translationOf).toBeTruthy();
+      expect(unknown.status === "invalid" && unknown.fieldErrors.translationOf).toBeTruthy();
+      expect(await repository.listAll()).toHaveLength(2);
+    });
+
+    it("rejects a post that already has a translation in this language", async () => {
+      const linked: Post = { ...english, translationKey: "almacen" };
+      const { deps } = setup([existing, linked]);
+
+      const result = await savePost({ ...form, locale: "en", slug: "other-shed", translationOf: "p1" }, deps);
+
+      expect(result.status === "invalid" && result.fieldErrors.translationOf).toBeTruthy();
+    });
   });
 });

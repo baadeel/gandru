@@ -1,4 +1,4 @@
-import type { Post } from "../domain/post";
+import { POST_LOCALES, type Post, type PostLocale } from "../domain/post";
 import {
   DEFAULT_PAGE_SIZE,
   type ListPublishedQuery,
@@ -30,16 +30,18 @@ export class InMemoryPostRepository implements PostRepository {
     this.posts = structuredClone(seed);
   }
 
-  private published(): Post[] {
-    return this.posts.filter((post) => post.status === "published").sort(newestFirst);
+  private published(locale?: PostLocale): Post[] {
+    return this.posts
+      .filter((post) => post.status === "published" && (!locale || post.locale === locale))
+      .sort(newestFirst);
   }
 
-  async listPublished(query: ListPublishedQuery = {}): Promise<PostPage> {
+  async listPublished(query: ListPublishedQuery): Promise<PostPage> {
     const page = positiveInteger(query.page, 1);
     const pageSize = positiveInteger(query.pageSize, DEFAULT_PAGE_SIZE);
     const text = query.query ? normalize(query.query.trim()) : "";
 
-    const matches = this.published().filter(
+    const matches = this.published(query.locale).filter(
       (post) =>
         (!query.category || post.category === query.category) &&
         (!text || normalize(`${post.title} ${post.excerpt}`).includes(text)),
@@ -55,13 +57,19 @@ export class InMemoryPostRepository implements PostRepository {
     };
   }
 
-  async getBySlug(slug: string): Promise<Post | null> {
-    const post = this.published().find((item) => item.slug === slug);
+  async getBySlug(locale: PostLocale, slug: string): Promise<Post | null> {
+    const post = this.published(locale).find((item) => item.slug === slug);
     return post ? structuredClone(post) : null;
   }
 
-  async listRecent(limit: number): Promise<Post[]> {
-    return structuredClone(this.published().slice(0, Math.max(0, limit)));
+  async listRecent(locale: PostLocale, limit: number): Promise<Post[]> {
+    return structuredClone(this.published(locale).slice(0, Math.max(0, limit)));
+  }
+
+  async findTranslations(translationKey: string): Promise<Post[]> {
+    const order = (post: Post) => POST_LOCALES.indexOf(post.locale);
+    const matches = this.published().filter((post) => post.translationKey === translationKey);
+    return structuredClone(matches.sort((a, b) => order(a) - order(b)));
   }
 
   async getById(id: string): Promise<Post | null> {
@@ -74,7 +82,7 @@ export class InMemoryPostRepository implements PostRepository {
   }
 
   async save(post: Post): Promise<void> {
-    if (this.posts.some((item) => item.slug === post.slug && item.id !== post.id)) {
+    if (this.posts.some((item) => item.locale === post.locale && item.slug === post.slug && item.id !== post.id)) {
       throw new Error(`Slug already in use: ${post.slug}`);
     }
     const copy = structuredClone(post);

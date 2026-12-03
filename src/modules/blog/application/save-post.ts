@@ -1,4 +1,4 @@
-import { estimateReadingMinutes, type Post } from "../domain/post";
+import { estimateReadingMinutes, type Post, type PostLocale } from "../domain/post";
 import type { PostRepository } from "../domain/post-repository";
 import { validatePostForm, type PostFormErrors, type PostFormInput, type PostFormOptions } from "./post-form";
 
@@ -22,6 +22,29 @@ function publicationTime(publishedOn: string, existing: Post | null): string {
   return `${publishedOn}T12:00:00.000Z`;
 }
 
+type TranslationLink = { kind: "linked"; translationKey: string } | { kind: "none" } | { kind: "invalid"; error: string };
+
+/**
+ * Resolves "Traducción de": the chosen post must exist, be written in the other language and not
+ * already have another translation in this post's language. A linked post shares its translation key.
+ */
+function resolveTranslation(all: Post[], postId: string, locale: PostLocale, translationOf: string): TranslationLink {
+  if (!translationOf) {
+    return { kind: "none" };
+  }
+  const original = all.find((post) => post.id === translationOf);
+  if (!original || original.id === postId || original.locale === locale) {
+    return { kind: "invalid", error: "Elige un artículo del otro idioma." };
+  }
+  const taken = all.some(
+    (post) => post.id !== postId && post.locale === locale && post.translationKey === original.translationKey,
+  );
+  if (taken) {
+    return { kind: "invalid", error: "Ese artículo ya tiene una traducción en este idioma." };
+  }
+  return { kind: "linked", translationKey: original.translationKey };
+}
+
 /** Use case: create or update a post from the panel editor. */
 export async function savePost(input: PostFormInput, deps: SavePostDeps): Promise<SavePostResult> {
   const id = input.id?.trim();
@@ -38,13 +61,23 @@ export async function savePost(input: PostFormInput, deps: SavePostDeps): Promis
   const { publishedOn, ...fields } = validation.value;
   const postId = existing?.id ?? deps.generateId();
   const all = await deps.repository.listAll();
-  if (all.some((post) => post.slug === fields.slug && post.id !== postId)) {
-    return { status: "invalid", fieldErrors: { slug: "Ya hay otro artículo con esta dirección. Elige otra." } };
+  const fieldErrors: PostFormErrors = {};
+  if (all.some((post) => post.locale === fields.locale && post.slug === fields.slug && post.id !== postId)) {
+    fieldErrors.slug = "Ya hay otro artículo con esta dirección en este idioma. Elige otra.";
+  }
+  const translation = resolveTranslation(all, postId, fields.locale, input.translationOf?.trim() ?? "");
+  if (translation.kind === "invalid") {
+    fieldErrors.translationOf = translation.error;
+  }
+  if (Object.keys(fieldErrors).length > 0) {
+    return { status: "invalid", fieldErrors };
   }
 
   const post: Post = {
     ...fields,
     id: postId,
+    // Without a link the post keeps a key of its own (its id), so no other post shares it by accident.
+    translationKey: translation.kind === "linked" ? translation.translationKey : postId,
     author: existing?.author ?? deps.author,
     publishedAt: publicationTime(publishedOn, existing),
     readingMinutes: estimateReadingMinutes(fields.body),

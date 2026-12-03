@@ -16,6 +16,7 @@ function input(overrides: Partial<PostFormInput> = {}): PostFormInput {
     coverImageAlt: "Bancales de Anaga",
     seoTitle: "",
     seoDescription: "",
+    locale: "es",
     intent: "draft",
     ...overrides,
   };
@@ -38,9 +39,18 @@ describe("validatePostForm", () => {
         category: "Legalizaciones",
         publishedOn: "2026-11-02",
         coverImage: { src: "/images/bancales-anaga.jpg", alt: "Bancales de Anaga" },
+        locale: "es",
         status: "draft",
       },
     });
+  });
+
+  it("keeps the chosen language and rejects an unknown one", () => {
+    const english = validatePostForm(input({ locale: "en" }), options);
+    const unknown = validatePostForm(input({ locale: "fr" }), options);
+
+    expect(english.kind === "valid" && english.value.locale).toBe("en");
+    expect(unknown.kind === "invalid" && unknown.fieldErrors.locale).toBeTruthy();
   });
 
   it("normalizes a slug typed as an article address", () => {
@@ -71,7 +81,7 @@ describe("validatePostForm", () => {
 
   it("reports every missing required field", () => {
     const result = validatePostForm(
-      { title: " ", excerpt: "", body: "", category: "", coverImageSrc: "", coverImageAlt: "" },
+      { title: " ", excerpt: "", body: "", category: "", coverImageSrc: "", coverImageAlt: "", locale: "" },
       options,
     );
 
@@ -83,6 +93,7 @@ describe("validatePostForm", () => {
         "coverImageAlt",
         "coverImageSrc",
         "excerpt",
+        "locale",
         "title",
       ]);
     }
