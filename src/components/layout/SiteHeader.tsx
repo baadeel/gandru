@@ -4,7 +4,8 @@ import { mainNav, primaryCta, type NavKey } from "@/content/navigation";
 import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { MobileMenu } from "./MobileMenu";
-import { navLinkClass, type HeaderVariant } from "./navStyles";
+import { navLinkClass, onScrollInk, type HeaderVariant } from "./navStyles";
+import { StickyHeader } from "./StickyHeader";
 
 type SiteHeaderProps = {
   /**
@@ -20,13 +21,7 @@ export function SiteHeader({ variant = "solid", activeKey }: SiteHeaderProps) {
   const isOverlay = variant === "overlay";
 
   return (
-    <header
-      className={cn(
-        isOverlay
-          ? "on-dark absolute inset-x-0 top-1.5 z-20"
-          : "border-t-6 border-b border-t-brand border-b-border bg-surface",
-      )}
-    >
+    <StickyHeader variant={variant}>
       <div
         className={cn(
           "site-container flex flex-wrap items-center justify-between gap-4",
@@ -37,7 +32,7 @@ export function SiteHeader({ variant = "solid", activeKey }: SiteHeaderProps) {
           href="/"
           className={cn(
             "font-display text-2xl font-bold no-underline",
-            isOverlay ? "text-on-dark" : "text-ink",
+            isOverlay ? cn("text-on-dark", onScrollInk) : "text-ink",
           )}
         >
           {site.name}
@@ -51,7 +46,7 @@ export function SiteHeader({ variant = "solid", activeKey }: SiteHeaderProps) {
                 key={item.key}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={navLinkClass(variant, isActive)}
+                className={cn(navLinkClass(variant, isActive), isOverlay && onScrollInk)}
               >
                 {item.label}
               </Link>
@@ -62,6 +57,6 @@ export function SiteHeader({ variant = "solid", activeKey }: SiteHeaderProps) {
 
         <MobileMenu items={mainNav} cta={primaryCta} variant={variant} activeKey={activeKey} />
       </div>
-    </header>
+    </StickyHeader>
   );
 }

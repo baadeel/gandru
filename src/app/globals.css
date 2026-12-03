@@ -50,6 +50,7 @@
   --text-hero: clamp(2.625rem, 6vw, 5.25rem); /* 42px → 84px */
 
   --radius-card: 10px;
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @theme inline {
@@ -101,5 +102,17 @@
   /* Dark bands (picón, photos with overlay) use a white focus ring. */
   .on-dark :focus-visible {
     outline-color: var(--color-on-dark);
+  }
+}
+
+/* Anchor links (/#servicios, /#proceso) glide instead of jumping, and land below the pinned header. */
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 }

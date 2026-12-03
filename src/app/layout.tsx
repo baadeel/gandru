@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${bricolage.variable} ${sourceSans.variable} h-full antialiased`}>
+    <html lang="es" data-scroll-behavior="smooth" className={`${bricolage.variable} ${sourceSans.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <a
           href="#contenido"

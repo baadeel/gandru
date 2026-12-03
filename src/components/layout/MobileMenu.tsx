@@ -5,7 +5,7 @@ import { useId, useState, type KeyboardEvent } from "react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import type { NavItem, NavKey } from "@/content/navigation";
 import { cn } from "@/lib/cn";
-import { navLinkClass, type HeaderVariant } from "./navStyles";
+import { navLinkClass, onScrollInk, type HeaderVariant } from "./navStyles";
 
 type MobileMenuProps = {
   items: NavItem[];
@@ -30,7 +30,7 @@ export function MobileMenu({ items, cta, variant, activeKey }: MobileMenuProps) 
         type="button"
         className={cn(
           "inline-flex size-12 items-center justify-center rounded-md lg:hidden",
-          variant === "overlay" ? "text-on-dark" : "text-ink",
+          variant === "overlay" ? cn("text-on-dark", onScrollInk) : "text-ink",
         )}
         aria-expanded={open}
         aria-controls={panelId}
