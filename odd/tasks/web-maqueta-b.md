@@ -34,6 +34,11 @@ Screens (from Maqueta B): Inicio, Servicio (template), Blog (list), Post (articl
   layout + required markers, service CTA vs footer, custom FAQ chevron, footer credit removed, brand app icon.
   Route: delegated (writer trigger: 2+ non-trivial files). Commits `2d13f96`, `138ddc9`, `ccccfc4`, `cc74534`,
   `a7b00ed`, `6daaa59`.
+- [x] T10 — UX/UI study improvements: mobile quick contact bar + desktop header phone, hero promise line,
+  outlined home service cards, hidden empty sections (home blog flag, contact map placeholder), touch targets,
+  tight section heading leading, service-area zone cards. Route: delegated (writer trigger: 2+ non-trivial files).
+  Commits `f17d56b`, `a474d0b`, `8e81f44` + `6885779` (process section reverted to light), `f584f2c`, `3c9e8e6`,
+  `7502bc5`.
 - [ ] T8 — Supabase (BLOCKED: user decision on project): schema + RLS migrations, `@supabase/ssr`, Supabase adapters for both ports, panel auth.
 
 ## Acceptance criteria
@@ -107,6 +112,16 @@ Screens (from Maqueta B): Inicio, Servicio (template), Blog (list), Post (articl
   href="/icon.svg…" type="image/svg+xml">`; contact shows "* Obligatorio" and two "(opcional)"; built CSS contains
   `@2xl:grid-cols-4`, `group-open/faq:rotate-180`, `::-webkit-details-marker`.
 - Not checked: browser visual comparison at desktop/tablet/phone widths.
+
+## Verification evidence (T10)
+- Test-first exception: static UI/styling, no meaningful RED. Structural checks + HTTP smoke instead.
+- `bun run lint`: pass. `bunx tsc --noEmit`: pass. `bun run test`: 9 files / 71 tests pass. `bun run build`: pass.
+- Smoke (dev :3000, runs with `PANEL_DEV_ENABLED=true`): `/`, `/contacto`, `/servicios/proyectos-y-legalizaciones`
+  → 200 with "Contacto rápido"; home has the "Te respondo en …" line and no "Del blog"; contacto has no
+  "Mapa de Tenerife". `/panel` → 200 on dev (flag on); on `next start -p 3100` without the flag `/panel` → 404 and
+  no "Contacto rápido", `/` and `/contacto` → 200 with it. Built CSS wraps `hover:` in `@media (hover: hover)`.
+- Contrast computed for the dropped `--color-accent-on-dark` (#e2a07f on #23211f): 7.31:1 (unused after the revert).
+- Not checked: browser visual comparison at desktop/tablet/phone widths; iOS safe-area behaviour on a device.
 
 ## Native review (RDD)
 - Assess `54441b2..dca1b5a` (untracked excluded): risk `medium`, `review_due: slice_budget_reached` (41 paths, 2177 lines).
@@ -187,6 +202,31 @@ Screens (from Maqueta B): Inicio, Servicio (template), Blog (list), Post (articl
   - App icon `src/app/icon.svg` (toba rounded square + off-white terraced-field steps); `favicon.ico` deleted.
     `apple-icon.png` skipped (outside the T9 edit surface).
 - Open: required contact fields still to confirm with the client; legal content must come from a lawyer.
+- T10 decisions:
+  - Icons shared from `src/components/ui/icons.tsx` (`PhoneIcon`, `WhatsAppIcon` filled Simple Icons glyph,
+    `EmailIcon`, `ClockIcon`, `MapPinIcon`); `ContactAside` and the new bar use them.
+  - `QuickContactBar` (`src/components/layout/QuickContactBar.tsx`): fixed bottom `nav` "Contacto rápido" below
+    `lg`, "Llamar" (primary) + "WhatsApp" (outline), 52px buttons, `z-20` (header and its menu panel are `z-30`),
+    `pb-[env(safe-area-inset-bottom)]`. `QuickContactSpacer` (same height, picón so it extends the footer) is
+    rendered after the footer in the `(site)` layout only; the panel and root not-found get neither. No
+    `viewport-fit=cover` is set, so the safe-area inset is 0 today (harmless, ready if it is enabled).
+  - Desktop header shows `site.phone` as a `tel:` link with the phone icon before the CTA
+    (`aria-label="Llamar al …"`, colour via `--header-fg` on the home overlay).
+  - Home hero: "Te respondo en {responseTime} · Estudio previo desde {studyPrice}" under the buttons.
+  - User change of plan: "Cómo trabajo" was first made a dark picón band (commit `8e81f44`, with a
+    `--color-accent-on-dark` token at 7.31:1), then reverted to the light `surface` band with accent numbers and
+    the sand "Qué necesito de ti" panel (`6885779`, same as `092ae21`); the token was dropped.
+  - Home backgrounds now: hero dark → credentials sand → services surface → about sand → process surface →
+    service area sand → FAQ surface (items sand) → CTA photo. "Del blog" is behind
+    `site.features.homeLatestPosts` (false until real articles exist); when enabled it is surface and touches the
+    FAQ surface, so one of them needs another background then (comment in `src/app/(site)/page.tsx`).
+  - Home service cards: `surface` with `border-border`, hover border/shadow (200 ms, `motion-reduce:transition-none`;
+    Tailwind v4 `hover:` is already `@media (hover: hover)`).
+  - Touch targets: footer links `inline-flex min-h-11 lg:min-h-0` (column gap 4px on mobile), desktop nav links
+    `min-h-11`, privacy checkbox 24px with a 44px label row.
+  - `--text-section--line-height: 1.08` + `text-balance` on `SectionHeading` (the FAQ heading inherited the body
+    1.5 leading because the token had no line height).
+  - "Dónde trabajo": four surface zone cards with a map-pin icon; comment notes a real map image can be added.
 
 ## Next step
 T8 — BLOCKED on the user's Supabase decision (project, auth). Then: schema + RLS, Supabase adapters for
