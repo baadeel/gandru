@@ -14,7 +14,11 @@ export default function HomePage() {
     <>
       <SiteHeader variant="overlay" />
       <main id="contenido" className="flex-1">
-        {/* Section backgrounds alternate: dark hero → sand → surface → sand → dark → sand → surface → photo. */}
+        {/*
+          Section backgrounds alternate: dark hero → sand (credentials) → surface (services) → sand (about) →
+          surface (process) → sand (service area) → surface (FAQ) → photo (CTA). "Del blog" is surface; when it
+          is switched on, give it or the FAQ a different background so two surfaces do not touch.
+        */}
         <HomeHero />
         <CredentialsBand />
         <ServicesSection />
