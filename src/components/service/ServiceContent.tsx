@@ -1,3 +1,4 @@
+import { FaqItem } from "@/components/ui/FaqItem";
 import type { Service } from "@/content/services";
 
 const headingClass = "text-[38px] leading-tight font-extrabold tracking-[-0.02em]";
@@ -58,10 +59,7 @@ export function ServiceContent({ service }: { service: Service }) {
           Preguntas frecuentes
         </h2>
         {faqs.map((faq, index) => (
-          <details key={`${faq.question}-${index}`} className="rounded-lg bg-surface-sand px-6 py-5">
-            <summary className="min-h-7 cursor-pointer font-display text-lead font-bold">{faq.question}</summary>
-            <p className="mt-3 leading-[1.6]">{faq.answer}</p>
-          </details>
+          <FaqItem key={`${faq.question}-${index}`} {...faq} className="bg-surface-sand" questionClassName="text-lead" />
         ))}
       </section>
     </div>

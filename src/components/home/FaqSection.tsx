@@ -1,3 +1,4 @@
+import { FaqItem } from "@/components/ui/FaqItem";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const faqs = [
@@ -16,10 +17,7 @@ export function FaqSection() {
         </SectionHeading>
         <div className="flex min-w-0 flex-[2_1_560px] flex-col gap-3">
           {faqs.map((faq) => (
-            <details key={faq.question} className="rounded-lg bg-surface px-6 py-5">
-              <summary className="min-h-7 cursor-pointer font-display text-xl font-bold">{faq.question}</summary>
-              <p className="mt-3 leading-[1.6]">{faq.answer}</p>
-            </details>
+            <FaqItem key={faq.question} {...faq} className="bg-surface" questionClassName="text-xl" />
           ))}
         </div>
       </div>
