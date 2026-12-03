@@ -154,11 +154,13 @@ export const services: Service[] = [
     title: "Industria agroalimentaria",
     name: "Industria agroalimentaria",
     shortTitle: "Agroalimentaria",
+    // Scope line taken from the mockup's blog category description; the outcome awaits client copy.
+    summary: "Licencias, registro sanitario y APPCC para bodegas, queserías y obradores.",
+    outcome: "[resultado que recibe el cliente].",
     detail: placeholderDetail(
       {
         image: { src: "/images/paisaje-seco-pitas.jpg", alt: "Paisaje seco con pitas en el sur de Tenerife" },
       },
-      // Scope line taken from the mockup's blog category description.
       "Licencias, registro sanitario y APPCC para bodegas, queserías y obradores.",
     ),
   },
