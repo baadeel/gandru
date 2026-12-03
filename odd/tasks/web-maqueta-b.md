@@ -39,6 +39,9 @@ Screens (from Maqueta B): Inicio, Servicio (template), Blog (list), Post (articl
   tight section heading leading, service-area zone cards. Route: delegated (writer trigger: 2+ non-trivial files).
   Commits `f17d56b`, `a474d0b`, `8e81f44` + `6885779` (process section reverted to light), `f584f2c`, `3c9e8e6`,
   `7502bc5`.
+- [x] T11 — Full-screen mobile menu (service photo cards, big text links, contact block, focus trap, scroll lock,
+  enter/exit motion), `viewport-fit=cover`, and the mobile quick-contact bar replaced by a floating WhatsApp button.
+  Route: delegated (writer trigger: 2+ non-trivial files). Commits `fa967f6`, `cdbce66`, `cfe1ffb`.
 - [ ] T8 — Supabase (BLOCKED: user decision on project): schema + RLS migrations, `@supabase/ssr`, Supabase adapters for both ports, panel auth.
 
 ## Acceptance criteria
@@ -122,6 +125,17 @@ Screens (from Maqueta B): Inicio, Servicio (template), Blog (list), Post (articl
   no "Contacto rápido", `/` and `/contacto` → 200 with it. Built CSS wraps `hover:` in `@media (hover: hover)`.
 - Contrast computed for the dropped `--color-accent-on-dark` (#e2a07f on #23211f): 7.31:1 (unused after the revert).
 - Not checked: browser visual comparison at desktop/tablet/phone widths; iOS safe-area behaviour on a device.
+
+## Verification evidence (T11)
+- RED: `src/components/layout/focusTrap.test.ts` (6 tests) against a throwing stub → `6 failed`; GREEN after
+  implementing `focusTrapTarget` → 10 files / 77 tests pass. The rest is static UI/interaction (no meaningful RED).
+- `bun run lint`: pass. `bunx tsc --noEmit`: pass. `bun run test`: 10 files / 77 tests pass. `bun run build`: pass.
+- Smoke (dev :3000): `/` 200 with the closed dialog markup (`role="dialog" aria-modal="true"
+  aria-label="Menú principal" data-state="closed" inert`), `<meta name="viewport" content="width=device-width,
+  initial-scale=1, viewport-fit=cover">`, `aria-label="Escribir por WhatsApp"`, no "Contacto rápido"; `/blog` 200;
+  `/quien-soy` marks "Quién soy" `aria-current="page"` in the menu. Dev CSS contains the `@starting-style` rules
+  (after the base utilities), `transition-behavior`, `duration-220`/`data-[state=closed]:duration-160`.
+- Not checked: open/close, focus trap, scroll lock and motion in a real browser; iOS safe areas on a device.
 
 ## Native review (RDD)
 - Assess `54441b2..dca1b5a` (untracked excluded): risk `medium`, `review_due: slice_budget_reached` (41 paths, 2177 lines).
@@ -227,6 +241,24 @@ Screens (from Maqueta B): Inicio, Servicio (template), Blog (list), Post (articl
   - `--text-section--line-height: 1.08` + `text-balance` on `SectionHeading` (the FAQ heading inherited the body
     1.5 leading because the token had no line height).
   - "Dónde trabajo": four surface zone cards with a map-pin icon; comment notes a real map image can be added.
+
+- T11 decisions:
+  - `MobileMenu` (client shell: hamburger, dialog, top row with wordmark + close, behaviour) receives its body as
+    children from the server `MobileMenuContent` (cards, links, contact block), so service data is not shipped as
+    client props. Links close the menu through one delegated click handler on the dialog.
+  - Dialog stays mounted: closed is `display: none` (lazy card images are not fetched until opened) + `inert`;
+    entry uses `@starting-style` (opacity 0, `translate-y-2` only under `motion-safe`) and exit keeps it displayed
+    with `transition-discrete` (220 ms in, 160 ms out, `ease-out-strong`). Open values are the base classes because a
+    `[data-state=open]` selector would outrank the single-class `starting:` rules. `z-40` inside the header (`z-30`).
+  - Focus: close button on open, hamburger on close (`preventScroll`), Tab/Shift+Tab wrap via `focusTrapTarget`;
+    Escape closes; `matchMedia("(min-width: 64rem)")` closes it at `lg`; body `overflow` saved and restored.
+    The home header's `.on-dark` white focus ring is reset to accent inside the light dialog.
+  - Text links: main nav minus "Servicios" (shown as cards) plus "Contacto" (`/contacto`, never active: no nav key).
+  - Card images use `alt=""` (decorative: the card title already names the link) instead of the hero alt text.
+  - `viewport` export in the root layout: `width=device-width, initial-scale=1, viewport-fit=cover`.
+  - User change: the two-button mobile bar and its spacer were removed; `WhatsAppButton`
+    (`src/components/layout/WhatsAppButton.tsx`) is a 56px toba circle, bottom-right, `z-20` (covered by the open
+    menu), hidden at `lg`. Footer bottom padding is `pb-24` below `lg` so the button does not cover its last links.
 
 ## Next step
 T8 — BLOCKED on the user's Supabase decision (project, auth). Then: schema + RLS, Supabase adapters for
