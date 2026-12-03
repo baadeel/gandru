@@ -5,12 +5,15 @@ import { Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type 
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 import { focusTrapTarget } from "./focusTrap";
-import { mobileMenuCopy as copy } from "./mobileMenuCopy";
 import type { HeaderVariant } from "./navStyles";
 
 type MobileMenuProps = {
   /** Wordmark shown in the menu's top row (links home). */
   siteName: string;
+  /** Home page of the current language. */
+  homeHref: string;
+  /** Button and dialog names in the current language. */
+  labels: { openMenu: string; closeMenu: string; dialogLabel: string };
   variant: HeaderVariant;
   /** Menu body (service links, main links, contact block), rendered on the server. */
   children: ReactNode;
@@ -28,7 +31,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
  * While open: body scroll is locked, focus is trapped, Escape (anywhere) or any link closes it, and it
  * closes itself if the viewport is or grows to `lg` (it never stays open, or locks scroll, at desktop width). Focus moves to the close button and returns to the hamburger.
  */
-export function MobileMenu({ siteName, variant, children }: MobileMenuProps) {
+export function MobileMenu({ siteName, homeHref, labels: copy, variant, children }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   // Bumped on every open so the body remounts and the services group starts collapsed.
   const [generation, setGeneration] = useState(0);
@@ -139,7 +142,7 @@ export function MobileMenu({ siteName, variant, children }: MobileMenuProps) {
       >
         <div className="sticky top-0 z-10 border-t-6 border-b border-t-brand border-b-border bg-surface">
           <div className="site-container flex items-center justify-between gap-4 py-[18px]">
-            <Link href="/" className="font-display text-2xl font-bold text-ink no-underline hover:text-ink">
+            <Link href={homeHref} className="font-display text-2xl font-bold text-ink no-underline hover:text-ink">
               {siteName}
             </Link>
             <button

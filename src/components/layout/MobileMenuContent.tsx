@@ -2,45 +2,54 @@ import Link from "next/link";
 import { ButtonLink, buttonClassName } from "@/components/ui/ButtonLink";
 import { ChevronRightIcon, ClockIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { mainNav, primaryCta, type NavKey } from "@/content/navigation";
-import { serviceHref, services } from "@/content/services";
+import { getServices, type ServiceId } from "@/content/services";
 import { phoneHref, site, whatsappHref } from "@/content/site";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
+import { href } from "@/i18n/routes";
 import { cn } from "@/lib/cn";
-import { mobileMenuCopy as copy } from "./mobileMenuCopy";
+import { MenuLanguageSwitcher } from "./LanguageSwitcher";
 import { MobileServicesGroup } from "./MobileServicesGroup";
 
 type MobileMenuContentProps = {
+  locale: Locale;
+  dict: Dictionary;
+  languageLinks: Record<Locale, string>;
   activeKey?: NavKey;
-  /** Slug of the service page being viewed, to mark its row as current. */
-  activeServiceSlug?: string;
+  /** Service page being viewed, to mark its row as current. */
+  activeServiceId?: ServiceId;
 };
 
 type MenuLink = { key: string; label: string; href: string; isActive: boolean };
 
 /**
  * Body of the full-screen mobile menu (server-rendered, passed to the client `MobileMenu` shell):
- * a collapsible "Servicios" row with the services, the other main links as large text rows, and the contact block.
+ * a collapsible "Servicios" row with the services, the other main links as large text rows, the contact block
+ * and the language row.
  */
-export function MobileMenuContent({ activeKey, activeServiceSlug }: MobileMenuContentProps) {
-  const serviceLinks: MenuLink[] = services.map((service) => ({
-    key: service.slug,
+export function MobileMenuContent({ locale, dict, languageLinks, activeKey, activeServiceId }: MobileMenuContentProps) {
+  const copy = dict.mobileMenu;
+  const cta = primaryCta(locale, dict);
+  const serviceLinks: MenuLink[] = getServices(locale).map((service) => ({
+    key: service.id,
     label: service.name,
-    href: serviceHref(service.slug),
-    isActive: service.slug === activeServiceSlug,
+    href: href(locale, "service", { slug: service.slug }),
+    isActive: service.id === activeServiceId,
   }));
   // "Servicios" is the collapsible group, so the main navigation drops it and gains "Contacto".
   const otherLinks: MenuLink[] = [
-    ...mainNav
-      .filter((item) => item.key !== "servicios")
+    ...mainNav(locale, dict)
+      .filter((item) => item.key !== "services")
       .map((item) => ({ key: item.key, label: item.label, href: item.href, isActive: item.key === activeKey })),
-    { key: "contacto", label: copy.contactLink, href: primaryCta.href, isActive: false },
+    { key: "contact", label: dict.nav.contact, href: cta.href, isActive: false },
   ];
 
   return (
     <div className="site-container flex flex-1 flex-col gap-8 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-      <nav aria-label={copy.navLabel}>
+      <nav aria-label={dict.nav.label}>
         <ul className="border-t border-border">
           <li>
-            <MobileServicesGroup label={copy.servicesHeading}>
+            <MobileServicesGroup label={dict.nav.services}>
               <ul>
                 {serviceLinks.map((link) => (
                   <li key={link.key}>
@@ -59,8 +68,8 @@ export function MobileMenuContent({ activeKey, activeServiceSlug }: MobileMenuCo
       </nav>
 
       <div className="mt-auto flex flex-col gap-3">
-        <ButtonLink href={primaryCta.href} className="w-full">
-          {primaryCta.label}
+        <ButtonLink href={cta.href} className="w-full">
+          {cta.label}
         </ButtonLink>
         <div className="grid grid-cols-2 gap-3">
           <a href={phoneHref()} className={buttonClassName("secondary", "gap-2")}>
@@ -76,6 +85,7 @@ export function MobileMenuContent({ activeKey, activeServiceSlug }: MobileMenuCo
           <ClockIcon size={18} />
           {site.hours}
         </p>
+        <MenuLanguageSwitcher locale={locale} links={languageLinks} label={dict.language.label} />
       </div>
     </div>
   );
