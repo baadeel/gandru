@@ -25,8 +25,8 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
  * Full-screen main navigation for viewports below `lg`. The dialog stays in the DOM (closed it is
  * `display: none`) and fades/slides in with `@starting-style`;
  * `transition-discrete` keeps it displayed until the exit transition ends.
- * While open: body scroll is locked, focus is trapped, Escape or any link closes it, and it closes
- * itself if the viewport grows to `lg`. Focus moves to the close button and returns to the hamburger.
+ * While open: body scroll is locked, focus is trapped, Escape (anywhere) or any link closes it, and it
+ * closes itself if the viewport is or grows to `lg` (it never stays open, or locks scroll, at desktop width). Focus moves to the close button and returns to the hamburger.
  */
 export function MobileMenu({ siteName, variant, children }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
@@ -40,25 +40,38 @@ export function MobileMenu({ siteName, variant, children }: MobileMenuProps) {
 
   const close = () => setOpen(false);
   const openMenu = () => {
+    // The hamburger is hidden from `lg`, but a programmatic click must not open the (hidden) dialog there.
+    if (window.matchMedia(DESKTOP_QUERY).matches) return;
     setGeneration((value) => value + 1);
     setOpen(true);
   };
 
   useEffect(() => {
     if (open) {
+      const desktop = window.matchMedia(DESKTOP_QUERY);
+      const closeAtDesktop = () => {
+        if (desktop.matches) setOpen(false);
+      };
+      // Opened at `lg` (the dialog is `display: none` there): close right away, before locking scroll.
+      if (desktop.matches) {
+        closeAtDesktop();
+        return;
+      }
       wasOpen.current = true;
       closeButtonRef.current?.focus();
       const { body } = document;
       const previousOverflow = body.style.overflow;
       body.style.overflow = "hidden";
-      const desktop = window.matchMedia(DESKTOP_QUERY);
-      const onChange = () => {
-        if (desktop.matches) setOpen(false);
+      // Escape is handled on the document so it closes the menu even when focus is outside the dialog.
+      const onDocumentKeyDown = (event: globalThis.KeyboardEvent) => {
+        if (event.key === "Escape") setOpen(false);
       };
-      desktop.addEventListener("change", onChange);
+      desktop.addEventListener("change", closeAtDesktop);
+      document.addEventListener("keydown", onDocumentKeyDown);
       return () => {
         body.style.overflow = previousOverflow;
-        desktop.removeEventListener("change", onChange);
+        desktop.removeEventListener("change", closeAtDesktop);
+        document.removeEventListener("keydown", onDocumentKeyDown);
       };
     }
     if (wasOpen.current) {
@@ -68,11 +81,6 @@ export function MobileMenu({ siteName, variant, children }: MobileMenuProps) {
   }, [open]);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "Escape") {
-      event.stopPropagation();
-      close();
-      return;
-    }
     if (event.key !== "Tab" || !dialogRef.current) return;
     // Links inside the collapsed services group are `inert`, so they are skipped.
     const focusable = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
