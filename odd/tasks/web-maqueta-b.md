@@ -46,6 +46,18 @@ Screens (from Maqueta B): Inicio, Servicio (template), Blog (list), Post (articl
 - [x] T12 — Desktop "Servicios" dropdown (disclosure, hover + click), collapsible "Servicios" group in the mobile
   menu, and the mobile menu kept closed at desktop width. Route: delegated (writer trigger: 2+ non-trivial files).
   Commits `a3a462d`, `b398bb7`, `94e1062`.
+- [x] T13 — Spanish + English public site (like triviumtenerife.com). Route: delegated (writer trigger: 2+
+  non-trivial files; mapping done by the writer). Commits `f6c189b`, `27ab5ed`, `8452f1d`, `f3b936d`, `e918461`,
+  `98222d2` (only the last is a verified build; the split is by concern, intermediate commits do not compile alone).
+  - [x] T13.1 Per-locale blog domain: `Post.locale` + `translationKey`, per-locale port and in-memory adapter,
+    `findTranslations`, per-locale slug uniqueness, translation linking in `savePost` (test-first).
+  - [x] T13.2 Contact domain returns error codes; `localizeContactErrors` maps them per locale (test-first).
+  - [x] T13.3 Route map `src/i18n/routes.ts` + pure `routeRequest` policy used by `src/proxy.ts` (test-first).
+  - [x] T13.4 Typed dictionaries `src/i18n/dictionaries/{es,en}.ts`, localized content modules, every page under
+    `app/[lang]` with per-locale `generateMetadata` and `generateStaticParams`.
+  - [x] T13.5 Language switcher (desktop header + mobile menu row).
+  - [x] T13.6 Panel: root layout of its own, "Idioma" + "Traducción de" selects, language in the post list.
+  - [x] T13.7 Bilingual sitemap with hreflang alternates; localized global 404.
 - [ ] T8 — Supabase (BLOCKED: user decision on project): schema + RLS migrations, `@supabase/ssr`, Supabase adapters for both ports, panel auth.
 
 ## Acceptance criteria
@@ -156,6 +168,25 @@ Screens (from Maqueta B): Inicio, Servicio (template), Blog (list), Post (articl
   contains the `starting:scale-98` rule.
 - Not checked: hover/click/Escape/outside-click behaviour, motion and the mobile collapse in a real browser.
 
+## Verification evidence (T13)
+- RED → GREEN: blog domain (19 failed → pass), contact codes (1 failed → pass), `routes`/`request-routing`/
+  `contact-errors` (modules missing → pass), `content/blog` (7 failed → pass). Final: 14 files / 118 tests pass.
+- `bun run lint`: pass. `bunx tsc --noEmit` (after `bunx next typegen`): pass. `bun run build`: pass (`/es` + `/en`
+  prerendered for every page, 16 post paths, 12 service paths).
+- Prod smoke (`next start -p 3100`, no `PANEL_DEV_ENABLED`): `/` → 307 `/es` (`Accept-Language: en-GB` → `/en`,
+  `Vary: Accept-Language`); `/servicios/ayudas-y-subvenciones` → 308 `/es/servicios/ayudas-y-subvenciones`;
+  `/blog?tema=Ayudas` → 308 `/es/blog?tema=Ayudas`; `/es`, `/en`, `/es/servicios/ayudas-y-subvenciones`,
+  `/en/services/grants-and-subsidies`, `/es/contacto`, `/en/contact`, `/es/quien-soy`, `/en/about`, legal pages,
+  `/es/blog`, `/en/blog` → 200; `/en/servicios/…`, `/es/services/…`, `/fr`, `/es/no-existe`, `/en/a/b`,
+  `/servicios/no-existe`, `/panel`, `/panel/nuevo` → 404 with the full not-found HTML (header + footer, `noindex`).
+  `<html lang="es">` on `/es`, `lang="en"` on `/en`; canonical, es/en/x-default alternates and `og:locale`
+  `es_ES`/`en_GB` per page. `/en/blog` lists only the 5 English posts. `/es/blog/articulo-ayudas` ↔
+  `/en/blog/grants-article` carry the hreflang pair and switch to each other; untranslated
+  `/es/blog/articulo-catastro` has only es + x-default and its switcher goes to `/en/blog`. Contact labels in each
+  language; the English form links `/en/privacy`. Sitemap: 41 URLs with `xhtml:link` alternates. Dev (:3000, flag on):
+  `/panel` 200, editor shows "Idioma" and "Traducción de" (optgroups Español / Inglés).
+- Not checked: contact action POST per locale, switcher and menus in a real browser.
+
 ## Native review (RDD)
 - Assess `54441b2..dca1b5a` (untracked excluded): risk `medium`, `review_due: slice_budget_reached` (41 paths, 2177 lines).
 - Preflight STATUS stopped at `collect: intended_untracked_selection_required` (untracked: `.atl/`, `AGENTS.md`);
@@ -163,8 +194,30 @@ Screens (from Maqueta B): Inicio, Servicio (template), Blog (list), Post (articl
   Status: unavailable / pending user decision. Engram mirror: pending (auto-mode could not review mem_save).
 
 ## Open notes
+- T13 decisions:
+  - URL map (public ↔ internal folder under `app/[lang]/(site)`): `/es` ↔ `/en`; `servicios/<es>` ↔
+    `services/<en>`; `quien-soy` ↔ `about`; `contacto` ↔ `contact`; `blog` ↔ `blog`; `aviso-legal` ↔ `legal-notice`;
+    `privacidad` ↔ `privacy`; `cookies` ↔ `cookies`. Folders use the English names; Proxy rewrites Spanish paths to
+    them, and the foreign or internal spelling (`/es/services/…`, `/en/servicios/…`) is a 404.
+  - Service slugs: proyectos-y-legalizaciones ↔ projects-and-permits; ayudas-y-subvenciones ↔ grants-and-subsidies;
+    peritaciones-y-tasaciones ↔ expert-reports-and-valuations; topografia-catastro-y-registro ↔
+    surveying-cadastre-and-land-registry; industria-agroalimentaria ↔ agri-food-industry; palmeras-y-arbolado ↔
+    palms-and-trees. Blog params: es `q/tema/pagina`, en `q/topic/page`; legacy `?tema=Ayudas` still matches.
+  - Redirects: `/` → 307 (Accept-Language may pick `en`, so it must not be cached as permanent); legacy unprefixed
+    URLs → 308 to `/es/…` only when the whole path matches a route (unknown → 404).
+  - 404s: Proxy rewrites to the unmatched `/_no-disponible/404` with the locale in a request header;
+    `app/global-not-found.tsx` (`experimental.globalNotFound`) answers with a real 404 and full HTML. Its static
+    shell has `<html lang="es">`; the localized body carries `lang`. A thrown `notFound()` under `app/[lang]` only
+    yields an error shell + RSC payload with Cache Components, so it is kept for unknown/draft posts only (200 +
+    `noindex`, unchanged limitation: Proxy does not read the post repository).
+  - Root layouts: `app/[lang]/layout.tsx` (site, `<html lang>` from the root param) and `app/panel/layout.tsx`
+    (Spanish, unprefixed). Panel saves revalidate `/[lang]` (layout) and `/sitemap.xml`.
+  - Blog split: each post has one locale; translations share `translationKey` (set from "Traducción de", else the
+    post id). hreflang only for existing translations, x-default only if the Spanish one exists.
+  - Translations for client review: "Expert reports and valuations", "Land Registry extract (nota simple)",
+    "APPCC (HACCP)", "Registered engineer no."; `site.ts` placeholders (`[plazo]`, `[Teléfono]`, hours) stay Spanish.
 - `AGENTS.md` generated by create-next-app is left untracked (outside writer surface); `next dev` re-creates it.
-- Nav "Servicios" points to `/#servicios` (no services index route planned).
+- Nav "Servicios" points to `/es#servicios` / `/en#services` (no services index route planned).
 - Credentials band markup in mockup is malformed (empty cells); rendered as two centered items.
 
 - T3/T4 decisions:
