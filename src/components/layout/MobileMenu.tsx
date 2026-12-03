@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import { Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 import { focusTrapTarget } from "./focusTrap";
@@ -30,6 +30,8 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
  */
 export function MobileMenu({ siteName, variant, children }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
+  // Bumped on every open so the body remounts and the services group starts collapsed.
+  const [generation, setGeneration] = useState(0);
   const dialogId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const openButtonRef = useRef<HTMLButtonElement>(null);
@@ -37,6 +39,10 @@ export function MobileMenu({ siteName, variant, children }: MobileMenuProps) {
   const wasOpen = useRef(false);
 
   const close = () => setOpen(false);
+  const openMenu = () => {
+    setGeneration((value) => value + 1);
+    setOpen(true);
+  };
 
   useEffect(() => {
     if (open) {
@@ -68,7 +74,10 @@ export function MobileMenu({ siteName, variant, children }: MobileMenuProps) {
       return;
     }
     if (event.key !== "Tab" || !dialogRef.current) return;
-    const focusable = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE));
+    // Links inside the collapsed services group are `inert`, so they are skipped.
+    const focusable = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+      (element) => !element.closest("[inert]"),
+    );
     const index = focusable.indexOf(document.activeElement as HTMLElement);
     const target = focusTrapTarget(index, focusable.length, event.shiftKey);
     if (target === null) return;
@@ -93,7 +102,7 @@ export function MobileMenu({ siteName, variant, children }: MobileMenuProps) {
         aria-expanded={open}
         aria-controls={dialogId}
         aria-label={copy.openMenu}
-        onClick={() => setOpen(true)}
+        onClick={openMenu}
       >
         <MenuIcon size={28} strokeWidth={2} />
       </button>
@@ -136,7 +145,7 @@ export function MobileMenu({ siteName, variant, children }: MobileMenuProps) {
             </button>
           </div>
         </div>
-        {children}
+        <Fragment key={generation}>{children}</Fragment>
       </div>
     </>
   );
