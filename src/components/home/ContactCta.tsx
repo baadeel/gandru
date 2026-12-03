@@ -13,7 +13,7 @@ export function ContactCta() {
       <PhotoBackdrop
         src="/images/costa-anaga.jpg"
         alt="Costa de Anaga con el Atlántico, montañas y un pueblo"
-        overlayClassName="bg-surface-dark/60"
+        overlayClassName="bg-surface-dark/72"
       />
       <div className="site-container relative flex flex-wrap items-end justify-between gap-8 py-24 md:py-32">
         <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-3.5">

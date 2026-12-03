@@ -10,7 +10,7 @@ export function ServiceHero({ service }: { service: Service }) {
   const { hero, lead } = service.detail;
   return (
     <section className="on-dark relative flex min-h-[540px] flex-col bg-surface-dark text-on-dark">
-      <PhotoBackdrop src={hero.image.src} alt={hero.image.alt} overlayClassName="bg-surface-dark/55" eager />
+      <PhotoBackdrop src={hero.image.src} alt={hero.image.alt} overlayClassName="bg-surface-dark/70" eager />
       <div className="site-container relative mt-auto flex flex-col gap-5 pt-28 pb-20">
         <Breadcrumb
           tone="light"

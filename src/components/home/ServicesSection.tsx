@@ -46,7 +46,7 @@ export function ServicesSection() {
           <PhotoBackdrop
             src="/images/plataneras-tierra-roja.jpg"
             alt="Fila de plataneras sobre tierra roja en una finca"
-            overlayClassName="bg-surface-dark/55"
+            overlayClassName="bg-surface-dark/70"
             sizes="(min-width: 1240px) 1176px, 100vw"
           />
           <span className="relative flex max-w-[680px] flex-col gap-3.5 p-7 md:p-11">

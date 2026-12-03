@@ -11,7 +11,7 @@ export function HomeHero() {
       <PhotoBackdrop
         src="/images/costa-norte-tenerife.jpg"
         alt="Vista aérea de la costa norte de Tenerife con bancales, plataneras y un pueblo"
-        overlayClassName="bg-surface-dark/50"
+        overlayClassName="bg-surface-dark/65"
         eager
       />
       <div className="site-container relative mt-auto flex flex-col gap-6 pt-32 pb-24">

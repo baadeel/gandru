@@ -20,7 +20,7 @@ export default function ContactPage() {
           <PhotoBackdrop
             src="/images/costa-anaga.jpg"
             alt="Costa de Anaga con el Atlántico y las montañas"
-            overlayClassName="bg-surface-dark/55"
+            overlayClassName="bg-surface-dark/70"
             eager
           />
           <div className="site-container relative flex flex-col gap-4 pt-20 pb-18 md:pt-24 md:pb-22">
