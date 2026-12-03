@@ -1,10 +1,13 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { primaryCta } from "@/content/navigation";
 
-/** Dark closing band with a heading and the primary call to action. */
+/**
+ * Closing band with a heading and the primary call to action. Sand ("jable")
+ * with a toba top rule so it never merges with the dark footer below it.
+ */
 export function CtaBand({ id, children }: { id: string; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={id} className="on-dark bg-surface-dark text-on-dark">
+    <section aria-labelledby={id} className="border-t-6 border-t-brand bg-surface-sand text-ink">
       <div className="site-container flex flex-wrap items-center justify-between gap-8 py-20 md:py-24">
         <h2
           id={id}
