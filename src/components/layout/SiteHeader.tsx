@@ -17,9 +17,11 @@ type SiteHeaderProps = {
   variant?: HeaderVariant;
   /** Main navigation item to mark as the current page. */
   activeKey?: NavKey;
+  /** Service page being viewed, marked as current in the mobile menu. */
+  activeServiceSlug?: string;
 };
 
-export function SiteHeader({ variant = "solid", activeKey }: SiteHeaderProps) {
+export function SiteHeader({ variant = "solid", activeKey, activeServiceSlug }: SiteHeaderProps) {
   const isOverlay = variant === "overlay";
 
   return (
@@ -69,7 +71,7 @@ export function SiteHeader({ variant = "solid", activeKey }: SiteHeaderProps) {
         </nav>
 
         <MobileMenu siteName={site.name} variant={variant}>
-          <MobileMenuContent activeKey={activeKey} />
+          <MobileMenuContent activeKey={activeKey} activeServiceSlug={activeServiceSlug} />
         </MobileMenu>
       </div>
     </StickyHeader>

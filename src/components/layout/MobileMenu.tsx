@@ -5,13 +5,14 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 import { focusTrapTarget } from "./focusTrap";
+import { mobileMenuCopy as copy } from "./mobileMenuCopy";
 import type { HeaderVariant } from "./navStyles";
 
 type MobileMenuProps = {
   /** Wordmark shown in the menu's top row (links home). */
   siteName: string;
   variant: HeaderVariant;
-  /** Menu body (service cards, links, contact block), rendered on the server. */
+  /** Menu body (service links, main links, contact block), rendered on the server. */
   children: ReactNode;
 };
 
@@ -22,7 +23,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
 
 /**
  * Full-screen main navigation for viewports below `lg`. The dialog stays in the DOM (closed it is
- * `display: none`, so its lazy images are not fetched) and fades/slides in with `@starting-style`;
+ * `display: none`) and fades/slides in with `@starting-style`;
  * `transition-discrete` keeps it displayed until the exit transition ends.
  * While open: body scroll is locked, focus is trapped, Escape or any link closes it, and it closes
  * itself if the viewport grows to `lg`. Focus moves to the close button and returns to the hamburger.
@@ -75,7 +76,7 @@ export function MobileMenu({ siteName, variant, children }: MobileMenuProps) {
     focusable[target].focus();
   };
 
-  // Any link inside the menu (cards, text links, contact buttons) closes it.
+  // Any link inside the menu (service rows, main links, contact buttons) closes it.
   const onClick = (event: MouseEvent<HTMLDivElement>) => {
     if ((event.target as Element).closest("a")) close();
   };
@@ -91,7 +92,7 @@ export function MobileMenu({ siteName, variant, children }: MobileMenuProps) {
         )}
         aria-expanded={open}
         aria-controls={dialogId}
-        aria-label="Abrir menú"
+        aria-label={copy.openMenu}
         onClick={() => setOpen(true)}
       >
         <MenuIcon size={28} strokeWidth={2} />
@@ -102,7 +103,7 @@ export function MobileMenu({ siteName, variant, children }: MobileMenuProps) {
         id={dialogId}
         role="dialog"
         aria-modal="true"
-        aria-label="Menú principal"
+        aria-label={copy.dialogLabel}
         data-state={open ? "open" : "closed"}
         inert={!open}
         onKeyDown={onKeyDown}
@@ -128,7 +129,7 @@ export function MobileMenu({ siteName, variant, children }: MobileMenuProps) {
               ref={closeButtonRef}
               type="button"
               className="inline-flex size-12 items-center justify-center rounded-md text-ink"
-              aria-label="Cerrar menú"
+              aria-label={copy.closeMenu}
               onClick={close}
             >
               <CloseIcon size={28} strokeWidth={2} />
