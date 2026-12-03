@@ -3,8 +3,9 @@ import { legalLinks, primaryCta } from "@/content/navigation";
 import { footerServiceSlugs, getService, serviceHref } from "@/content/services";
 import { site } from "@/content/site";
 
-const linkClass = "text-on-dark-muted";
-const columnClass = "flex flex-col gap-2";
+/** Links get a 44px tap height on touch layouts; desktop keeps the compact list. */
+const linkClass = "inline-flex min-h-11 items-center self-start text-on-dark-muted lg:min-h-0";
+const columnClass = "flex flex-col gap-1 lg:gap-2";
 
 export function SiteFooter() {
   return (

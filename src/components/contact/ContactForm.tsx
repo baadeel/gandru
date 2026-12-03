@@ -217,15 +217,16 @@ export function ContactForm({ action }: ContactFormProps) {
       </div>
 
       <div className="col-span-full flex flex-col gap-1.5">
-        <div className="flex items-start gap-3 text-meta leading-normal">
+        <div className="flex min-h-11 items-center gap-3 text-meta leading-normal">
           <input
             {...describe(state, "privacyAccepted")}
             type="checkbox"
             defaultChecked={values?.privacyAccepted}
             required
-            className="m-0 size-[22px] shrink-0 accent-accent"
+            className="m-0 size-6 shrink-0 cursor-pointer accent-accent"
           />
-          <label htmlFor="contacto-privacyAccepted">
+          {/* Vertical padding makes the whole label row a 44px tap target for the checkbox. */}
+          <label htmlFor="contacto-privacyAccepted" className="cursor-pointer py-2.5">
             He leído y acepto la <Link href="/privacidad">política de privacidad</Link>
             <RequiredMark />
           </label>

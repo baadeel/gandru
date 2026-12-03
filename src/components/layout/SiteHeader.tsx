@@ -47,7 +47,7 @@ export function SiteHeader({ variant = "solid", activeKey }: SiteHeaderProps) {
                 key={item.key}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={navLinkClass(variant, isActive)}
+                className={cn("inline-flex min-h-11 items-center", navLinkClass(variant, isActive))}
               >
                 {item.label}
               </Link>
