@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { PhoneIcon } from "@/components/ui/icons";
 import { mainNav, primaryCta, type NavKey } from "@/content/navigation";
-import { site } from "@/content/site";
+import { phoneHref, site } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { MobileMenu } from "./MobileMenu";
 import { navLinkClass, type HeaderVariant } from "./navStyles";
@@ -52,6 +53,17 @@ export function SiteHeader({ variant = "solid", activeKey }: SiteHeaderProps) {
               </Link>
             );
           })}
+          <a
+            href={phoneHref()}
+            aria-label={`Llamar al ${site.phone}`}
+            className={cn(
+              "inline-flex min-h-11 items-center gap-2 font-semibold no-underline",
+              isOverlay ? "text-(--header-fg)" : "text-ink",
+            )}
+          >
+            <PhoneIcon size={18} />
+            {site.phone}
+          </a>
           <ButtonLink href={primaryCta.href}>{primaryCta.label}</ButtonLink>
         </nav>
 
