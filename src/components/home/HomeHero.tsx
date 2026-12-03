@@ -2,6 +2,7 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { PhotoBackdrop } from "@/components/ui/PhotoBackdrop";
 import { TextLink } from "@/components/ui/TextLink";
 import { primaryCta } from "@/content/navigation";
+import { site } from "@/content/site";
 
 /** Full-bleed hero; the overlay SiteHeader is positioned on top of it. */
 export function HomeHero() {
@@ -27,6 +28,9 @@ export function HomeHero() {
             Cómo trabajo
           </TextLink>
         </div>
+        <p className="-mt-2 text-meta font-semibold text-on-dark-muted">
+          Te respondo en {site.responseTime} · Estudio previo desde {site.studyPrice}
+        </p>
       </div>
     </section>
   );
