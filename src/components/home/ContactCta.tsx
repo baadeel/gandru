@@ -2,8 +2,11 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { PhotoBackdrop } from "@/components/ui/PhotoBackdrop";
 import { primaryCta } from "@/content/navigation";
 import { site } from "@/content/site";
+import { format, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
 
-export function ContactCta() {
+export function ContactCta({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+  const cta = primaryCta(locale, dict);
   return (
     <section
       aria-labelledby="cta-titulo"
@@ -11,7 +14,7 @@ export function ContactCta() {
     >
       <PhotoBackdrop
         src="/images/costa-anaga.jpg"
-        alt="Costa de Anaga con el Atlántico, montañas y un pueblo"
+        alt={dict.home.ctaImageAlt}
         overlayClassName="bg-surface-dark/72"
       />
       <div className="site-container relative flex flex-wrap items-end justify-between gap-8 py-24 md:py-32">
@@ -20,14 +23,14 @@ export function ContactCta() {
             id="cta-titulo"
             className="text-[length:clamp(2rem,4vw,3.25rem)] leading-[1.05] font-extrabold tracking-[-0.02em]"
           >
-            ¿Tienes una parcela o una obra que legalizar?
+            {dict.home.ctaHeading}
           </h2>
           <p className="text-intro text-on-dark-muted">
-            Estudio previo desde {site.studyPrice}. Te respondo en {site.responseTime}.
+            {format(dict.home.ctaText, { studyPrice: site.studyPrice, responseTime: site.responseTime })}
           </p>
-          <p className="text-on-dark-muted">O llama al {site.phone}</p>
+          <p className="text-on-dark-muted">{format(dict.common.orCall, { phone: site.phone })}</p>
         </div>
-        <ButtonLink href={primaryCta.href}>{primaryCta.label}</ButtonLink>
+        <ButtonLink href={cta.href}>{cta.label}</ButtonLink>
       </div>
     </section>
   );

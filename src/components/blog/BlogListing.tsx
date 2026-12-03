@@ -1,4 +1,6 @@
-import { featuredPostSlug, parseBlogSearch, startHereSlugs } from "@/content/blog";
+import { featuredPostKey, parseBlogSearch, startHereKeys } from "@/content/blog";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
 import { getPostRepository, type Post } from "@/modules/blog";
 import { BlogHero } from "./BlogHero";
 import { FeaturedPostCard, GuideCard, PostCard } from "./PostCard";
@@ -6,36 +8,44 @@ import { Pagination } from "./Pagination";
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
-async function editorialPicks(): Promise<{ guides: Post[]; featured: Post | null }> {
-  const repository = getPostRepository();
+/** The version in `locale` of the post with this translation key, if it is published. */
+async function inLocale(locale: Locale, translationKey: string): Promise<Post | null> {
+  const translations = await getPostRepository().findTranslations(translationKey);
+  return translations.find((post) => post.locale === locale) ?? null;
+}
+
+/** Editorial picks (by translation key), each in the page's language when it exists there. */
+async function editorialPicks(locale: Locale): Promise<{ guides: Post[]; featured: Post | null }> {
   const [guides, featured] = await Promise.all([
-    Promise.all(startHereSlugs.map((slug) => repository.getBySlug(slug))),
-    repository.getBySlug(featuredPostSlug),
+    Promise.all(startHereKeys.map((key) => inLocale(locale, key))),
+    inLocale(locale, featuredPostKey),
   ]);
   return { guides: guides.filter((post): post is Post => post !== null), featured };
 }
 
-/** Search-param dependent part of /blog; render inside <Suspense>. */
-export async function BlogListing({ searchParams }: { searchParams: Promise<SearchParams> }) {
-  const { category, query, page } = parseBlogSearch(await searchParams);
+type BlogListingProps = { locale: Locale; dict: Dictionary; searchParams: Promise<SearchParams> };
+
+/** Search-param dependent part of the blog index; render inside <Suspense>. Lists only posts in `locale`. */
+export async function BlogListing({ locale, dict, searchParams }: BlogListingProps) {
+  const { category, query, page } = parseBlogSearch(locale, await searchParams);
   const isLanding = !category && !query && page === 1;
   const [result, picks] = await Promise.all([
-    getPostRepository().listPublished({ category, query, page }),
-    isLanding ? editorialPicks() : Promise.resolve({ guides: [], featured: null }),
+    getPostRepository().listPublished({ locale, category, query, page }),
+    isLanding ? editorialPicks(locale) : Promise.resolve({ guides: [], featured: null }),
   ]);
 
   return (
     <>
-      <BlogHero category={category} query={query} />
+      <BlogHero locale={locale} dict={dict} category={category} query={query} />
 
       {picks.guides.length > 0 && (
         <section aria-labelledby="empieza-titulo">
           <div className="site-container flex flex-col gap-7 pt-16 pb-8">
             <div className="flex max-w-[680px] flex-col gap-2">
               <h2 id="empieza-titulo" className="text-[34px] font-extrabold tracking-[-0.02em]">
-                Empieza aquí
+                {dict.blog.startHereHeading}
               </h2>
-              <p className="text-lg leading-[1.6]">Tres guías para entender tu finca antes de dar el primer paso.</p>
+              <p className="text-lg leading-[1.6]">{dict.blog.startHereIntro}</p>
             </div>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-6">
               {picks.guides.map((post) => (
@@ -47,14 +57,14 @@ export async function BlogListing({ searchParams }: { searchParams: Promise<Sear
       )}
 
       {picks.featured && (
-        <section aria-label="Artículo destacado" className="site-container pt-18 pb-6">
+        <section aria-label={dict.blog.featuredLabel} className="site-container pt-18 pb-6">
           <FeaturedPostCard post={picks.featured} />
         </section>
       )}
 
       <section aria-labelledby="ultimos-titulo" className="site-container flex flex-col gap-7 py-16">
         <h2 id="ultimos-titulo" className="text-[34px] font-extrabold tracking-[-0.02em]">
-          Últimos artículos
+          {dict.blog.latestHeading}
         </h2>
         {result.items.length > 0 ? (
           <div className="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-x-7 gap-y-12">
@@ -63,11 +73,17 @@ export async function BlogListing({ searchParams }: { searchParams: Promise<Sear
             ))}
           </div>
         ) : (
-          <p className="text-lg text-ink-muted">No hay artículos que coincidan con tu búsqueda.</p>
+          <p className="text-lg text-ink-muted">{dict.blog.empty}</p>
         )}
       </section>
 
-      <Pagination page={page} totalPages={result.totalPages} search={{ category, query }} />
+      <Pagination
+        locale={locale}
+        page={page}
+        totalPages={result.totalPages}
+        search={{ category, query }}
+        labels={{ navigation: dict.blog.paginationLabel, previous: dict.blog.previous, next: dict.blog.next }}
+      />
     </>
   );
 }

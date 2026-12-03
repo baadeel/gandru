@@ -2,12 +2,12 @@ import Image from "next/image";
 import type { PostBlock } from "@/modules/blog";
 
 /** Renders structured article blocks as plain-text elements (no raw HTML). */
-function Block({ block }: { block: PostBlock }) {
+function Block({ block, summaryHeading }: { block: PostBlock; summaryHeading: string }) {
   switch (block.type) {
     case "summary":
       return (
-        <aside aria-label="En resumen" className="flex flex-col gap-2.5 rounded-card bg-surface-sand px-[26px] py-6">
-          <strong className="font-display text-xl">En resumen</strong>
+        <aside aria-label={summaryHeading} className="flex flex-col gap-2.5 rounded-card bg-surface-sand px-[26px] py-6">
+          <strong className="font-display text-xl">{summaryHeading}</strong>
           <ul className="flex list-disc flex-col gap-1.5 pl-5">
             {block.items.map((item, index) => (
               <li key={index}>{item}</li>
@@ -50,11 +50,11 @@ function Block({ block }: { block: PostBlock }) {
   }
 }
 
-export function PostBody({ blocks }: { blocks: PostBlock[] }) {
+export function PostBody({ blocks, summaryHeading }: { blocks: PostBlock[]; summaryHeading: string }) {
   return (
     <>
       {blocks.map((block, index) => (
-        <Block key={index} block={block} />
+        <Block key={index} block={block} summaryHeading={summaryHeading} />
       ))}
     </>
   );

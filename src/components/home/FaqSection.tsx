@@ -1,22 +1,17 @@
 import { FaqItem } from "@/components/ui/FaqItem";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { homeContent } from "@/content/home";
+import type { Locale } from "@/i18n/config";
 
-const faqs = [
-  { question: "¿Se puede legalizar una construcción antigua en suelo rústico?", answer: "[Respuesta]" },
-  { question: "¿Qué puedo construir en mi finca rústica?", answer: "[Respuesta]" },
-  { question: "¿Cuánto tarda la licencia de una nave agrícola?", answer: "[Respuesta]" },
-  { question: "¿Qué ayudas hay para modernizar mi explotación?", answer: "[Respuesta]" },
-];
-
-export function FaqSection() {
+export function FaqSection({ locale, heading }: { locale: Locale; heading: string }) {
   return (
     <section aria-labelledby="faq-titulo">
       <div className="site-container flex flex-wrap gap-14 py-20 md:py-28">
         <SectionHeading id="faq-titulo" className="min-w-0 flex-[1_1_300px]">
-          Preguntas frecuentes
+          {heading}
         </SectionHeading>
         <div className="flex min-w-0 flex-[2_1_560px] flex-col gap-3">
-          {faqs.map((faq) => (
+          {homeContent[locale].faqs.map((faq) => (
             <FaqItem key={faq.question} {...faq} className="bg-surface-sand" questionClassName="text-xl" />
           ))}
         </div>

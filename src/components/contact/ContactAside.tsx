@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ClockIcon, EmailIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { phoneHref, site, whatsappHref } from "@/content/site";
+import type { Dictionary } from "@/i18n/dictionaries";
 
 type ContactRowProps = {
   icon: ReactNode;
@@ -38,21 +39,22 @@ function ContactRow({ icon, label, value, href }: ContactRowProps) {
   );
 }
 
-export function ContactAside() {
+export function ContactAside({ dict }: { dict: Dictionary }) {
+  const copy = dict.contact.aside;
   return (
     <aside className="flex min-w-0 flex-[1_1_320px] flex-col gap-7">
       <div className="flex flex-col gap-3 rounded-card bg-surface-sand p-7">
-        <h2 className="text-2xl font-bold">¿Prefieres llamar?</h2>
+        <h2 className="text-2xl font-bold">{copy.callHeading}</h2>
         <ul className="flex flex-col">
-          <ContactRow icon={<PhoneIcon />} label="Teléfono" value={site.phone} href={phoneHref()} />
-          <ContactRow icon={<WhatsAppIcon />} label="WhatsApp" value="Escríbeme un mensaje" href={whatsappHref()} />
-          <ContactRow icon={<EmailIcon />} label="Email" value={site.email} href={`mailto:${site.email}`} />
-          <ContactRow icon={<ClockIcon />} label="Horario" value={site.hours} />
+          <ContactRow icon={<PhoneIcon />} label={copy.phone} value={site.phone} href={phoneHref()} />
+          <ContactRow icon={<WhatsAppIcon />} label={copy.whatsapp} value={copy.whatsappValue} href={whatsappHref()} />
+          <ContactRow icon={<EmailIcon />} label={copy.email} value={site.email} href={`mailto:${site.email}`} />
+          <ContactRow icon={<ClockIcon />} label={copy.hours} value={site.hours} />
         </ul>
       </div>
       <div className="flex flex-col gap-2.5">
-        <h2 className="text-[21px] font-bold">Dónde trabajo</h2>
-        <span className="text-ink-muted">En toda la isla de Tenerife, del norte al sur.</span>
+        <h2 className="text-[21px] font-bold">{copy.areaHeading}</h2>
+        <span className="text-ink-muted">{copy.areaText}</span>
       </div>
     </aside>
   );

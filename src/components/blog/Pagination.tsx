@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { blogHref, type BlogSearch } from "@/content/blog";
+import type { Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
 
 type PaginationProps = {
+  locale: Locale;
   page: number;
   totalPages: number;
   /** Current filters, kept on every page link. */
   search: Omit<BlogSearch, "page">;
+  labels: { navigation: string; previous: string; next: string };
 };
 
 const itemClass =
@@ -14,14 +17,14 @@ const itemClass =
 /** Links to other pages: quiet toba outline, soft toba fill on hover. */
 const linkClass = "border-border bg-surface text-accent hover:border-accent hover:bg-accent-soft hover:text-accent";
 
-export function Pagination({ page, totalPages, search }: PaginationProps) {
+export function Pagination({ locale, page, totalPages, search, labels }: PaginationProps) {
   if (totalPages <= 1) {
     return null;
   }
   const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
   const edge = (label: string, target: number, enabled: boolean) =>
     enabled ? (
-      <Link href={blogHref({ ...search, page: target })} className={cn(itemClass, linkClass)}>
+      <Link href={blogHref(locale, { ...search, page: target })} className={cn(itemClass, linkClass)}>
         {label}
       </Link>
     ) : (
@@ -31,12 +34,12 @@ export function Pagination({ page, totalPages, search }: PaginationProps) {
     );
 
   return (
-    <nav aria-label="Paginación" className="site-container flex flex-wrap justify-center gap-2 pb-22">
-      {edge("Anterior", page - 1, page > 1)}
+    <nav aria-label={labels.navigation} className="site-container flex flex-wrap justify-center gap-2 pb-22">
+      {edge(labels.previous, page - 1, page > 1)}
       {pages.map((number) => (
         <Link
           key={number}
-          href={blogHref({ ...search, page: number })}
+          href={blogHref(locale, { ...search, page: number })}
           aria-current={number === page ? "page" : undefined}
           className={cn(
             itemClass,
@@ -46,7 +49,7 @@ export function Pagination({ page, totalPages, search }: PaginationProps) {
           {number}
         </Link>
       ))}
-      {edge("Siguiente", page + 1, page < totalPages)}
+      {edge(labels.next, page + 1, page < totalPages)}
     </nav>
   );
 }

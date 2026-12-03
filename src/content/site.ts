@@ -1,14 +1,13 @@
 /**
- * Site-wide business details. Bracketed values are placeholders from the
- * Maqueta B mockup and must be replaced with the client's real data.
+ * Site-wide business details, shared by every language. Bracketed values are placeholders
+ * from the Maqueta B mockup and must be replaced with the client's real data; they stay
+ * single-sourced here (translated copy lives in `src/i18n/dictionaries`).
  */
 export const site = {
   name: "Proyectos Rústicos",
   /** Public origin (no trailing slash): `NEXT_PUBLIC_SITE_URL` or the production domain. */
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://proyectosrusticos.com").replace(/\/+$/, ""),
-  tagline: "Ingeniería agrícola en Tenerife",
   engineerName: "[Nombre]",
-  engineerRole: "Ingeniero Agrícola",
   licenseNumber: "[—]",
   phone: "[Teléfono]",
   email: "[Email]",

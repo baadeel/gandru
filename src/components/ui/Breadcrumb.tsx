@@ -6,16 +6,18 @@ export type BreadcrumbItem = { label: string; href?: string };
 
 type BreadcrumbProps = {
   items: BreadcrumbItem[];
+  /** Accessible name of the trail ("Ruta" / "Breadcrumb"). */
+  label: string;
   /** `light` is for dark bands and photos. */
   tone?: "default" | "light";
   className?: string;
 };
 
 /** "Ruta" navigation: items with `href` are links, the rest plain text. */
-export function Breadcrumb({ items, tone = "default", className }: BreadcrumbProps) {
+export function Breadcrumb({ items, label, tone = "default", className }: BreadcrumbProps) {
   const isLight = tone === "light";
   return (
-    <nav aria-label="Ruta" className={cn("text-meta", isLight ? "text-on-dark-muted" : "text-ink-muted", className)}>
+    <nav aria-label={label} className={cn("text-meta", isLight ? "text-on-dark-muted" : "text-ink-muted", className)}>
       {items.map((item, index) => (
         <Fragment key={`${item.label}-${index}`}>
           {index > 0 && " / "}

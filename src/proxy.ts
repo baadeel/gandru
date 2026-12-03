@@ -1,45 +1,56 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { findService } from "@/content/services";
+import { findServiceBySlug } from "@/content/services";
+import type { Locale } from "@/i18n/config";
+import { NOT_FOUND_LOCALE_HEADER, NOT_FOUND_PATH, routeRequest } from "@/i18n/request-routing";
+import type { RouteKey } from "@/i18n/routes";
 import { isPanelEnabled } from "@/lib/panel-access";
 
-/** Path no route matches: rewriting to it renders the not-found page with a 404 status. */
-const NOT_FOUND_PATH = "/_no-disponible";
-
-function decode(segment: string): string | null {
-  try {
-    return decodeURIComponent(segment);
-  } catch {
-    return null;
-  }
-}
-
-function notFoundResponse(request: NextRequest): NextResponse {
-  return NextResponse.rewrite(new URL(NOT_FOUND_PATH, request.url), { status: 404 });
+/**
+ * Services are static content, so unknown slugs are rejected here. Blog slugs are not checked:
+ * posts live in the repository, which Proxy must not rely on (it may run in a separate module graph
+ * from the app), so unknown posts get the page-level not-found UI.
+ */
+function isKnownSlug(route: RouteKey, locale: Locale, slug: string): boolean {
+  return route !== "service" || findServiceBySlug(locale, slug) !== undefined;
 }
 
 /**
- * Runs before rendering starts, so it can still answer with a real HTTP 404
- * (page-level `notFound()` streams after a 200 with Cache Components).
+ * Runs before rendering starts, so it can answer with real redirects and real HTTP 404s
+ * (page-level `notFound()` streams after a 200 with Cache Components). The URL policy itself is the
+ * pure, unit-tested `routeRequest` (`src/i18n/request-routing.ts`).
  */
 export function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const decision = routeRequest(request.nextUrl.pathname, {
+    acceptLanguage: request.headers.get("accept-language"),
+    panelEnabled: isPanelEnabled(),
+    isKnownSlug,
+  });
 
-  if (pathname.startsWith("/panel") && !isPanelEnabled()) {
-    return notFoundResponse(request);
+  switch (decision.type) {
+    case "next":
+      return NextResponse.next();
+    case "rewrite": {
+      const url = request.nextUrl.clone();
+      url.pathname = decision.pathname;
+      return NextResponse.rewrite(url);
+    }
+    case "redirect": {
+      const url = request.nextUrl.clone();
+      url.pathname = decision.pathname;
+      const response = NextResponse.redirect(url, decision.status);
+      // `/` picks the language from Accept-Language, so caches must keep one answer per language.
+      if (decision.status === 307) response.headers.set("Vary", "Accept-Language");
+      return response;
+    }
+    case "notFound": {
+      const headers = new Headers(request.headers);
+      headers.set(NOT_FOUND_LOCALE_HEADER, decision.locale);
+      return NextResponse.rewrite(new URL(NOT_FOUND_PATH, request.url), { status: 404, request: { headers } });
+    }
   }
-
-  // Services are static content, so unknown slugs can be rejected here. Blog
-  // slugs are not checked: posts live in the repository, which Proxy must not
-  // rely on (it may run in a separate module graph from the app).
-  const serviceSegment = /^\/servicios\/([^/]+)\/?$/.exec(pathname)?.[1];
-  const serviceSlug = serviceSegment && decode(serviceSegment);
-  if (serviceSegment && (!serviceSlug || !findService(serviceSlug))) {
-    return notFoundResponse(request);
-  }
-
-  return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/panel", "/panel/:path*", "/servicios/:slug"],
+  // Everything except Next internals, public images and root metadata files.
+  matcher: ["/((?!_next/|images/|icon\\.svg|sitemap\\.xml|robots\\.txt).*)"],
 };
