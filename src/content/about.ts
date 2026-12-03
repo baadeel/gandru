@@ -1,3 +1,5 @@
+import { site } from "@/content/site";
+
 /**
  * "Quién soy" copy from the Maqueta B mockup. Bracketed values are
  * placeholders the client must replace with real data.
@@ -10,7 +12,7 @@ export const about = {
   facts: [
     { term: "Colegiación", value: "[Colegio] nº [—]" },
     { term: "Formación", value: "[Titulación y universidad]" },
-    { term: "Experiencia", value: "[X] años, [X] expedientes" },
+    { term: "Respuesta", value: `Te respondo en ${site.responseTime}` },
     { term: "Ámbito", value: "Toda la isla de Tenerife" },
   ],
   story: [

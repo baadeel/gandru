@@ -19,8 +19,8 @@ export function AboutSection() {
           <SectionHeading id="sobre-mi-titulo">Quién firma tus proyectos</SectionHeading>
           <p className="font-display text-2xl font-bold">[Nombre], Ingeniero Agrícola</p>
           <p className="text-lead leading-[1.6]">
-            [Dos o tres líneas en primera persona: formación, años en el campo de Tenerife y por qué se
-            dedica a esto.]
+            [Dos o tres líneas en primera persona: formación, relación con el campo de Tenerife y por qué
+            se dedica a esto.]
           </p>
           <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))] gap-x-8 gap-y-3.5">
             {facts.map((fact) => (
