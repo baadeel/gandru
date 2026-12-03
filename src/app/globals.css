@@ -48,6 +48,7 @@
   --text-lead: 1.1875rem; /* 19px */
   --text-intro: 1.3125rem; /* 21px */
   --text-section: clamp(2.125rem, 4vw, 3rem); /* 34px → 48px */
+  --text-section--line-height: 1.08; /* tight leading when a heading wraps */
   --text-hero: clamp(2.625rem, 6vw, 5.25rem); /* 42px → 84px */
 
   --radius-card: 10px;

@@ -1,3 +1,4 @@
+import { MapPinIcon } from "@/components/ui/icons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const regions = [
@@ -32,14 +33,20 @@ export function ServiceAreaSection() {
             En toda la isla. Trámites con el Cabildo de Tenerife y los 31 ayuntamientos.
           </p>
         </div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-x-10 gap-y-8">
+        {/* Zone cards stand in for a map; a real map image of Tenerife can replace or sit beside them later. */}
+        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {regions.map((region) => (
-            <div key={region.name} className="flex flex-col gap-2">
-              <h3 className="text-[22px] font-extrabold text-accent">{region.name}</h3>
-              <p className="leading-[1.7]">{region.municipalities}</p>
-            </div>
+            <li key={region.name} className="flex flex-col gap-3 rounded-card bg-surface p-6">
+              <div className="flex items-center gap-3">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
+                  <MapPinIcon size={20} />
+                </span>
+                <h3 className="text-xl leading-tight font-extrabold text-accent">{region.name}</h3>
+              </div>
+              <p className="text-meta leading-[1.65] text-ink-muted">{region.municipalities}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
