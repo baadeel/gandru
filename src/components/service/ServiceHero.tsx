@@ -1,7 +1,6 @@
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { PhotoBackdrop } from "@/components/ui/PhotoBackdrop";
-import { PhotoCaption } from "@/components/ui/PhotoCaption";
 import { primaryCta } from "@/content/navigation";
 import type { Service } from "@/content/services";
 import { site } from "@/content/site";
@@ -25,7 +24,6 @@ export function ServiceHero({ service }: { service: Service }) {
           <span className="text-lg font-bold">Estudio previo desde {site.studyPrice}</span>
         </div>
       </div>
-      {hero.caption && <PhotoCaption>{hero.caption}</PhotoCaption>}
     </section>
   );
 }

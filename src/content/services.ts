@@ -7,7 +7,7 @@ export type ServiceImage = { src: string; alt: string };
 
 export type ServiceDetail = {
   /** Hero photo and the place name shown in its corner. */
-  hero: { image: ServiceImage; caption?: string };
+  hero: { image: ServiceImage };
   /** Hero intro paragraph under the title. */
   lead: string;
   /** "Qué incluye" items. */
@@ -71,7 +71,6 @@ export const services: Service[] = [
           src: "/images/bancales-anaga.jpg",
           alt: "Bancales de Anaga con construcciones agrícolas sobre el océano",
         },
-        caption: "Anaga, Tenerife",
       },
       lead: "Para construir o regularizar naves, almacenes, invernaderos, balsas o caminos en tu finca de Tenerife. Primero te digo si se puede; después lo tramito hasta la licencia.",
       includes: [
@@ -158,7 +157,6 @@ export const services: Service[] = [
     detail: placeholderDetail(
       {
         image: { src: "/images/paisaje-seco-pitas.jpg", alt: "Paisaje seco con pitas en el sur de Tenerife" },
-        caption: "Sur de Tenerife",
       },
       // Scope line taken from the mockup's blog category description.
       "Licencias, registro sanitario y APPCC para bodegas, queserías y obradores.",

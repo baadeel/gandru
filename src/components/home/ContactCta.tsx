@@ -1,6 +1,5 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { PhotoBackdrop } from "@/components/ui/PhotoBackdrop";
-import { PhotoCaption } from "@/components/ui/PhotoCaption";
 import { primaryCta } from "@/content/navigation";
 import { site } from "@/content/site";
 
@@ -30,7 +29,6 @@ export function ContactCta() {
         </div>
         <ButtonLink href={primaryCta.href}>{primaryCta.label}</ButtonLink>
       </div>
-      <PhotoCaption>Anaga, Tenerife</PhotoCaption>
     </section>
   );
 }
