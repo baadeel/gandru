@@ -23,11 +23,55 @@ const steps = [
   },
 ];
 
+const iconProps = {
+  width: 20,
+  height: 20,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.8,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  "aria-hidden": true,
+} as const;
+
 const requirements = [
-  "Referencia catastral de la finca",
-  "Nota simple del Registro",
-  "Fotos de la finca y de lo construido",
-  "Una idea de lo que quieres hacer",
+  {
+    label: "Referencia catastral de la finca",
+    icon: (
+      <svg {...iconProps}>
+        <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
+        <circle cx="12" cy="9.5" r="2.5" />
+      </svg>
+    ),
+  },
+  {
+    label: "Nota simple del Registro",
+    icon: (
+      <svg {...iconProps}>
+        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />
+        <path d="M14 3v5h5M9 13h6M9 17h4" />
+      </svg>
+    ),
+  },
+  {
+    label: "Fotos de la finca y de lo construido",
+    icon: (
+      <svg {...iconProps}>
+        <path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" />
+        <circle cx="12" cy="13" r="3.5" />
+      </svg>
+    ),
+  },
+  {
+    label: "Una idea de lo que quieres hacer",
+    icon: (
+      <svg {...iconProps}>
+        <path d="M9 18h6M10 21h4" />
+        <path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3Z" />
+      </svg>
+    ),
+  },
 ];
 
 export function ProcessSection() {
@@ -50,17 +94,22 @@ export function ProcessSection() {
 
         <aside
           aria-labelledby="proceso-requisitos-titulo"
-          className="grid gap-x-12 gap-y-4 rounded-card bg-surface-sand p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-center"
+          className="flex flex-col gap-6 rounded-card bg-surface-sand p-6 sm:p-8"
         >
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
             <h3 id="proceso-requisitos-titulo" className="text-2xl font-extrabold">
               Qué necesito de ti
             </h3>
             <span className="leading-normal text-ink-muted">Si te falta algo, lo pedimos juntos.</span>
           </div>
-          <ul className="grid list-disc gap-x-10 pl-5 leading-[1.9] sm:grid-cols-2">
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {requirements.map((item) => (
-              <li key={item}>{item}</li>
+              <li key={item.label} className="flex items-center gap-3 rounded-lg bg-surface p-4 leading-snug">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
+                  {item.icon}
+                </span>
+                <span className="font-semibold">{item.label}</span>
+              </li>
             ))}
           </ul>
         </aside>
