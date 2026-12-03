@@ -30,7 +30,7 @@ export function MobileMenu({ items, cta, variant, activeKey }: MobileMenuProps) 
         type="button"
         className={cn(
           "inline-flex size-12 items-center justify-center rounded-md lg:hidden",
-          variant === "overlay" ? "text-on-dark" : "text-ink",
+          variant === "overlay" ? "text-(--header-fg)" : "text-ink",
         )}
         aria-expanded={open}
         aria-controls={panelId}
@@ -47,10 +47,7 @@ export function MobileMenu({ items, cta, variant, activeKey }: MobileMenuProps) 
         aria-label="Principal"
         hidden={!open}
         onKeyDown={onKeyDown}
-        className={cn(
-          "basis-full rounded-card p-5 lg:hidden",
-          variant === "overlay" ? "bg-surface-dark/95" : "border border-border bg-surface",
-        )}
+        className="basis-full rounded-card border border-border bg-surface p-5 lg:hidden"
       >
         <ul className="flex flex-col gap-1">
           {items.map((item) => {
@@ -60,7 +57,7 @@ export function MobileMenu({ items, cta, variant, activeKey }: MobileMenuProps) 
                 <Link
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={cn("flex min-h-12 items-center", navLinkClass(variant, isActive))}
+                  className={cn("flex min-h-12 items-center", navLinkClass("solid", isActive))}
                   onClick={close}
                 >
                   {item.label}

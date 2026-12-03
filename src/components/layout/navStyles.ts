@@ -6,7 +6,7 @@ export type HeaderVariant = "overlay" | "solid";
 export function navLinkClass(variant: HeaderVariant, isActive: boolean): string {
   return cn(
     "font-semibold",
-    variant === "overlay" ? "text-on-dark" : "text-ink",
+    variant === "overlay" ? "text-(--header-fg)" : "text-ink",
     isActive ? "underline decoration-accent decoration-3 underline-offset-8" : "no-underline",
   );
 }

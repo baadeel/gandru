@@ -32,7 +32,7 @@ export function SiteHeader({ variant = "solid", activeKey }: SiteHeaderProps) {
           href="/"
           className={cn(
             "font-display text-2xl font-bold no-underline",
-            isOverlay ? "text-on-dark" : "text-ink",
+            isOverlay ? "text-(--header-fg)" : "text-ink",
           )}
         >
           {site.name}

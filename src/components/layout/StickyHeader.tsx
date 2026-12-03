@@ -4,11 +4,9 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { HeaderVariant } from "./navStyles";
 
-/** Scroll distance (px) over which the overlay header fades from transparent to picón. */
+/** Scroll distance (px) over which the home header fades from the hero photo to jable. */
 const FADE_DISTANCE = 160;
-/** Final opacity (%) of the picón background once fully scrolled. */
-const MAX_BG_ALPHA = 94;
-/** Scroll distance (px) after which the header counts as "scrolled" (shadow). */
+/** Scroll distance (px) after which the header counts as "scrolled" (soft shadow). */
 const SCROLLED_AT = 8;
 
 type StickyHeaderProps = {
@@ -17,14 +15,16 @@ type StickyHeaderProps = {
 };
 
 /**
- * Header pinned to the top while the page scrolls.
- * `overlay` (home): the picón background is tied to the scroll position, so it darkens continuously
- * with the hand instead of switching at a threshold; text stays white the whole time.
- * `solid`: white bar from the mockup that only gains a soft shadow.
- * Updates the DOM directly from one rAF per frame — no React re-render while scrolling.
+ * Header pinned to the top while the page scrolls; jable (sand) on every page.
+ * `overlay` (home): starts transparent over the hero photo with white text. Background and text
+ * colour are both tied to the scroll position through `--header-p`, so the bar blends into jable
+ * continuously instead of switching at a threshold. Children read the text colour from `--header-fg`.
+ * `solid`: jable from the start; only gains a soft shadow once scrolled.
+ * The DOM is updated from one rAF per frame — no React re-render while scrolling.
  */
 export function StickyHeader({ variant, children }: StickyHeaderProps) {
   const ref = useRef<HTMLElement>(null);
+  const isOverlay = variant === "overlay";
 
   useEffect(() => {
     const header = ref.current;
@@ -33,9 +33,12 @@ export function StickyHeader({ variant, children }: StickyHeaderProps) {
     const update = () => {
       frame = 0;
       const y = window.scrollY;
-      const progress = Math.min(Math.max(y / FADE_DISTANCE, 0), 1);
-      header.style.setProperty("--header-bg-alpha", `${(progress * MAX_BG_ALPHA).toFixed(1)}%`);
       header.dataset.scrolled = String(y > SCROLLED_AT);
+      if (!isOverlay) return;
+      const progress = Math.min(Math.max(y / FADE_DISTANCE, 0), 1);
+      header.style.setProperty("--header-p", `${(progress * 100).toFixed(1)}%`);
+      // White focus rings only while the bar is still dark (over the photo).
+      header.classList.toggle("on-dark", progress < 0.5);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -46,9 +49,7 @@ export function StickyHeader({ variant, children }: StickyHeaderProps) {
       window.removeEventListener("scroll", onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, []);
-
-  const isOverlay = variant === "overlay";
+  }, [isOverlay]);
 
   return (
     <header
@@ -59,8 +60,12 @@ export function StickyHeader({ variant, children }: StickyHeaderProps) {
         "transition-shadow duration-300 ease-out-strong",
         "data-[scrolled=true]:shadow-[0_8px_24px_-16px_rgb(0_0_0/0.45)]",
         isOverlay
-          ? "on-dark fixed inset-x-0 top-0 bg-surface-dark/(--header-bg-alpha)"
-          : "sticky top-0 border-b border-b-border bg-surface",
+          ? cn(
+              "on-dark fixed inset-x-0 top-0 [--header-p:0%]",
+              "bg-surface-sand/(--header-p)",
+              "[--header-fg:color-mix(in_oklab,var(--color-ink)_var(--header-p),var(--color-on-dark))]",
+            )
+          : "sticky top-0 bg-surface-sand",
       )}
     >
       {children}
