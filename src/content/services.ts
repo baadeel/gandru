@@ -146,7 +146,6 @@ export const services: Service[] = [
           src: "/images/costa-norte-tenerife.jpg",
           alt: "Vista aérea de la costa norte de Tenerife con bancales, plataneras y un pueblo",
         },
-        caption: "Costa norte de Tenerife",
       },
       "Levantamientos, segregaciones, agrupaciones, georreferenciación e IVGA.",
     ),
