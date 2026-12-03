@@ -1,6 +1,5 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { PhotoBackdrop } from "@/components/ui/PhotoBackdrop";
-import { PhotoCaption } from "@/components/ui/PhotoCaption";
 import { TextLink } from "@/components/ui/TextLink";
 import { primaryCta } from "@/content/navigation";
 
@@ -29,7 +28,6 @@ export function HomeHero() {
           </TextLink>
         </div>
       </div>
-      <PhotoCaption>Costa norte de Tenerife</PhotoCaption>
     </section>
   );
 }
