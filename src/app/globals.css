@@ -18,7 +18,8 @@
   --color-accent-soft: #f4e7e0;
 
   /* Surfaces: cal, jable, picón */
-  --color-surface: #ffffff;
+  /* Warm "cal" off-white instead of pure white */
+  --color-surface: #fbf8f2;
   --color-surface-sand: #ede4d0;
   --color-surface-dark: #23211f;
 

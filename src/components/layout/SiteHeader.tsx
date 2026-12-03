@@ -4,7 +4,7 @@ import { mainNav, primaryCta, type NavKey } from "@/content/navigation";
 import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { MobileMenu } from "./MobileMenu";
-import { navLinkClass, onScrollInk, type HeaderVariant } from "./navStyles";
+import { navLinkClass, type HeaderVariant } from "./navStyles";
 import { StickyHeader } from "./StickyHeader";
 
 type SiteHeaderProps = {
@@ -32,7 +32,7 @@ export function SiteHeader({ variant = "solid", activeKey }: SiteHeaderProps) {
           href="/"
           className={cn(
             "font-display text-2xl font-bold no-underline",
-            isOverlay ? cn("text-on-dark", onScrollInk) : "text-ink",
+            isOverlay ? "text-on-dark" : "text-ink",
           )}
         >
           {site.name}
@@ -46,7 +46,7 @@ export function SiteHeader({ variant = "solid", activeKey }: SiteHeaderProps) {
                 key={item.key}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={cn(navLinkClass(variant, isActive), isOverlay && onScrollInk)}
+                className={navLinkClass(variant, isActive)}
               >
                 {item.label}
               </Link>
