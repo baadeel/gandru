@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { defaultLocale } from "@/i18n/config";
+import { href } from "@/i18n/routes";
 import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 
@@ -41,7 +43,7 @@ export function PanelShell({ active, children }: PanelShellProps) {
               </Link>
             );
           })}
-          <Link href="/" className={cn(linkClass, "lg:mt-6")}>
+          <Link href={href(defaultLocale, "home")} className={cn(linkClass, "lg:mt-6")}>
             Ver la web
           </Link>
         </div>

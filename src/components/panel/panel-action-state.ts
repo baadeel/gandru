@@ -12,7 +12,14 @@ export type PostEditorValues = {
   coverImageAlt: string;
   seoTitle: string;
   seoDescription: string;
+  /** "es" or "en". */
+  locale: string;
+  /** Id of the post in the other language this one translates, or "". */
+  translationOf: string;
 };
+
+/** A post offered in "Traducción de". */
+export type TranslationOption = { id: string; title: string; locale: string };
 
 export type PostEditorState = {
   /** `rejected`: the panel is disabled. `not_found`: the post was deleted meanwhile. */

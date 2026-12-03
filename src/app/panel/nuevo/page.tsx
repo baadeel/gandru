@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import { PanelShell } from "@/components/panel/PanelShell";
 import { PostEditor } from "@/components/panel/PostEditor";
-import { emptyEditorValues } from "@/components/panel/post-editor-defaults";
+import { emptyEditorValues, translationOptions } from "@/components/panel/post-editor-defaults";
 import { imageLibrary } from "@/content/images";
 import { assertPanelEnabled } from "@/lib/panel-guard";
+import { getPostRepository } from "@/modules/blog";
 import { savePostAction } from "../actions";
 
 export const metadata: Metadata = { title: "Nuevo artículo" };
 
 export default async function NewPostPage() {
   await assertPanelEnabled();
+  const allPosts = await getPostRepository().listAll();
 
   return (
     <PanelShell active="new">
@@ -18,6 +20,7 @@ export default async function NewPostPage() {
         action={savePostAction}
         defaults={emptyEditorValues(imageLibrary)}
         images={imageLibrary}
+        translationOptions={translationOptions(allPosts)}
         trailLabel="Nuevo artículo"
         initialStatus="Sin guardar"
         currentStatus="Sin guardar"

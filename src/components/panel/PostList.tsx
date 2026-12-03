@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { formatPostDate } from "@/content/blog";
-import { postHref } from "@/content/posts";
+import { formatPostDate, postHref } from "@/content/blog";
 import { cn } from "@/lib/cn";
 import type { Post } from "@/modules/blog";
 import { DeletePostButton } from "./DeletePostButton";
 import type { DeletePostAction } from "./panel-action-state";
 import { statusLabels } from "./post-editor-defaults";
+import { localeLabels } from "./post-editor-labels";
 
 type PostListProps = {
   posts: Post[];
@@ -27,7 +27,7 @@ export function PostList({ posts, deleteAction }: PostListProps) {
               {post.title}
             </Link>
             <span className="text-meta text-ink-muted">
-              {post.category} · {formatPostDate(post.publishedAt)}
+              {localeLabels[post.locale]} · {post.category} · {formatPostDate("es", post.publishedAt)}
             </span>
           </div>
           <span
@@ -43,7 +43,7 @@ export function PostList({ posts, deleteAction }: PostListProps) {
               Editar<span className="sr-only"> «{post.title}»</span>
             </Link>
             {post.status === "published" && (
-              <Link href={postHref(post.slug)} className="inline-flex min-h-11 items-center rounded-md px-3 font-semibold">
+              <Link href={postHref(post)} className="inline-flex min-h-11 items-center rounded-md px-3 font-semibold">
                 Ver<span className="sr-only"> «{post.title}» en la web</span>
               </Link>
             )}

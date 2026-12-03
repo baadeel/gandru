@@ -5,7 +5,6 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { DeletePostState, PostEditorState, PostEditorValues } from "@/components/panel/panel-action-state";
 import { imageLibrarySources } from "@/content/images";
-import { postHref } from "@/content/posts";
 import { site } from "@/content/site";
 import { isPanelEnabled } from "@/lib/panel-guard";
 import { getPostRepository, savePost, type PostFormInput, type SavePostResult } from "@/modules/blog";
@@ -21,6 +20,8 @@ const EDITOR_FIELDS = [
   "coverImageAlt",
   "seoTitle",
   "seoDescription",
+  "locale",
+  "translationOf",
 ] as const satisfies ReadonlyArray<keyof PostEditorValues>;
 
 function text(formData: FormData, key: string): string {
@@ -33,16 +34,13 @@ function today(): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Atlantic/Canary" }).format(new Date());
 }
 
-/** Public pages that list or show posts (all prerendered from the repository). */
-function revalidateBlog(...slugs: Array<string | undefined>) {
-  revalidatePath("/");
-  revalidatePath("/blog");
+/**
+ * Every public page in both languages: home and blog lists, the post, the posts it is (or was) a
+ * translation of (their `hreflang` alternates and language switcher change) and the sitemap.
+ */
+function revalidateBlog() {
+  revalidatePath("/[lang]", "layout");
   revalidatePath("/sitemap.xml");
-  for (const slug of new Set(slugs)) {
-    if (slug) {
-      revalidatePath(postHref(slug));
-    }
-  }
 }
 
 export async function savePostAction(state: PostEditorState, formData: FormData): Promise<PostEditorState> {
@@ -75,7 +73,7 @@ export async function savePostAction(state: PostEditorState, formData: FormData)
     return { status: "not_found", attempt, values };
   }
 
-  revalidateBlog(result.post.slug, result.previousSlug);
+  revalidateBlog();
   redirect(`/panel/${result.post.id}?guardado=${result.post.status}`);
 }
 
@@ -90,7 +88,7 @@ export async function deletePostAction(_state: DeletePostState, formData: FormDa
     const post = await repository.getById(id);
     if (post) {
       await repository.delete(id);
-      revalidateBlog(post.slug);
+      revalidateBlog();
     }
   } catch {
     console.error("Post could not be deleted");

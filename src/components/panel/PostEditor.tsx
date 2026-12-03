@@ -5,14 +5,16 @@ import { useActionState, useEffect, useRef } from "react";
 import { buttonClassName } from "@/components/ui/ButtonLink";
 import { cn } from "@/lib/cn";
 import { POST_FORM_LIMITS, type PostFormField } from "@/modules/blog/application/post-form";
-import { POST_CATEGORIES, type PostImage } from "@/modules/blog/domain/post";
+import { POST_CATEGORIES, POST_LOCALES, type PostImage } from "@/modules/blog/domain/post";
 import { PanelTopBar } from "./PanelShell";
 import {
   initialPostEditorState,
   type PostEditorAction,
   type PostEditorState,
   type PostEditorValues,
+  type TranslationOption,
 } from "./panel-action-state";
+import { localeLabels } from "./post-editor-labels";
 
 const fieldClass = "flex flex-col gap-1.5";
 const labelClass = "text-meta font-bold";
@@ -49,6 +51,8 @@ type PostEditorProps = {
   defaults: PostEditorValues;
   /** Images authors can pick (cover and images inside the text). */
   images: PostImage[];
+  /** Posts that can be the original of this one ("Traducción de"), grouped by language in the select. */
+  translationOptions: TranslationOption[];
   /** Trail shown in the top bar. */
   trailLabel: string;
   /** Status shown until the next submission ("Sin guardar", "Borrador guardado"…). */
@@ -103,6 +107,7 @@ export function PostEditor({
   postId,
   defaults,
   images,
+  translationOptions,
   trailLabel,
   initialStatus,
   currentStatus,
@@ -263,6 +268,39 @@ export function PostEditor({
                 ))}
               </select>
               <FieldError state={state} field="category" />
+            </div>
+            <div className={fieldClass}>
+              <label htmlFor="articulo-locale" className={labelClass}>
+                Idioma <span className={hintClass}>Sale solo en el blog de ese idioma</span>
+              </label>
+              <select {...describe(state, "locale")} defaultValue={values.locale} className={inputClass}>
+                {POST_LOCALES.map((locale) => (
+                  <option key={locale} value={locale}>
+                    {localeLabels[locale]}
+                  </option>
+                ))}
+              </select>
+              <FieldError state={state} field="locale" />
+            </div>
+            <div className={fieldClass}>
+              <label htmlFor="articulo-translationOf" className={labelClass}>
+                Traducción de <span className={hintClass}>Un artículo del otro idioma con el mismo contenido</span>
+              </label>
+              <select {...describe(state, "translationOf")} defaultValue={values.translationOf} className={inputClass}>
+                <option value="">Ninguno (sin traducción)</option>
+                {POST_LOCALES.map((locale) => (
+                  <optgroup key={locale} label={localeLabels[locale]}>
+                    {translationOptions
+                      .filter((option) => option.locale === locale)
+                      .map((option) => (
+                        <option key={option.id} value={option.id}>
+                          {option.title}
+                        </option>
+                      ))}
+                  </optgroup>
+                ))}
+              </select>
+              <FieldError state={state} field="translationOf" />
             </div>
           </section>
 
