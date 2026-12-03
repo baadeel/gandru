@@ -188,25 +188,6 @@ export function ContactForm({ action }: ContactFormProps) {
         />
         <FieldError state={state} field="message" />
       </div>
-      <div className={cn(fieldClass, "col-span-full")}>
-        <label htmlFor="contacto-attachments" className={labelClass}>
-          Fotos o documentos{" "}
-          <span className="font-normal text-ink-muted">Opcional: planos, nota simple, fotos de la finca</span>
-        </label>
-        {/* Disabled until file storage exists: files must not be accepted and then silently dropped. */}
-        <input
-          id="contacto-attachments"
-          type="file"
-          multiple
-          disabled
-          aria-describedby="contacto-attachments-note"
-          className="min-h-12 text-meta font-normal disabled:text-disabled-ink"
-        />
-        <p id="contacto-attachments-note" className="text-meta text-ink-muted">
-          [Adjuntos disponibles cuando se conecte el almacenamiento de archivos]
-        </p>
-      </div>
-
       {/* Honeypot: off-screen and skipped by keyboard and screen readers; only bots fill it. */}
       <div aria-hidden="true" className="absolute -left-[9999px] size-px overflow-hidden">
         <label htmlFor="contacto-website">Web</label>
