@@ -1,75 +1,142 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState, type KeyboardEvent } from "react";
-import { ButtonLink } from "@/components/ui/ButtonLink";
-import type { NavItem, NavKey } from "@/content/navigation";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
-import { navLinkClass, type HeaderVariant } from "./navStyles";
+import { focusTrapTarget } from "./focusTrap";
+import type { HeaderVariant } from "./navStyles";
 
 type MobileMenuProps = {
-  items: NavItem[];
-  cta: { label: string; href: string };
+  /** Wordmark shown in the menu's top row (links home). */
+  siteName: string;
   variant: HeaderVariant;
-  activeKey?: NavKey;
+  /** Menu body (service cards, links, contact block), rendered on the server. */
+  children: ReactNode;
 };
 
-/** Collapsible main navigation for viewports below the `lg` breakpoint. */
-export function MobileMenu({ items, cta, variant, activeKey }: MobileMenuProps) {
+/** Matches Tailwind's `lg` breakpoint, from which the desktop navigation takes over. */
+const DESKTOP_QUERY = "(min-width: 64rem)";
+
+const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/**
+ * Full-screen main navigation for viewports below `lg`. The dialog stays in the DOM (closed it is
+ * `display: none`, so its lazy images are not fetched) and fades/slides in with `@starting-style`;
+ * `transition-discrete` keeps it displayed until the exit transition ends.
+ * While open: body scroll is locked, focus is trapped, Escape or any link closes it, and it closes
+ * itself if the viewport grows to `lg`. Focus moves to the close button and returns to the hamburger.
+ */
+export function MobileMenu({ siteName, variant, children }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
-  const panelId = useId();
+  const dialogId = useId();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const openButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
+
   const close = () => setOpen(false);
 
-  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
-    if (event.key === "Escape") close();
+  useEffect(() => {
+    if (open) {
+      wasOpen.current = true;
+      closeButtonRef.current?.focus();
+      const { body } = document;
+      const previousOverflow = body.style.overflow;
+      body.style.overflow = "hidden";
+      const desktop = window.matchMedia(DESKTOP_QUERY);
+      const onChange = () => {
+        if (desktop.matches) setOpen(false);
+      };
+      desktop.addEventListener("change", onChange);
+      return () => {
+        body.style.overflow = previousOverflow;
+        desktop.removeEventListener("change", onChange);
+      };
+    }
+    if (wasOpen.current) {
+      wasOpen.current = false;
+      openButtonRef.current?.focus({ preventScroll: true });
+    }
+  }, [open]);
+
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Escape") {
+      event.stopPropagation();
+      close();
+      return;
+    }
+    if (event.key !== "Tab" || !dialogRef.current) return;
+    const focusable = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE));
+    const index = focusable.indexOf(document.activeElement as HTMLElement);
+    const target = focusTrapTarget(index, focusable.length, event.shiftKey);
+    if (target === null) return;
+    event.preventDefault();
+    focusable[target].focus();
+  };
+
+  // Any link inside the menu (cards, text links, contact buttons) closes it.
+  const onClick = (event: MouseEvent<HTMLDivElement>) => {
+    if ((event.target as Element).closest("a")) close();
   };
 
   return (
     <>
       <button
+        ref={openButtonRef}
         type="button"
         className={cn(
           "inline-flex size-12 items-center justify-center rounded-md lg:hidden",
           variant === "overlay" ? "text-(--header-fg)" : "text-ink",
         )}
         aria-expanded={open}
-        aria-controls={panelId}
-        aria-label={open ? "Cerrar menú" : "Abrir menú"}
-        onClick={() => setOpen((value) => !value)}
+        aria-controls={dialogId}
+        aria-label="Abrir menú"
+        onClick={() => setOpen(true)}
       >
-        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-          {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-        </svg>
+        <MenuIcon size={28} strokeWidth={2} />
       </button>
 
-      <nav
-        id={panelId}
-        aria-label="Principal"
-        hidden={!open}
+      <div
+        ref={dialogRef}
+        id={dialogId}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menú principal"
+        data-state={open ? "open" : "closed"}
+        inert={!open}
         onKeyDown={onKeyDown}
-        className="basis-full rounded-card border border-border bg-surface p-5 lg:hidden"
+        onClick={onClick}
+        className={cn(
+          "fixed inset-0 z-40 hidden h-dvh flex-col overflow-y-auto overscroll-contain bg-surface text-ink",
+          // The home header carries `.on-dark` (white focus rings); the menu is light, so restore the accent ring.
+          "[&_:focus-visible]:outline-accent",
+          "max-lg:data-[state=open]:flex",
+          // Open values are the base so the single-class `starting:` rules (same specificity, later in the
+          // stylesheet) win on entry; a `[data-state=open]` selector would outrank them.
+          "data-[state=closed]:opacity-0 motion-safe:data-[state=closed]:translate-y-2",
+          "starting:opacity-0 motion-safe:starting:translate-y-2",
+          "transition-[opacity,translate,display] transition-discrete duration-220 ease-out-strong data-[state=closed]:duration-160",
+        )}
       >
-        <ul className="flex flex-col gap-1">
-          {items.map((item) => {
-            const isActive = item.key === activeKey;
-            return (
-              <li key={item.key}>
-                <Link
-                  href={item.href}
-                  aria-current={isActive ? "page" : undefined}
-                  className={cn("flex min-h-12 items-center", navLinkClass("solid", isActive))}
-                  onClick={close}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-        <ButtonLink href={cta.href} className="mt-4 w-full" onClick={close}>
-          {cta.label}
-        </ButtonLink>
-      </nav>
+        <div className="sticky top-0 z-10 border-t-6 border-b border-t-brand border-b-border bg-surface">
+          <div className="site-container flex items-center justify-between gap-4 py-[18px]">
+            <Link href="/" className="font-display text-2xl font-bold text-ink no-underline hover:text-ink">
+              {siteName}
+            </Link>
+            <button
+              ref={closeButtonRef}
+              type="button"
+              className="inline-flex size-12 items-center justify-center rounded-md text-ink"
+              aria-label="Cerrar menú"
+              onClick={close}
+            >
+              <CloseIcon size={28} strokeWidth={2} />
+            </button>
+          </div>
+        </div>
+        {children}
+      </div>
     </>
   );
 }

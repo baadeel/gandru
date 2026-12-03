@@ -5,6 +5,7 @@ import { mainNav, primaryCta, type NavKey } from "@/content/navigation";
 import { phoneHref, site } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { MobileMenu } from "./MobileMenu";
+import { MobileMenuContent } from "./MobileMenuContent";
 import { navLinkClass, type HeaderVariant } from "./navStyles";
 import { StickyHeader } from "./StickyHeader";
 
@@ -25,7 +26,7 @@ export function SiteHeader({ variant = "solid", activeKey }: SiteHeaderProps) {
     <StickyHeader variant={variant}>
       <div
         className={cn(
-          "site-container flex flex-wrap items-center justify-between gap-4",
+          "site-container flex items-center justify-between gap-4",
           isOverlay ? "py-6" : "py-[18px]",
         )}
       >
@@ -67,7 +68,9 @@ export function SiteHeader({ variant = "solid", activeKey }: SiteHeaderProps) {
           <ButtonLink href={primaryCta.href}>{primaryCta.label}</ButtonLink>
         </nav>
 
-        <MobileMenu items={mainNav} cta={primaryCta} variant={variant} activeKey={activeKey} />
+        <MobileMenu siteName={site.name} variant={variant}>
+          <MobileMenuContent activeKey={activeKey} />
+        </MobileMenu>
       </div>
     </StickyHeader>
   );
