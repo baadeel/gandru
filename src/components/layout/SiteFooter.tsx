@@ -10,7 +10,7 @@ const columnClass = "flex flex-col gap-1 lg:gap-2";
 export function SiteFooter() {
   return (
     <footer className="on-dark bg-surface-dark text-on-dark-muted">
-      <div className="site-container grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-8 pt-16 pb-12 text-meta">
+      <div className="site-container grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-8 pt-16 pb-24 text-meta lg:pb-12">
         <div className={columnClass}>
           <strong className="font-display text-xl text-on-dark">{site.name}</strong>
           <span>{site.tagline}</span>
