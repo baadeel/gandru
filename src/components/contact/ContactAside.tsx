@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { ClockIcon, EmailIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { phoneHref, site, whatsappHref } from "@/content/site";
 
@@ -54,7 +53,6 @@ export function ContactAside() {
       <div className="flex flex-col gap-2.5">
         <h2 className="text-[21px] font-bold">Dónde trabajo</h2>
         <span className="text-ink-muted">En toda la isla de Tenerife, del norte al sur.</span>
-        <ImagePlaceholder className="h-60">[Mapa de Tenerife con la zona de trabajo]</ImagePlaceholder>
       </div>
     </aside>
   );

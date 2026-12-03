@@ -4,9 +4,13 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/TextLink";
 import { formatPostDate } from "@/content/blog";
 import { postHref } from "@/content/posts";
+import { site } from "@/content/site";
 import { getPostRepository } from "@/modules/blog";
 
 export async function LatestPostsSection() {
+  if (!site.features.homeLatestPosts) {
+    return null;
+  }
   const posts = await getPostRepository().listRecent(3);
   if (posts.length === 0) {
     return null;

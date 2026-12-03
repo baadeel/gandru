@@ -15,6 +15,10 @@ export const site = {
   hours: "[Horario de atención]",
   studyPrice: "[precio]",
   responseTime: "[plazo]",
+  features: {
+    /** Home "Del blog" section. Off while the blog only holds sample posts; turn on when real articles exist. */
+    homeLatestPosts: false,
+  },
 } as const;
 
 /** Digits (and a leading +) of the phone number, for `tel:` and WhatsApp links. */
