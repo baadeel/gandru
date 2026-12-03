@@ -43,6 +43,9 @@ Screens (from Maqueta B): Inicio, Servicio (template), Blog (list), Post (articl
   lock, enter/exit motion), `viewport-fit=cover`, and the mobile quick-contact bar replaced by a floating WhatsApp
   button. Route: delegated (writer trigger: 2+ non-trivial files). Commits `fa967f6`, `cdbce66`, `cfe1ffb`,
   `8310e6c` (user change: no photo cards).
+- [x] T12 — Desktop "Servicios" dropdown (disclosure, hover + click), collapsible "Servicios" group in the mobile
+  menu, and the mobile menu kept closed at desktop width. Route: delegated (writer trigger: 2+ non-trivial files).
+  Commits `a3a462d`, `b398bb7`, `94e1062`.
 - [ ] T8 — Supabase (BLOCKED: user decision on project): schema + RLS migrations, `@supabase/ssr`, Supabase adapters for both ports, panel auth.
 
 ## Acceptance criteria
@@ -139,6 +142,19 @@ Screens (from Maqueta B): Inicio, Servicio (template), Blog (list), Post (articl
   Checks re-run: lint pass, tsc pass, 10 files / 77 tests pass, build pass. Dev CSS contains the `@starting-style` rules
   (after the base utilities), `transition-behavior`, `duration-220`/`data-[state=closed]:duration-160`.
 - Not checked: open/close, focus trap, scroll lock and motion in a real browser; iOS safe areas on a device.
+
+## Verification evidence (T12)
+- RED: `src/components/layout/servicesDropdownState.test.ts` (9 tests) against a throwing stub → `9 failed`; GREEN
+  after implementing `dropdownReducer` → 11 files / 86 tests pass.
+- Test-first exception for the mobile menu fix: it is `matchMedia`/document-listener wiring inside an effect with no
+  pure logic beyond `matches`, and Vitest runs in the `node` environment (no DOM; adding jsdom would be a new dependency).
+- `bun run lint`: pass. `bunx tsc --noEmit`: pass. `bun run test`: 11 files / 86 tests pass. `bun run build`: pass.
+- Smoke (dev :3000): `/` and `/servicios/ayudas-y-subvenciones` → 200; both contain the dropdown button
+  `aria-expanded="false" aria-controls=…` and its closed `inert` panel with the 6 `/servicios/*` links; on the service
+  page the "Ayudas y subvenciones" panel link has `aria-current="page"`. The mobile "Servicios" row button is
+  `aria-expanded="false"` and its region is `inert` + `grid-rows-[0fr]` (collapsed on service pages too). Dev CSS
+  contains the `starting:scale-98` rule.
+- Not checked: hover/click/Escape/outside-click behaviour, motion and the mobile collapse in a real browser.
 
 ## Native review (RDD)
 - Assess `54441b2..dca1b5a` (untracked excluded): risk `medium`, `review_due: slice_budget_reached` (41 paths, 2177 lines).
@@ -268,6 +284,29 @@ Screens (from Maqueta B): Inicio, Servicio (template), Blog (list), Post (articl
   - User change: the two-button mobile bar and its spacer were removed; `WhatsAppButton`
     (`src/components/layout/WhatsAppButton.tsx`) is a 56px toba circle, bottom-right, `z-20` (covered by the open
     menu), hidden at `lg`. Footer bottom padding is `pb-24` below `lg` so the button does not cover its last links.
+
+- T12 decisions:
+  - `ServicesDropdown` (client: button, hover timer, document Escape/pointerdown listeners, focus-out) receives its
+    panel body from the server `ServicesDropdownPanel` (6 services: `name` + truncated `summary`, one 360px column,
+    two columns / 640px from `xl`; then "Ver todos los servicios" → the `mainNav` "Servicios" href `/#servicios`).
+    Open/close logic is the pure `dropdownReducer` (`servicesDropdownState.ts`): a click pins the panel (a click on a
+    hover-opened panel pins it instead of closing it; a second click closes); hover opens unpinned and only an
+    unpinned panel closes after `HOVER_CLOSE_DELAY_MS` (150 ms). Hover only for `pointerType === "mouse"` and
+    `(hover: hover)`. Route change is covered by the link-click close and the header remount per page (no
+    `usePathname`, to avoid an uncached-data read under Cache Components).
+  - Panel stays mounted like the mobile dialog (`hidden` + `inert` closed, `@starting-style`, `transition-discrete`):
+    opacity + `translate-y-1` + `scale-98` (transforms under `motion-safe`), 160 ms in / 120 ms out, `origin-top`,
+    `z-40`, accent focus rings restored inside (`.on-dark` header). Current service: `aria-current` + accent text on
+    `accent-soft`. The button keeps `navLinkClass` (active underline, `--header-fg` on the home overlay).
+  - New copy in `src/components/layout/navCopy.ts` (`allServices`); `ChevronDownIcon` added to `icons.tsx`.
+  - Mobile menu: the "Servicios" label became `MobileServicesGroup` (row-styled disclosure button, rotating chevron,
+    `grid-template-rows` 0fr→1fr 200 ms, `motion-reduce:transition-none`, collapsed region `inert`). User decision:
+    always collapsed by default, also on service pages (the active service row is still accent + `aria-current`).
+    `MobileMenu` remounts its body on every open (keyed `Fragment`) so the group starts collapsed each time; nested
+    service rows are indented, `text-xl`, 52px. The focus trap skips elements inside `[inert]`.
+  - Fix: `MobileMenu` refuses to open when `(min-width: 64rem)` matches, closes immediately if found open at `lg`
+    (before locking body scroll), and Escape is a document listener while open (it used to live on the dialog, which
+    is `display: none` at `lg`, so it could not receive the key).
 
 ## Next step
 T8 — BLOCKED on the user's Supabase decision (project, auth). Then: schema + RLS, Supabase adapters for
