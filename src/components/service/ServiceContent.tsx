@@ -37,11 +37,12 @@ export function ServiceContent({ service }: { service: Service }) {
         </div>
       </section>
 
-      <section aria-labelledby="como-titulo" className="flex flex-col gap-[22px]">
+      <section aria-labelledby="como-titulo" className="@container flex flex-col gap-[22px]">
         <h2 id="como-titulo" className={headingClass}>
           Cómo lo hacemos
         </h2>
-        <ol className="grid grid-cols-[repeat(auto-fit,minmax(min(180px,100%),1fr))] gap-7">
+        {/* Four steps in one row when the column is wide enough, otherwise 2 × 2 (never 3 + 1). */}
+        <ol className="grid grid-cols-1 gap-7 @sm:grid-cols-2 @2xl:grid-cols-4">
           {steps.map((step, index) => (
             <li key={`${step.title}-${index}`} className="flex flex-col gap-1.5">
               <span className="font-display text-5xl leading-none font-extrabold text-accent">{index + 1}</span>
