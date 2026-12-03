@@ -7,6 +7,8 @@ import { cn } from "@/lib/cn";
 import { MobileMenu } from "./MobileMenu";
 import { MobileMenuContent } from "./MobileMenuContent";
 import { navLinkClass, type HeaderVariant } from "./navStyles";
+import { ServicesDropdown } from "./ServicesDropdown";
+import { ServicesDropdownPanel } from "./ServicesDropdownPanel";
 import { StickyHeader } from "./StickyHeader";
 
 type SiteHeaderProps = {
@@ -17,7 +19,7 @@ type SiteHeaderProps = {
   variant?: HeaderVariant;
   /** Main navigation item to mark as the current page. */
   activeKey?: NavKey;
-  /** Service page being viewed, marked as current in the mobile menu. */
+  /** Service page being viewed, marked as current in the services dropdown and the mobile menu. */
   activeServiceSlug?: string;
 };
 
@@ -45,6 +47,13 @@ export function SiteHeader({ variant = "solid", activeKey, activeServiceSlug }: 
         <nav aria-label="Principal" className="hidden items-center gap-7 lg:flex">
           {mainNav.map((item) => {
             const isActive = item.key === activeKey;
+            if (item.key === "servicios") {
+              return (
+                <ServicesDropdown key={item.key} label={item.label} variant={variant} isActive={isActive}>
+                  <ServicesDropdownPanel allServicesHref={item.href} activeServiceSlug={activeServiceSlug} />
+                </ServicesDropdown>
+              );
+            }
             return (
               <Link
                 key={item.key}
