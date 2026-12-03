@@ -43,7 +43,6 @@ export function SiteFooter() {
           ))}
         </nav>
       </div>
-      <p className="site-container pb-6 text-caption">Fotos de ejemplo: Unsplash</p>
     </footer>
   );
 }
