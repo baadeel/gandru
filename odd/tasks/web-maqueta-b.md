@@ -39,9 +39,10 @@ Screens (from Maqueta B): Inicio, Servicio (template), Blog (list), Post (articl
   tight section heading leading, service-area zone cards. Route: delegated (writer trigger: 2+ non-trivial files).
   Commits `f17d56b`, `a474d0b`, `8e81f44` + `6885779` (process section reverted to light), `f584f2c`, `3c9e8e6`,
   `7502bc5`.
-- [x] T11 — Full-screen mobile menu (service photo cards, big text links, contact block, focus trap, scroll lock,
-  enter/exit motion), `viewport-fit=cover`, and the mobile quick-contact bar replaced by a floating WhatsApp button.
-  Route: delegated (writer trigger: 2+ non-trivial files). Commits `fa967f6`, `cdbce66`, `cfe1ffb`.
+- [x] T11 — Full-screen mobile menu (services and main links as big text rows, contact block, focus trap, scroll
+  lock, enter/exit motion), `viewport-fit=cover`, and the mobile quick-contact bar replaced by a floating WhatsApp
+  button. Route: delegated (writer trigger: 2+ non-trivial files). Commits `fa967f6`, `cdbce66`, `cfe1ffb`,
+  `8310e6c` (user change: no photo cards).
 - [ ] T8 — Supabase (BLOCKED: user decision on project): schema + RLS migrations, `@supabase/ssr`, Supabase adapters for both ports, panel auth.
 
 ## Acceptance criteria
@@ -133,7 +134,9 @@ Screens (from Maqueta B): Inicio, Servicio (template), Blog (list), Post (articl
 - Smoke (dev :3000): `/` 200 with the closed dialog markup (`role="dialog" aria-modal="true"
   aria-label="Menú principal" data-state="closed" inert`), `<meta name="viewport" content="width=device-width,
   initial-scale=1, viewport-fit=cover">`, `aria-label="Escribir por WhatsApp"`, no "Contacto rápido"; `/blog` 200;
-  `/quien-soy` marks "Quién soy" `aria-current="page"` in the menu. Dev CSS contains the `@starting-style` rules
+  `/quien-soy` marks "Quién soy" `aria-current="page"` in the menu. After the text-row change: no `<img>` inside
+  the dialog; rows in order: the 6 service names, Cómo trabajo, Quién soy, Blog, Contacto; `/blog` marks Blog.
+  Checks re-run: lint pass, tsc pass, 10 files / 77 tests pass, build pass. Dev CSS contains the `@starting-style` rules
   (after the base utilities), `transition-behavior`, `duration-220`/`data-[state=closed]:duration-160`.
 - Not checked: open/close, focus trap, scroll lock and motion in a real browser; iOS safe areas on a device.
 
@@ -246,7 +249,7 @@ Screens (from Maqueta B): Inicio, Servicio (template), Blog (list), Post (articl
   - `MobileMenu` (client shell: hamburger, dialog, top row with wordmark + close, behaviour) receives its body as
     children from the server `MobileMenuContent` (cards, links, contact block), so service data is not shipped as
     client props. Links close the menu through one delegated click handler on the dialog.
-  - Dialog stays mounted: closed is `display: none` (lazy card images are not fetched until opened) + `inert`;
+  - Dialog stays mounted: closed is `display: none` + `inert`;
     entry uses `@starting-style` (opacity 0, `translate-y-2` only under `motion-safe`) and exit keeps it displayed
     with `transition-discrete` (220 ms in, 160 ms out, `ease-out-strong`). Open values are the base classes because a
     `[data-state=open]` selector would outrank the single-class `starting:` rules. `z-40` inside the header (`z-30`).
@@ -254,7 +257,13 @@ Screens (from Maqueta B): Inicio, Servicio (template), Blog (list), Post (articl
     Escape closes; `matchMedia("(min-width: 64rem)")` closes it at `lg`; body `overflow` saved and restored.
     The home header's `.on-dark` white focus ring is reset to accent inside the light dialog.
   - Text links: main nav minus "Servicios" (shown as cards) plus "Contacto" (`/contacto`, never active: no nav key).
-  - Card images use `alt=""` (decorative: the card title already names the link) instead of the hero alt text.
+  - User change of plan: the service photo cards (first commit, `next/image`, `alt=""`) were replaced by a plain list:
+    a "Servicios" label (meta, muted, uppercase) then the 6 `service.name`s as 24px display rows (≥56px, divider,
+    chevron), then the other links in the same rows. No images in the menu.
+  - Active service row: `SiteHeader`/`MobileMenuContent` accept `activeServiceSlug`, but the service page
+    (`src/app/(site)/servicios/[slug]/page.tsx`, outside the T11 edit surface) does not pass it yet.
+  - Menu UI copy lives in `src/components/layout/mobileMenuCopy.ts` (one object, ready for the i18n dictionary);
+    nav labels/hrefs and service names still come from `src/content/*`.
   - `viewport` export in the root layout: `width=device-width, initial-scale=1, viewport-fit=cover`.
   - User change: the two-button mobile bar and its spacer were removed; `WhatsAppButton`
     (`src/components/layout/WhatsAppButton.tsx`) is a 56px toba circle, bottom-right, `z-20` (covered by the open
