@@ -24,7 +24,9 @@ Copy `.env.example` to `.env.local`:
 
 - `NEXT_PUBLIC_SITE_URL` — public origin for `metadataBase`, sitemap and robots (inlined at build time;
   defaults to `https://proyectosrusticos.com`).
-- `PANEL_DEV_ENABLED` — `true` enables the dev-only blog panel (see below).
+- `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` — Supabase project URL and
+  publishable key (`sb_publishable_…`; secret keys are refused). Inlined at build time. Without them the
+  site uses the in-memory adapters and `/panel` answers 404.
 
 ## Legal pages
 
@@ -43,22 +45,20 @@ placeholders (`src/content/legal.ts`). **A lawyer must supply the content before
 - `public/images/` — example photos (Unsplash) from the design
 - `odd/tasks/` — feature tracking documents
 
-## Blog panel (development only)
+## Admin panel
 
-`/panel` lists every post (drafts included) and creates, edits and deletes them. It has **no authentication
-yet**, so it is disabled unless the server runs with `PANEL_DEV_ENABLED=true`:
+`/panel` is the admin: **Artículos** (create, edit, delete posts), **Solicitudes** (contact form requests)
+and **Ajustes** (site phone number). It exists only when Supabase is configured.
 
-```bash
-PANEL_DEV_ENABLED=true bun run dev
-```
-
-- When the variable is not exactly `true`, `src/proxy.ts` answers every `/panel` request (pages and server
-  actions) with an HTTP 404, the pages call `assertPanelEnabled()` (`src/lib/panel-guard.ts`) and the server
-  actions return a rejected result. Never set it in production.
+- Login is Supabase Auth (email + password) at `/panel/login`; `src/proxy.ts` refreshes the session and
+  sends signed-out visitors there.
+- Admin = a user whose `app_metadata.role` is `admin` (set server-side, never `user_metadata`). Create
+  users in the Supabase dashboard (Authentication → Users), then grant the role with SQL:
+  `update auth.users set raw_app_meta_data = raw_app_meta_data || '{"role":"admin"}' where email = '…';`
+  Other signed-in users see `/panel/sin-acceso` and Row Level Security returns them no data.
+- Schema and RLS: `supabase/migrations/`. Public pages read through cached functions (`cacheTag`), and
+  panel saves invalidate those tags.
 - Panel pages are `noindex` and `robots.txt` disallows `/panel`.
-- Data lives in memory (`InMemoryPostRepository`): changes are lost when the server process restarts.
-- **T8 replaces this switch with Supabase Auth** and the in-memory adapters with Supabase ones, wired in
-  `src/modules/*/index.ts`.
 
 The post body uses a plain-text syntax (`## Apartado`, `### Subapartado`, `- lista`, `+ resumen`,
 `![descripción](/images/foto.jpg) pie`, `! Título: aviso`), parsed into structured blocks
