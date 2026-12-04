@@ -3,15 +3,15 @@ import { PanelShell } from "@/components/panel/PanelShell";
 import { PostEditor } from "@/components/panel/PostEditor";
 import { emptyEditorValues, translationOptions } from "@/components/panel/post-editor-defaults";
 import { imageLibrary } from "@/content/images";
-import { assertPanelEnabled } from "@/lib/panel-guard";
+import { requirePanelAdmin } from "@/lib/panel-guard";
 import { getPanelPostRepository } from "@/modules/blog";
 import { savePostAction } from "../actions";
 
 export const metadata: Metadata = { title: "Nuevo artículo" };
 
 export default async function NewPostPage() {
-  await assertPanelEnabled();
-  const allPosts = await getPanelPostRepository().listAll();
+  const { supabase } = await requirePanelAdmin();
+  const allPosts = await getPanelPostRepository(supabase).listAll();
 
   return (
     <PanelShell active="new">

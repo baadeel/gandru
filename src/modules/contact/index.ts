@@ -27,6 +27,6 @@ export function getContactMessageRepository(): ContactMessageRepository {
 }
 
 /** For the panel: lists and deletes through the signed-in admin's client. */
-export function getPanelContactMessageRepository(client?: SupabaseClient): ContactMessageRepository {
-  return client ? new SupabaseContactMessageRepository(client) : fallbackRepository();
+export function getPanelContactMessageRepository(client: SupabaseClient): ContactMessageRepository {
+  return new SupabaseContactMessageRepository(client);
 }

@@ -1,9 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { findServiceBySlug } from "@/content/services";
 import type { Locale } from "@/i18n/config";
-import { NOT_FOUND_LOCALE_HEADER, NOT_FOUND_PATH, routeRequest } from "@/i18n/request-routing";
+import { isPanelPath, NOT_FOUND_LOCALE_HEADER, NOT_FOUND_PATH, routeRequest } from "@/i18n/request-routing";
 import type { RouteKey } from "@/i18n/routes";
-import { isPanelEnabled } from "@/lib/panel-access";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { refreshSupabaseSession } from "@/lib/supabase/proxy-session";
 
 /**
  * Services are static content, so unknown slugs are rejected here. Blog slugs are not checked:
@@ -18,17 +19,19 @@ function isKnownSlug(route: RouteKey, locale: Locale, slug: string): boolean {
  * Runs before rendering starts, so it can answer with real redirects and real HTTP 404s
  * (page-level `notFound()` streams after a 200 with Cache Components). The URL policy itself is the
  * pure, unit-tested `routeRequest` (`src/i18n/request-routing.ts`).
+ * Panel requests (only when Supabase is configured; otherwise a 404) also refresh the Supabase session.
  */
-export function proxy(request: NextRequest) {
-  const decision = routeRequest(request.nextUrl.pathname, {
+export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  const decision = routeRequest(pathname, {
     acceptLanguage: request.headers.get("accept-language"),
-    panelEnabled: isPanelEnabled(),
+    panelEnabled: isSupabaseConfigured(),
     isKnownSlug,
   });
 
   switch (decision.type) {
     case "next":
-      return NextResponse.next();
+      return isPanelPath(pathname) ? refreshSupabaseSession(request) : NextResponse.next();
     case "rewrite": {
       const url = request.nextUrl.clone();
       url.pathname = decision.pathname;

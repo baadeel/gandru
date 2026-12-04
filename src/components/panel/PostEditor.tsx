@@ -15,14 +15,8 @@ import {
   type TranslationOption,
 } from "./panel-action-state";
 import { localeLabels } from "./post-editor-labels";
+import { boxClass, boxTitleClass, fieldClass, hintClass, inputClass, labelClass } from "./panel-styles";
 
-const fieldClass = "flex flex-col gap-1.5";
-const labelClass = "text-meta font-bold";
-const hintClass = "font-normal text-ink-muted";
-const inputClass =
-  "min-h-11 w-full rounded-md border border-border-field bg-surface px-3 text-base font-normal text-ink aria-invalid:border-error";
-const boxClass = "flex flex-col gap-3.5 rounded-card border border-border bg-surface p-5";
-const boxTitleClass = "font-display text-lg font-bold";
 const toolClass = "min-h-11 min-w-11 cursor-pointer rounded-md px-3 text-meta font-semibold hover:bg-accent-soft";
 
 /** Formatting buttons: each inserts the plain-text syntax of a body block. */
@@ -97,7 +91,7 @@ function insertSnippet(textarea: HTMLTextAreaElement, snippet: string) {
 const stateMessages: Partial<Record<PostEditorState["status"], string>> = {
   invalid: "Revisa los campos marcados para poder guardar.",
   error: "No se ha podido guardar. Inténtalo de nuevo.",
-  rejected: "El panel está desactivado: no se ha guardado nada.",
+  rejected: "Tu sesión ha caducado o no tienes acceso: no se ha guardado nada. Vuelve a entrar.",
   not_found: "Este artículo ya no existe: puede que se haya eliminado.",
 };
 

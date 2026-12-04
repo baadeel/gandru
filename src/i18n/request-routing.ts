@@ -17,6 +17,7 @@ export type RoutingDecision =
 
 export type RoutingContext = {
   acceptLanguage: string | null;
+  /** Whether the admin panel exists (Supabase is configured); otherwise `/panel*` is a 404. */
   panelEnabled: boolean;
   /** Whether a slug exists for a route in a locale; slugs not checked here (blog posts) return true. */
   isKnownSlug: (route: RouteKey, locale: Locale, slug: string) => boolean;
@@ -36,7 +37,8 @@ export function preferredLocale(acceptLanguage: string | null): Locale {
   return ranked.length > 0 ? (ranked[0].language as Locale) : defaultLocale;
 }
 
-function isPanelPath(pathname: string): boolean {
+/** `/panel` and everything under it (the admin panel, outside the localized site). */
+export function isPanelPath(pathname: string): boolean {
   return pathname === "/panel" || pathname.startsWith("/panel/");
 }
 
@@ -45,7 +47,7 @@ function isPanelPath(pathname: string): boolean {
  * - `/` → 307 to the visitor's language (temporary: it depends on `Accept-Language`).
  * - Old unprefixed URLs (`/servicios/x`, `/blog`…) → 308 to their `/es/…` equivalent.
  * - Localized paths are served from the app folders (rewrite when the segments differ).
- * - `/panel*` stays unprefixed, Spanish-only and gated by its switch.
+ * - `/panel*` stays unprefixed and Spanish-only; it exists only when Supabase is configured (`panelEnabled`).
  * - Anything else (unknown locale, another locale's segments, unknown service slug) → real 404.
  */
 export function routeRequest(pathname: string, context: RoutingContext): RoutingDecision {

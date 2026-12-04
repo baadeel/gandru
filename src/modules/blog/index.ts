@@ -1,7 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { PostRepository } from "./domain/post-repository";
 import { cachedPostRepository } from "./infrastructure/cached-post-repository";
-import { fallbackPostRepository } from "./infrastructure/public-post-source";
 import { SupabasePostRepository } from "./infrastructure/supabase-post-repository";
 
 export * from "./application/post-form";
@@ -24,10 +23,7 @@ export function getPostRepository(): PostRepository {
   return cachedPostRepository;
 }
 
-/**
- * Every post, drafts included, through the panel's signed-in client (Row Level Security applies).
- * Without a client (Supabase not configured) it is the in-memory sample posts.
- */
-export function getPanelPostRepository(client?: SupabaseClient): PostRepository {
-  return client ? new SupabasePostRepository(client) : fallbackPostRepository();
+/** Every post, drafts included, through the panel's signed-in admin client (Row Level Security applies). */
+export function getPanelPostRepository(client: SupabaseClient): PostRepository {
+  return new SupabasePostRepository(client);
 }

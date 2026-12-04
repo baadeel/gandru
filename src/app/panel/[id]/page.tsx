@@ -5,7 +5,7 @@ import { PostEditor } from "@/components/panel/PostEditor";
 import { editorValuesFromPost, statusLabels, translationOptions } from "@/components/panel/post-editor-defaults";
 import { postHref } from "@/content/blog";
 import { imageLibrary } from "@/content/images";
-import { assertPanelEnabled } from "@/lib/panel-guard";
+import { requirePanelAdmin } from "@/lib/panel-guard";
 import { getPanelPostRepository } from "@/modules/blog";
 import { savePostAction } from "../actions";
 
@@ -17,9 +17,9 @@ const savedMessages: Record<string, string> = {
 };
 
 export default async function EditPostPage({ params, searchParams }: PageProps<"/panel/[id]">) {
-  await assertPanelEnabled();
+  const { supabase } = await requirePanelAdmin();
   const [{ id }, { guardado }] = await Promise.all([params, searchParams]);
-  const repository = getPanelPostRepository();
+  const repository = getPanelPostRepository(supabase);
   const [post, allPosts] = await Promise.all([repository.getById(id), repository.listAll()]);
   if (!post) {
     notFound();

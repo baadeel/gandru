@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import type { DeletePostState, PostEditorState, PostEditorValues } from "@/components/panel/panel-action-state";
 import { imageLibrarySources } from "@/content/images";
 import { site } from "@/content/site";
-import { isPanelEnabled } from "@/lib/panel-guard";
+import { getPanelAdmin } from "@/lib/panel-guard";
 import { getPanelPostRepository, POSTS_CACHE_TAG, savePost, type PostFormInput, type SavePostResult } from "@/modules/blog";
 
 const EDITOR_FIELDS = [
@@ -46,7 +46,8 @@ function revalidateBlog() {
 
 export async function savePostAction(state: PostEditorState, formData: FormData): Promise<PostEditorState> {
   const attempt = state.attempt + 1;
-  if (!isPanelEnabled()) {
+  const admin = await getPanelAdmin();
+  if (!admin) {
     return { status: "rejected", attempt };
   }
 
@@ -56,7 +57,7 @@ export async function savePostAction(state: PostEditorState, formData: FormData)
   let result: SavePostResult;
   try {
     result = await savePost(input, {
-      repository: getPanelPostRepository(),
+      repository: getPanelPostRepository(admin.supabase),
       imageSources: imageLibrarySources,
       today: today(),
       author: site.engineerName,
@@ -79,13 +80,14 @@ export async function savePostAction(state: PostEditorState, formData: FormData)
 }
 
 export async function deletePostAction(_state: DeletePostState, formData: FormData): Promise<DeletePostState> {
-  if (!isPanelEnabled()) {
+  const admin = await getPanelAdmin();
+  if (!admin) {
     return { status: "rejected" };
   }
 
   const id = text(formData, "id");
   try {
-    const repository = getPanelPostRepository();
+    const repository = getPanelPostRepository(admin.supabase);
     const post = await repository.getById(id);
     if (post) {
       await repository.delete(id);

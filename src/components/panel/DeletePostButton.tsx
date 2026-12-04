@@ -35,7 +35,7 @@ export function DeletePostButton({ action, postId, postTitle }: DeletePostButton
       </button>
       {state.status !== "idle" && (
         <p role="alert" className="text-meta text-error">
-          {state.status === "rejected" ? "El panel está desactivado." : "No se ha podido eliminar."}
+          {state.status === "rejected" ? "Tu sesión ha caducado o no tienes acceso." : "No se ha podido eliminar."}
         </p>
       )}
     </form>

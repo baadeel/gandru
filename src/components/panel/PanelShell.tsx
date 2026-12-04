@@ -47,10 +47,6 @@ export function PanelShell({ active, children }: PanelShellProps) {
             Ver la web
           </Link>
         </div>
-        <p className="mt-4 px-3.5 text-caption leading-normal text-on-dark-muted lg:mt-auto">
-          Modo desarrollo: los artículos se guardan en la memoria del servidor y los cambios se pierden al
-          reiniciarlo.
-        </p>
       </nav>
       <main id="contenido" className="flex min-w-0 flex-1 flex-col">
         {children}

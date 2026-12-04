@@ -22,7 +22,7 @@ export type PostEditorValues = {
 export type TranslationOption = { id: string; title: string; locale: string };
 
 export type PostEditorState = {
-  /** `rejected`: the panel is disabled. `not_found`: the post was deleted meanwhile. */
+  /** `rejected`: not signed in as an admin. `not_found`: the post was deleted meanwhile. */
   status: "idle" | "invalid" | "error" | "rejected" | "not_found";
   /** Increments on every submission; remounts the fields with the echoed values. */
   attempt: number;
