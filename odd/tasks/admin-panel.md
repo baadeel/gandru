@@ -1,0 +1,42 @@
+# Admin panel with Supabase login
+
+## Objective
+A real admin at `/panel` with Supabase Auth login (email + password), working in production, with three sections:
+**Posts** (create/edit/delete, existing editor), **Leads** (contact form requests), **Ajustes** (site phone number only, for now).
+
+## Problem / why
+The panel is gated by `PANEL_DEV_ENABLED` (dev only), and posts and leads live in memory (lost on restart, useless on Vercel).
+
+## Scope / constraints
+- Supabase project `ellircoiukqemibesale` (eu-west-1). Schema: `supabase/migrations/20261204120000_admin_panel_schema.sql` (applied).
+- Admin = signed-in user whose `app_metadata.role = 'admin'` (never user_metadata). Users are created in the Supabase dashboard; no public sign-up screen.
+- Env: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (publishable, safe for the browser). No service-role key.
+- Without those env vars the site falls back to the in-memory adapters and the panel stays 404.
+- Public pages keep Cache Components: public reads use a cookie-less client inside `'use cache'` + `cacheTag`; panel writes invalidate the tags.
+- Panel UI copy in Spanish (client-facing), code in English. Bun only.
+
+## Tasks
+- [x] T1 Schema + RLS for `posts`, `contact_messages`, `site_settings` (inline route; applied via MCP; advisors: 0 lints; anon cannot read leads — verified)
+- [x] T2 Supabase deps (pinned) + clients (public, server-with-cookies) + config detection (delegated writer; `@supabase/supabase-js@2.120.0`, `@supabase/ssr@0.12.7` exact; config test RED→GREEN 5/5; tsc clean)
+- [ ] T3 Supabase adapters: posts, contact messages (+ list/delete for the panel), site settings
+- [ ] T4 Auth: Proxy session refresh, `/panel/login`, logout, admin guard replacing `PANEL_DEV_ENABLED`
+- [ ] T5 Panel sections: nav (Posts · Leads · Ajustes · Salir), Leads list, Ajustes phone form
+- [ ] T6 Public site reads the phone from settings (fallback to `site.phone`)
+- [ ] T7 Full checks: lint, typegen + tsc, tests, build
+
+Route: T1 inline (MCP). T2–T7 delegated to one writer (2+ non-trivial files).
+
+## Acceptance
+- `/panel` redirects to `/panel/login` when signed out; non-admin users get no data (RLS) and a "sin acceso" screen.
+- Admin can create/edit/delete posts, read/delete leads, change the phone; public pages reflect changes.
+- Contact form stores leads in Supabase.
+- lint, tsc, tests, build all green.
+
+## Pending user actions
+- Add env vars locally (`.env.local`) and in Vercel.
+- Create the admin user in Supabase (Authentication → Users → Add user); then set `app_metadata.role = 'admin'`.
+- Turn off public sign-ups in Supabase Auth settings (defence in depth).
+
+## Progress
+- T1 done 2026-12-04.
+- T2 done 2026-12-04: `src/lib/supabase/{config,public-client,server-client}.ts`; secret keys (`sb_secret_`) are refused as configuration.
