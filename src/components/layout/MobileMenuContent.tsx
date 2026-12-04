@@ -47,7 +47,7 @@ export function MobileMenuContent({ locale, dict, languageLinks, activeKey, acti
   return (
     <div className="site-container flex flex-1 flex-col gap-8 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
       <nav aria-label={dict.nav.label}>
-        <ul className="border-t border-border">
+        <ul>
           <li>
             <MobileServicesGroup label={dict.nav.services}>
               <ul>
