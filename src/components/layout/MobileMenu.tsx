@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Logo } from "@/components/ui/Logo";
 import { Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
@@ -142,8 +143,8 @@ export function MobileMenu({ siteName, homeHref, labels: copy, variant, children
       >
         <div className="sticky top-0 z-10 border-t-6 border-b border-t-brand border-b-border bg-surface">
           <div className="site-container flex items-center justify-between gap-4 py-[18px]">
-            <Link href={homeHref} className="font-display text-2xl font-bold text-ink no-underline hover:text-ink">
-              {siteName}
+            <Link href={homeHref} aria-label={siteName} className="no-underline">
+              <Logo name={siteName} tone="ink" />
             </Link>
             <button
               ref={closeButtonRef}

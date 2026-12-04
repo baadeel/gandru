@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/ui/Logo";
 import { legalLinks, primaryCta } from "@/content/navigation";
 import { footerServiceIds, getService } from "@/content/services";
 import { site } from "@/content/site";
@@ -18,8 +19,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
     <footer className="on-dark bg-surface-dark text-on-dark-muted">
       <div className="site-container grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-8 pt-16 pb-24 text-meta lg:pb-12">
         <div className={columnClass}>
-          <strong className="font-display text-xl text-on-dark">{site.name}</strong>
-          <span>{dict.common.tagline}</span>
+          <Logo name={site.name} tagline={dict.common.tagline} tone="onDark" className="mb-2" />
           <span>{format(dict.footer.licensed, { number: site.licenseNumber })}</span>
         </div>
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/ui/Logo";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { PhoneIcon } from "@/components/ui/icons";
 import { mainNav, primaryCta, type NavKey } from "@/content/navigation";
@@ -44,14 +45,8 @@ export async function SiteHeader({ locale, languageLinks, variant = "solid", act
           isOverlay ? "py-6" : "py-[18px]",
         )}
       >
-        <Link
-          href={href(locale, "home")}
-          className={cn(
-            "font-display text-2xl font-bold no-underline",
-            isOverlay ? "text-(--header-fg)" : "text-ink",
-          )}
-        >
-          {site.name}
+        <Link href={href(locale, "home")} aria-label={site.name} className="no-underline">
+          <Logo name={site.name} tone={isOverlay ? "header" : "ink"} />
         </Link>
 
         <div className="hidden items-center gap-7 lg:flex">
