@@ -4,7 +4,6 @@ export const POST_CATEGORIES = [
   "Ayudas",
   "Peritaciones",
   "Catastro",
-  "Agroalimentaria",
   "Palmeras",
 ] as const;
 

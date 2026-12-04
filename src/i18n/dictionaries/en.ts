@@ -59,7 +59,7 @@ export const en: Dictionary = {
     credentialsLabel: "Guarantees",
     servicesHeading: "What I do",
     servicesIntro:
-      "Six services for anyone who owns, is buying or works a rural property. With each one you know from the start what you will receive.",
+      "Five services for anyone who owns, is buying or works a rural property. With each one you know from the start what you will receive.",
     featuredImageAlt: "Row of banana plants on red soil on a farm",
     outcome: "You get: {outcome}",
     viewService: "See the service",

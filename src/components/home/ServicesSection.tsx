@@ -12,21 +12,11 @@ const cardIds: ServiceId[] = [
   "ayudas-y-subvenciones",
   "peritaciones-y-tasaciones",
   "topografia-catastro-y-registro",
-  "industria-agroalimentaria",
   "palmeras-y-arbolado",
 ];
 
-/**
- * Column spans that keep the five cards balanced: 2 + 2 + 1 (wide) on tablets,
- * 3 + 2 (wide) on a six-column desktop grid.
- */
-const cardSpans = [
-  "lg:col-span-2",
-  "lg:col-span-2",
-  "lg:col-span-2",
-  "lg:col-span-3",
-  "md:col-span-2 lg:col-span-3",
-];
+/** Column spans that keep the four cards in two balanced rows: 2 + 2 on tablets and on the six-column desktop grid. */
+const cardSpans = ["lg:col-span-3", "lg:col-span-3", "lg:col-span-3", "lg:col-span-3"];
 
 type CardProps = { locale: Locale; service: Service; outcomeTemplate: string; className?: string };
 

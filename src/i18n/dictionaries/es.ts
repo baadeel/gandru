@@ -62,7 +62,7 @@ export const es = {
     credentialsLabel: "Garantías",
     servicesHeading: "Qué hago",
     servicesIntro:
-      "Seis servicios para quien tiene, compra o trabaja una finca rústica. En cada uno sabes desde el principio qué vas a recibir.",
+      "Cinco servicios para quien tiene, compra o trabaja una finca rústica. En cada uno sabes desde el principio qué vas a recibir.",
     featuredImageAlt: "Fila de plataneras sobre tierra roja en una finca",
     outcome: "Obtienes: {outcome}",
     viewService: "Ver el servicio",

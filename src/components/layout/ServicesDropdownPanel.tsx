@@ -17,7 +17,7 @@ type ServicesDropdownPanelProps = {
 
 /**
  * Body of the desktop "Servicios" dropdown (server-rendered, passed to the client `ServicesDropdown`):
- * the 6 services with a one-line summary (one column, two from `xl`), then a link to the overview.
+ * the services with a one-line summary (one column, two from `xl`), then a link to the overview.
  */
 export function ServicesDropdownPanel({ locale, allServicesLabel, allServicesHref, activeServiceId }: ServicesDropdownPanelProps) {
   return (

@@ -247,35 +247,6 @@ const entries = [
     },
   },
   {
-    slug: "industria-agroalimentaria",
-    slugEn: "agri-food-industry",
-    heroSrc: "/images/paisaje-seco-pitas.jpg",
-    text: {
-      es: {
-        title: "Industria agroalimentaria",
-        name: "Industria agroalimentaria",
-        shortTitle: "Agroalimentaria",
-        // Scope line taken from the mockup's blog category description; the outcome awaits client copy.
-        summary: "Licencias, registro sanitario y APPCC para bodegas, queserías y obradores.",
-        outcome: "[resultado que recibe el cliente].",
-        heroAlt: "Paisaje seco con pitas en el sur de Tenerife",
-        detail: placeholderDetail("es", "Licencias, registro sanitario y APPCC para bodegas, queserías y obradores."),
-      },
-      en: {
-        title: "Agri-food industry",
-        name: "Agri-food industry",
-        shortTitle: "Agri-food",
-        summary: "Licences, health registration and APPCC (HACCP) for wineries, cheese dairies and food workshops.",
-        outcome: "[outcome the client receives].",
-        heroAlt: "Dry landscape with agaves in the south of Tenerife",
-        detail: placeholderDetail(
-          "en",
-          "Licences, health registration and APPCC (HACCP) for wineries, cheese dairies and food workshops.",
-        ),
-      },
-    },
-  },
-  {
     slug: "palmeras-y-arbolado",
     slugEn: "palms-and-trees",
     heroSrc: "/images/palmera-valle-bancales.jpg",

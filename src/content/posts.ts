@@ -149,12 +149,6 @@ const seedInputs: SeedInput[] = [
   { slug: "articulo-peritaciones", category: "Peritaciones", coverImage: images.plataneras, publishedAt: "2026-10-22T09:00:00Z" },
   { slug: "articulo-palmeras", category: "Palmeras", coverImage: images.palmera, publishedAt: "2026-10-15T09:00:00Z" },
   {
-    slug: "articulo-agroalimentaria",
-    category: "Agroalimentaria",
-    coverImage: images.pitas,
-    publishedAt: "2026-10-08T09:00:00Z",
-  },
-  {
     slug: "articulo-destacado-legalizaciones",
     category: "Legalizaciones",
     coverImage: images.vina,

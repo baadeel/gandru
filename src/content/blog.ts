@@ -27,11 +27,6 @@ export const categoryCopy: Record<Locale, Record<PostCategory, CategoryCopy>> = 
       slug: "catastro",
       description: "Segregaciones, agrupaciones, georreferenciación y coordinación con el Registro.",
     },
-    Agroalimentaria: {
-      label: "Agroalimentaria",
-      slug: "agroalimentaria",
-      description: "Licencias, registro sanitario y APPCC para bodegas, queserías y obradores.",
-    },
     Palmeras: {
       label: "Palmeras",
       slug: "palmeras",
@@ -58,11 +53,6 @@ export const categoryCopy: Record<Locale, Record<PostCategory, CategoryCopy>> = 
       label: "Cadastre",
       slug: "cadastre",
       description: "Plot subdivisions and mergers, georeferencing and coordination with the Land Registry.",
-    },
-    Agroalimentaria: {
-      label: "Agri-food",
-      slug: "agri-food",
-      description: "Licences, health registration and APPCC (HACCP) for wineries, cheese dairies and food workshops.",
     },
     Palmeras: {
       label: "Palms",
