@@ -55,10 +55,10 @@ describe("routeRequest", () => {
   });
 
   it("keeps the panel unprefixed and gated by its switch", () => {
-    expect(route("/panel")).toEqual({ type: "notFound", locale: "es" });
-    expect(route("/panel/abc")).toEqual({ type: "notFound", locale: "es" });
-    expect(route("/panel", { panelEnabled: true })).toEqual({ type: "next" });
-    expect(route("/panel/nuevo", { panelEnabled: true })).toEqual({ type: "next" });
+    expect(route("/admin")).toEqual({ type: "notFound", locale: "es" });
+    expect(route("/admin/abc")).toEqual({ type: "notFound", locale: "es" });
+    expect(route("/admin", { panelEnabled: true })).toEqual({ type: "next" });
+    expect(route("/admin/nuevo", { panelEnabled: true })).toEqual({ type: "next" });
     expect(route("/panelx", { panelEnabled: true })).toEqual({ type: "notFound", locale: "es" });
   });
 });

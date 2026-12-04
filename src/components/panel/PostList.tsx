@@ -23,7 +23,7 @@ export function PostList({ posts, deleteAction }: PostListProps) {
       {posts.map((post) => (
         <li key={post.id} className="flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4">
           <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-1">
-            <Link href={`/panel/${post.id}`} className="font-display text-lg font-bold text-ink no-underline hover:text-accent">
+            <Link href={`/admin/${post.id}`} className="font-display text-lg font-bold text-ink no-underline hover:text-accent">
               {post.title}
             </Link>
             <span className="text-meta text-ink-muted">
@@ -39,7 +39,7 @@ export function PostList({ posts, deleteAction }: PostListProps) {
             {statusLabels[post.status]}
           </span>
           <div className="flex flex-wrap items-center gap-2">
-            <Link href={`/panel/${post.id}`} className="inline-flex min-h-11 items-center rounded-md px-3 font-semibold">
+            <Link href={`/admin/${post.id}`} className="inline-flex min-h-11 items-center rounded-md px-3 font-semibold">
               Editar<span className="sr-only"> «{post.title}»</span>
             </Link>
             {post.status === "published" && (

@@ -16,7 +16,7 @@ const savedMessages: Record<string, string> = {
   published: "Publicado",
 };
 
-export default async function EditPostPage({ params, searchParams }: PageProps<"/panel/[id]">) {
+export default async function EditPostPage({ params, searchParams }: PageProps<"/admin/[id]">) {
   const { supabase, email } = await requirePanelAdmin();
   const [{ id }, { guardado }] = await Promise.all([params, searchParams]);
   const repository = getPanelPostRepository(supabase);

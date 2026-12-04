@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Entrar" };
 export default async function PanelLoginPage() {
   const viewer = await getPanelViewer();
   if (viewer.kind === "admin") {
-    redirect("/panel");
+    redirect("/admin");
   }
 
   return (

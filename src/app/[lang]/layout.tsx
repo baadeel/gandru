@@ -38,7 +38,7 @@ export const viewport: Viewport = {
 
 /**
  * Root layout of the public site. `lang` is a root parameter, so `<html lang>` follows the URL
- * (`/es/…`, `/en/…`). The blog panel has its own root layout (`src/app/panel/layout.tsx`).
+ * (`/es/…`, `/en/…`). The blog panel has its own root layout (`src/app/admin/layout.tsx`).
  */
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const locale = resolveLocale((await params).lang);

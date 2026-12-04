@@ -9,7 +9,7 @@ import { deletePostAction } from "./actions";
 
 export const metadata: Metadata = { title: "Artículos" };
 
-export default async function PanelPostsPage({ searchParams }: PageProps<"/panel">) {
+export default async function PanelPostsPage({ searchParams }: PageProps<"/admin">) {
   const { supabase, email } = await requirePanelAdmin();
   const [{ eliminado }, posts] = await Promise.all([searchParams, getPanelPostRepository(supabase).listAll()]);
 
@@ -18,7 +18,7 @@ export default async function PanelPostsPage({ searchParams }: PageProps<"/panel
       <PanelTopBar
         trail="Artículos"
         status={eliminado ? "Artículo eliminado" : undefined}
-        actions={<ButtonLink href="/panel/nuevo">Nuevo artículo</ButtonLink>}
+        actions={<ButtonLink href="/admin/nuevo">Nuevo artículo</ButtonLink>}
       />
       <div className="flex flex-col gap-5 p-5 sm:p-8">
         <h1 className="text-[length:clamp(1.75rem,3vw,2.25rem)] font-extrabold tracking-[-0.02em]">

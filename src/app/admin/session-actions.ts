@@ -40,7 +40,7 @@ export async function signInAction(state: LoginFormState, formData: FormData): P
     console.error("Panel sign-in failed");
     return { status: "error", attempt, email };
   }
-  redirect("/panel");
+  redirect("/admin");
 }
 
 /** Ends the session on this device and goes back to the login page. */

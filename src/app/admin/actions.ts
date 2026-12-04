@@ -76,7 +76,7 @@ export async function savePostAction(state: PostEditorState, formData: FormData)
   }
 
   revalidateBlog();
-  redirect(`/panel/${result.post.id}?guardado=${result.post.status}`);
+  redirect(`/admin/${result.post.id}?guardado=${result.post.status}`);
 }
 
 export async function deletePostAction(_state: DeleteState, formData: FormData): Promise<DeleteState> {
@@ -97,5 +97,5 @@ export async function deletePostAction(_state: DeleteState, formData: FormData):
     console.error("Post could not be deleted");
     return { status: "error" };
   }
-  redirect("/panel?eliminado=1");
+  redirect("/admin?eliminado=1");
 }

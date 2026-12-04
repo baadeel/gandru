@@ -14,7 +14,7 @@ export default async function PanelNoAccessPage() {
     redirect(PANEL_LOGIN_PATH);
   }
   if (viewer.kind === "admin") {
-    redirect("/panel");
+    redirect("/admin");
   }
 
   return (

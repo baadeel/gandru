@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { signOutAction } from "@/app/panel/session-actions";
+import { signOutAction } from "@/app/admin/session-actions";
 import { defaultLocale } from "@/i18n/config";
 import { href } from "@/i18n/routes";
 import { site } from "@/content/site";
@@ -9,10 +9,10 @@ import { SignOutButton } from "./SignOutButton";
 export type PanelSection = "posts" | "new" | "leads" | "settings";
 
 const sections: Array<{ key: PanelSection; label: string; href: string }> = [
-  { key: "posts", label: "Artículos", href: "/panel" },
-  { key: "new", label: "Nuevo artículo", href: "/panel/nuevo" },
-  { key: "leads", label: "Solicitudes", href: "/panel/leads" },
-  { key: "settings", label: "Ajustes", href: "/panel/ajustes" },
+  { key: "posts", label: "Artículos", href: "/admin" },
+  { key: "new", label: "Nuevo artículo", href: "/admin/nuevo" },
+  { key: "leads", label: "Solicitudes", href: "/admin/leads" },
+  { key: "settings", label: "Ajustes", href: "/admin/ajustes" },
 ];
 
 const linkClass =

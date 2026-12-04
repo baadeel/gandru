@@ -26,7 +26,7 @@ Copy `.env.example` to `.env.local`:
   defaults to `https://proyectosrusticos.com`).
 - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` — Supabase project URL and
   publishable key (`sb_publishable_…`; secret keys are refused). Inlined at build time. Without them the
-  site uses the in-memory adapters and `/panel` answers 404.
+  site uses the in-memory adapters and `/admin` answers 404.
 
 ## Legal pages
 
@@ -35,7 +35,7 @@ placeholders (`src/content/legal.ts`). **A lawyer must supply the content before
 
 ## Structure
 
-- `src/app/(site)/` — public routes (shared footer); `src/app/panel/` — blog panel
+- `src/app/(site)/` — public routes (shared footer); `src/app/admin/` — blog panel
 - `src/modules/` — hexagonal modules (`blog`, `contact`): domain types and ports, use cases, in-memory
   adapters, and an `index.ts` composition point that picks the adapter
 - `src/components/layout/` — site header, mobile menu, footer
@@ -47,18 +47,18 @@ placeholders (`src/content/legal.ts`). **A lawyer must supply the content before
 
 ## Admin panel
 
-`/panel` is the admin: **Artículos** (create, edit, delete posts), **Solicitudes** (contact form requests)
+`/admin` is the admin: **Artículos** (create, edit, delete posts), **Solicitudes** (contact form requests)
 and **Ajustes** (site phone number). It exists only when Supabase is configured.
 
-- Login is Supabase Auth (email + password) at `/panel/login`; `src/proxy.ts` refreshes the session and
+- Login is Supabase Auth (email + password) at `/admin/login`; `src/proxy.ts` refreshes the session and
   sends signed-out visitors there.
 - Admin = a user whose `app_metadata.role` is `admin` (set server-side, never `user_metadata`). Create
   users in the Supabase dashboard (Authentication → Users), then grant the role with SQL:
   `update auth.users set raw_app_meta_data = raw_app_meta_data || '{"role":"admin"}' where email = '…';`
-  Other signed-in users see `/panel/sin-acceso` and Row Level Security returns them no data.
+  Other signed-in users see `/admin/sin-acceso` and Row Level Security returns them no data.
 - Schema and RLS: `supabase/migrations/`. Public pages read through cached functions (`cacheTag`), and
   panel saves invalidate those tags.
-- Panel pages are `noindex` and `robots.txt` disallows `/panel`.
+- Panel pages are `noindex` and `robots.txt` disallows `/admin`.
 
 The post body uses a plain-text syntax (`## Apartado`, `### Subapartado`, `- lista`, `+ resumen`,
 `![descripción](/images/foto.jpg) pie`, `! Título: aviso`), parsed into structured blocks

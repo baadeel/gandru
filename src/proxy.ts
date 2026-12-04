@@ -35,7 +35,7 @@ async function panelRequest(request: NextRequest): Promise<NextResponse> {
 /**
  * Runs before rendering starts, so it can answer with real redirects and real HTTP 404s
  * (page-level `notFound()` streams after a 200 with Cache Components). The URL policy itself is the
- * pure, unit-tested `routeRequest` (`src/i18n/request-routing.ts`); `/panel*` is a 404 unless
+ * pure, unit-tested `routeRequest` (`src/i18n/request-routing.ts`); `/admin*` is a 404 unless
  * Supabase is configured.
  */
 export async function proxy(request: NextRequest) {

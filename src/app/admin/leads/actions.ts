@@ -22,5 +22,5 @@ export async function deleteLeadAction(_state: DeleteState, formData: FormData):
     console.error("Contact request could not be deleted");
     return { status: "error" };
   }
-  redirect("/panel/leads?eliminada=1");
+  redirect("/admin/leads?eliminada=1");
 }

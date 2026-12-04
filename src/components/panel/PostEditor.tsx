@@ -125,7 +125,7 @@ export function PostEditor({
       <PanelTopBar
         trail={
           <>
-            <Link href="/panel">Artículos</Link> / {trailLabel}
+            <Link href="/admin">Artículos</Link> / {trailLabel}
           </>
         }
         status={isPending ? "Guardando…" : state.status === "idle" ? initialStatus : "Sin guardar"}

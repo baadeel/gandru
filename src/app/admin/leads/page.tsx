@@ -9,7 +9,7 @@ import { deleteLeadAction } from "./actions";
 export const metadata: Metadata = { title: "Solicitudes" };
 
 /** Requests sent through the contact form ("Pedir estudio previo"), newest first. */
-export default async function PanelLeadsPage({ searchParams }: PageProps<"/panel/leads">) {
+export default async function PanelLeadsPage({ searchParams }: PageProps<"/admin/leads">) {
   const { supabase, email } = await requirePanelAdmin();
   const [{ eliminada }, leads] = await Promise.all([
     searchParams,

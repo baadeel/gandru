@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export const instant = false;
 
 /** Root layout of the admin panel: unprefixed, Spanish-only and outside the public `[lang]` site. */
-export default function PanelLayout({ children }: LayoutProps<"/panel">) {
+export default function PanelLayout({ children }: LayoutProps<"/admin">) {
   return (
     <html lang="es" className={htmlClassName}>
       <body className="flex min-h-full flex-col">
