@@ -24,8 +24,8 @@ type MenuLink = { key: string; label: string; href: string; isActive: boolean };
 
 /**
  * Body of the full-screen mobile menu (server-rendered, passed to the client `MobileMenu` shell):
- * a collapsible "Servicios" row with the services, the other main links as large text rows, the contact block
- * and the language row.
+ * a collapsible "Servicios" row with the services, the other main links as large text rows, a collapsible
+ * "Idioma" row, then the contact block.
  */
 export function MobileMenuContent({ locale, dict, languageLinks, activeKey, activeServiceId }: MobileMenuContentProps) {
   const copy = dict.mobileMenu;
@@ -64,6 +64,9 @@ export function MobileMenuContent({ locale, dict, languageLinks, activeKey, acti
               <MenuRow link={link} />
             </li>
           ))}
+          <li>
+            <MenuLanguageSwitcher locale={locale} links={languageLinks} label={dict.language.label} />
+          </li>
         </ul>
       </nav>
 
@@ -85,7 +88,6 @@ export function MobileMenuContent({ locale, dict, languageLinks, activeKey, acti
           <ClockIcon size={18} />
           {site.hours}
         </p>
-        <MenuLanguageSwitcher locale={locale} links={languageLinks} label={dict.language.label} />
       </div>
     </div>
   );

@@ -6,8 +6,10 @@ import { cn } from "@/lib/cn";
 
 type MobileServicesGroupProps = {
   label: string;
-  /** Service rows, rendered on the server. */
+  /** Rows revealed when expanded (services, languages…), rendered on the server. */
   children: ReactNode;
+  /** Current value shown before the chevron, e.g. "Español" on the language row. */
+  value?: ReactNode;
 };
 
 /**
@@ -15,7 +17,7 @@ type MobileServicesGroupProps = {
  * expands the service rows below it. Always collapsed when the menu opens. Height animates with
  * `grid-template-rows: 0fr → 1fr`; collapsed content is `inert`, so its links are not focusable.
  */
-export function MobileServicesGroup({ label, children }: MobileServicesGroupProps) {
+export function MobileServicesGroup({ label, children, value }: MobileServicesGroupProps) {
   const [open, setOpen] = useState(false);
   const regionId = useId();
 
@@ -25,20 +27,23 @@ export function MobileServicesGroup({ label, children }: MobileServicesGroupProp
         type="button"
         aria-expanded={open}
         aria-controls={regionId}
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => setOpen((current) => !current)}
         className={cn(
           "flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 border-b border-border py-3 text-left",
           "font-display text-2xl leading-tight font-semibold text-ink hover:text-accent",
         )}
       >
         {label}
-        <ChevronDownIcon
-          size={24}
-          className={cn(
-            "shrink-0 text-accent transition-transform duration-200 ease-out-strong motion-reduce:transition-none",
-            open && "rotate-180",
-          )}
-        />
+        <span className="flex items-center gap-2">
+          {value && <span className="font-sans text-base font-semibold text-ink-muted">{value}</span>}
+          <ChevronDownIcon
+            size={24}
+            className={cn(
+              "shrink-0 text-accent transition-transform duration-200 ease-out-strong motion-reduce:transition-none",
+              open && "rotate-180",
+            )}
+          />
+        </span>
       </button>
       <div
         id={regionId}

@@ -2,6 +2,7 @@ import { localeNames, locales, type Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
 import { CheckIcon, GlobeIcon } from "@/components/ui/icons";
 import { type HeaderVariant } from "./navStyles";
+import { MobileServicesGroup } from "./MobileServicesGroup";
 import { ServicesDropdown } from "./ServicesDropdown";
 
 type LanguageSwitcherProps = {
@@ -63,27 +64,33 @@ export function HeaderLanguageSwitcher({ locale, links, label, variant }: Langua
   );
 }
 
-/** "Idioma · Español · English" row of the mobile menu. */
+/**
+ * Mobile menu "Idioma" row (Trivium-style): a collapsible row showing the current language that expands
+ * into one row per language; the current one is marked with a check.
+ */
 export function MenuLanguageSwitcher({ locale, links, label }: LanguageSwitcherProps) {
   return (
-    <nav aria-label={label} className="flex flex-wrap items-center justify-center gap-x-2 text-meta">
-      <span className="text-ink-muted">{label}</span>
-      {locales.map((target) => (
-        <span key={target} className="flex items-center gap-2">
-          <span aria-hidden="true" className="text-ink-muted">
-            ·
-          </span>
-          <a
-            {...languageLinkProps(target, locale, links)}
-            className={cn(
-              "inline-flex min-h-11 items-center font-semibold",
-              target === locale ? "text-accent no-underline" : "text-ink underline underline-offset-4 hover:text-accent",
-            )}
-          >
-            {localeNames[target]}
-          </a>
-        </span>
-      ))}
-    </nav>
+    <MobileServicesGroup label={label} value={localeNames[locale]}>
+      <ul>
+        {locales.map((target) => {
+          const isCurrent = target === locale;
+          return (
+            <li key={target}>
+              <a
+                {...languageLinkProps(target, locale, links)}
+                className={cn(
+                  "flex min-h-13 items-center justify-between gap-4 border-b border-border py-3 pl-4",
+                  "font-display text-xl leading-tight font-semibold no-underline",
+                  isCurrent ? "text-accent hover:text-accent" : "text-ink hover:text-accent",
+                )}
+              >
+                {localeNames[target]}
+                {isCurrent && <CheckIcon size={20} className="shrink-0" />}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </MobileServicesGroup>
   );
 }
