@@ -70,7 +70,7 @@ export function HeaderLanguageSwitcher({ locale, links, label, variant }: Langua
  */
 export function MenuLanguageSwitcher({ locale, links, label }: LanguageSwitcherProps) {
   return (
-    <MobileServicesGroup label={label} value={localeNames[locale]}>
+    <MobileServicesGroup label={label} value={localeNames[locale]} icon={<GlobeIcon size={24} className="shrink-0 text-accent" />}>
       <ul>
         {locales.map((target) => {
           const isCurrent = target === locale;

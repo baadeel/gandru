@@ -10,6 +10,8 @@ type MobileServicesGroupProps = {
   children: ReactNode;
   /** Current value shown before the chevron, e.g. "Español" on the language row. */
   value?: ReactNode;
+  /** Optional icon before the label, e.g. a globe on the language row. */
+  icon?: ReactNode;
 };
 
 /**
@@ -17,7 +19,7 @@ type MobileServicesGroupProps = {
  * expands the service rows below it. Always collapsed when the menu opens. Height animates with
  * `grid-template-rows: 0fr → 1fr`; collapsed content is `inert`, so its links are not focusable.
  */
-export function MobileServicesGroup({ label, children, value }: MobileServicesGroupProps) {
+export function MobileServicesGroup({ label, children, value, icon }: MobileServicesGroupProps) {
   const [open, setOpen] = useState(false);
   const regionId = useId();
 
@@ -33,7 +35,10 @@ export function MobileServicesGroup({ label, children, value }: MobileServicesGr
           "font-display text-2xl leading-tight font-semibold text-ink hover:text-accent",
         )}
       >
-        {label}
+        <span className="flex items-center gap-3">
+          {icon}
+          {label}
+        </span>
         <span className="flex items-center gap-2">
           {value && <span className="font-sans text-base font-semibold text-ink-muted">{value}</span>}
           <ChevronDownIcon
