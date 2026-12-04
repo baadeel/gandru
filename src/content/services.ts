@@ -99,15 +99,18 @@ const entries = [
         detail: {
           lead: "Para construir o regularizar naves, almacenes, invernaderos, balsas o caminos en tu finca de Tenerife. Primero te digo si se puede; después lo tramito hasta la licencia.",
           includes: [
-            { title: "Estudio previo", description: "Qué permite el planeamiento en tu parcela antes de que inviertas" },
-            { title: "Proyecto técnico", description: "Memoria, planos y presupuesto firmados" },
-            { title: "Tramitación", description: "Licencias y autorizaciones hasta la resolución" },
-            { title: "Seguimiento", description: "Respuesta a requerimientos del Ayuntamiento y el Cabildo" },
+            { title: "Estudio del terreno", description: "Qué tipo de terreno es y qué permite el planeamiento antes de que inviertas" },
+            { title: "Proyecto técnico", description: "Memoria con sus anejos, planos y pliego de condiciones, firmados" },
+            { title: "Seguridad y presupuesto", description: "Estudio de seguridad y salud y presupuesto de la obra" },
+            { title: "Tramitación", description: "Licencia de obra hasta la resolución, con los requerimientos del Ayuntamiento y el Cabildo" },
           ],
           includesNote:
             "Naves, almacenes, cuartos de aperos, invernaderos, estanques, balsas, sistemas de riego y caminos rurales.",
           situations: [
-            { title: "Vas a construir", text: "[Caso: obra nueva en una finca rústica]" },
+            {
+              title: "Vas a construir",
+              text: "Por ejemplo, plantar frutales, vallar la finca y ponerla a producir para vender la fruta: necesitas licencia de obra y un proyecto que la respalde.",
+            },
             { title: "Ya está construido", text: "[Caso: legalizar lo existente]" },
             { title: "Vas a comprar", text: "[Caso: comprobar la finca antes de invertir]" },
           ],
@@ -135,15 +138,18 @@ const entries = [
         detail: {
           lead: "For building or regularising farm buildings, storehouses, greenhouses, reservoirs or tracks on your farm in Tenerife. First I tell you whether it can be done; then I handle the application all the way to the permit.",
           includes: [
-            { title: "Preliminary study", description: "What planning rules allow on your plot before you invest" },
-            { title: "Technical project", description: "Signed report, drawings and budget" },
-            { title: "Permit application", description: "Licences and authorisations through to a decision" },
-            { title: "Follow-up", description: "Replies to requests from the Town Council and the Cabildo" },
+            { title: "Site study", description: "What kind of land it is and what planning rules allow before you invest" },
+            { title: "Technical project", description: "Signed report with its annexes, drawings and specifications" },
+            { title: "Safety and budget", description: "Health and safety study and the budget for the works" },
+            { title: "Permit application", description: "Building permit through to a decision, including requests from the Town Council and the Cabildo" },
           ],
           includesNote:
             "Farm buildings, storehouses, tool sheds, greenhouses, ponds, reservoirs, irrigation systems and rural tracks.",
           situations: [
-            { title: "You are going to build", text: "[Case: a new building on a rural property]" },
+            {
+              title: "You are going to build",
+              text: "For example, planting fruit trees, fencing the farm and getting it producing to sell the fruit: you need a building permit and a project to support it.",
+            },
             { title: "It is already built", text: "[Case: legalising what already exists]" },
             { title: "You are going to buy", text: "[Case: checking the property before investing]" },
           ],

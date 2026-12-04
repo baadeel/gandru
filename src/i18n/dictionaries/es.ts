@@ -18,7 +18,7 @@ export const es = {
     /** Second line of the logo, kept short so it fits under the name. */
     logoTagline: "Ingeniería agrícola",
     engineerRole: "Ingeniero Agrícola",
-    studyFrom: "Estudio previo desde {price}",
+    freeAssessment: "Primera valoración sin coste",
     orCall: "O llama al {phone}",
   },
   nav: {
@@ -58,7 +58,7 @@ export const es = {
     heroTitle: "Proyectos y legalizaciones para fincas en Tenerife",
     heroLead:
       "Estudio qué permite el planeamiento en tu parcela, redacto el proyecto y tramito la licencia, para que construyas o regularices sin sorpresas.",
-    heroPromise: "Te respondo en {responseTime} · Estudio previo desde {studyPrice}",
+    heroPromise: "Te respondo en {responseTime} · Primera valoración sin coste",
     credentialsLabel: "Garantías",
     servicesHeading: "Qué hago",
     servicesIntro:
@@ -82,7 +82,7 @@ export const es = {
     faqHeading: "Preguntas frecuentes",
     ctaImageAlt: "Costa de Anaga con el Atlántico, montañas y un pueblo",
     ctaHeading: "¿Tienes una parcela o una obra que legalizar?",
-    ctaText: "Estudio previo desde {studyPrice}. Te respondo en {responseTime}.",
+    ctaText: "Primera valoración sin coste. Te respondo en {responseTime}.",
   },
   service: {
     metaDescriptionFallback: "{name} en Tenerife.",

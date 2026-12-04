@@ -21,8 +21,8 @@ export const homeContent: Record<Locale, HomeContent> = {
   es: {
     credentials: [
       { term: "Colegiado", detail: `Ingeniero Agrícola nº ${site.licenseNumber}` },
-      { term: "Ámbito", detail: "Toda la isla de Tenerife" },
-      { term: "Respuesta rápida", detail: `Te respondo en ${site.responseTime}` },
+      { term: "Ámbito", detail: "Tenerife y resto de Canarias" },
+      { term: "Respuesta rápida", detail: `Te respondo en ${site.responseTime.es}` },
       { term: "Estudio previo", detail: "Sabes si es viable antes de invertir" },
     ],
     aboutFacts: [
@@ -81,8 +81,8 @@ export const homeContent: Record<Locale, HomeContent> = {
   en: {
     credentials: [
       { term: "Registered", detail: `Agricultural Engineer no. ${site.licenseNumber}` },
-      { term: "Area", detail: "The whole island of Tenerife" },
-      { term: "Fast replies", detail: `I reply within ${site.responseTime}` },
+      { term: "Area", detail: "Tenerife and the rest of the Canary Islands" },
+      { term: "Fast replies", detail: `I reply within ${site.responseTime.en}` },
       { term: "Preliminary study", detail: "Know whether it is feasible before you invest" },
     ],
     aboutFacts: [

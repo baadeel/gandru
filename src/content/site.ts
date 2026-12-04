@@ -14,8 +14,8 @@ export const site = {
   phone: "[Teléfono]",
   email: "[Email]",
   hours: "[Horario de atención]",
-  studyPrice: "[precio]",
-  responseTime: "[plazo]",
+  /** Reply promise, per language ("Te respondo en …" / "I reply within …"). */
+  responseTime: { es: "menos de 24 horas", en: "24 hours" },
   /**
    * Search engines may index the site only when `SITE_INDEXING=true` (set it on launch day). Until then
    * robots.txt disallows everything and every page carries `noindex`, so placeholder copy never reaches Google.

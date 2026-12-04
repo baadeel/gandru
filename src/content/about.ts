@@ -24,8 +24,8 @@ export const aboutContent: Record<Locale, AboutContent> = {
     facts: [
       { term: "Colegiación", value: `${site.professionalBody}, nº ${site.licenseNumber}` },
       { term: "Formación", value: "[Titulación y universidad]" },
-      { term: "Respuesta", value: `Te respondo en ${site.responseTime}` },
-      { term: "Ámbito", value: "Toda la isla de Tenerife" },
+      { term: "Respuesta", value: `Te respondo en ${site.responseTime.es}` },
+      { term: "Ámbito", value: "Tenerife y resto de Canarias" },
     ],
     story: [
       "[Párrafo 1: tus orígenes y tu relación con el campo canario.]",
@@ -60,8 +60,8 @@ export const aboutContent: Record<Locale, AboutContent> = {
     facts: [
       { term: "Registration", value: `${site.professionalBody}, no. ${site.licenseNumber}` },
       { term: "Education", value: "[Degree and university]" },
-      { term: "Reply time", value: `I reply within ${site.responseTime}` },
-      { term: "Area", value: "The whole island of Tenerife" },
+      { term: "Reply time", value: `I reply within ${site.responseTime.en}` },
+      { term: "Area", value: "Tenerife and the rest of the Canary Islands" },
     ],
     story: [
       "[Paragraph 1: your roots and your connection with Canary Islands farming.]",

@@ -15,7 +15,7 @@ export const en: Dictionary = {
     tagline: "Agricultural engineering in Tenerife",
     logoTagline: "Agricultural engineering",
     engineerRole: "Agricultural Engineer",
-    studyFrom: "Preliminary study from {price}",
+    freeAssessment: "First assessment at no cost",
     orCall: "Or call {phone}",
   },
   nav: {
@@ -55,7 +55,7 @@ export const en: Dictionary = {
     heroTitle: "Building projects and permits for farms in Tenerife",
     heroLead:
       "I check what planning rules allow on your plot, draw up the project and handle the permit, so you can build or regularise without surprises.",
-    heroPromise: "I reply within {responseTime} · Preliminary study from {studyPrice}",
+    heroPromise: "I reply within {responseTime} · First assessment at no cost",
     credentialsLabel: "Guarantees",
     servicesHeading: "What I do",
     servicesIntro:
@@ -79,7 +79,7 @@ export const en: Dictionary = {
     faqHeading: "Frequently asked questions",
     ctaImageAlt: "Anaga coastline with the Atlantic, mountains and a village",
     ctaHeading: "Do you have a plot or a building to legalise?",
-    ctaText: "Preliminary study from {studyPrice}. I reply within {responseTime}.",
+    ctaText: "First assessment at no cost. I reply within {responseTime}.",
   },
   service: {
     metaDescriptionFallback: "{name} in Tenerife.",

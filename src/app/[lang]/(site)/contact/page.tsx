@@ -32,7 +32,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
   const copy: ContactFormCopy = {
     ...form,
     errorSummary: format(form.errorSummary, { phone: site.phone }),
-    sentText: format(form.sentText, { responseTime: site.responseTime }),
+    sentText: format(form.sentText, { responseTime: site.responseTime[locale] }),
   };
 
   return (
@@ -51,7 +51,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
               {dict.contact.heading}
             </h1>
             <p className="max-w-[680px] text-xl leading-[1.6] text-on-dark-muted">
-              {format(dict.contact.intro, { responseTime: site.responseTime })}
+              {format(dict.contact.intro, { responseTime: site.responseTime[locale] })}
             </p>
           </div>
         </section>

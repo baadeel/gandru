@@ -26,7 +26,7 @@ export function ContactCta({ locale, dict }: { locale: Locale; dict: Dictionary 
             {dict.home.ctaHeading}
           </h2>
           <p className="text-intro text-on-dark-muted">
-            {format(dict.home.ctaText, { studyPrice: site.studyPrice, responseTime: site.responseTime })}
+            {format(dict.home.ctaText, { responseTime: site.responseTime[locale] })}
           </p>
           <p className="text-on-dark-muted">{format(dict.common.orCall, { phone: site.phone })}</p>
         </div>

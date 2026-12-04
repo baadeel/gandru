@@ -28,7 +28,7 @@ export function HomeHero({ locale, dict }: { locale: Locale; dict: Dictionary })
           </TextLink>
         </div>
         <p className="-mt-2 text-meta font-semibold text-on-dark-muted">
-          {format(dict.home.heroPromise, { responseTime: site.responseTime, studyPrice: site.studyPrice })}
+          {format(dict.home.heroPromise, { responseTime: site.responseTime[locale] })}
         </p>
       </div>
     </section>

@@ -14,7 +14,7 @@ export function ServiceAside({ locale, dict, service }: { locale: Locale; dict: 
     <aside className="flex min-w-0 flex-[1_1_300px] flex-col gap-10">
       <div className="flex flex-col gap-3.5 rounded-card bg-surface-sand p-7">
         <strong className="font-display text-2xl leading-[1.15]">
-          {format(dict.common.studyFrom, { price: site.studyPrice })}
+          {dict.common.freeAssessment}
         </strong>
         <span className="leading-normal">{dict.service.asideText}</span>
         <ButtonLink href={cta.href}>{cta.label}</ButtonLink>

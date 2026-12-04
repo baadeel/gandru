@@ -3,8 +3,7 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { PhotoBackdrop } from "@/components/ui/PhotoBackdrop";
 import { primaryCta } from "@/content/navigation";
 import type { Service } from "@/content/services";
-import { site } from "@/content/site";
-import { format, type Locale } from "@/i18n/config";
+import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { href } from "@/i18n/routes";
 
@@ -30,7 +29,7 @@ export function ServiceHero({ locale, dict, service }: { locale: Locale; dict: D
         <p className="max-w-[680px] text-xl leading-normal text-on-dark-muted">{lead}</p>
         <div className="flex flex-wrap items-center gap-6">
           <ButtonLink href={cta.href}>{cta.label}</ButtonLink>
-          <span className="text-lg font-bold">{format(dict.common.studyFrom, { price: site.studyPrice })}</span>
+          <span className="text-lg font-bold">{dict.common.freeAssessment}</span>
         </div>
       </div>
     </section>
