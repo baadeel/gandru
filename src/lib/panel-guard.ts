@@ -2,11 +2,11 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { claimsEmail, isAdminClaims } from "./admin-claims";
+import { PANEL_LOGIN_PATH, PANEL_NO_ACCESS_PATH } from "./panel-paths";
 import { isSupabaseConfigured } from "./supabase/config";
 import { createServerSupabaseClient } from "./supabase/server-client";
 
-export const PANEL_LOGIN_PATH = "/panel/login";
-export const PANEL_NO_ACCESS_PATH = "/panel/sin-acceso";
+export { PANEL_LOGIN_PATH, PANEL_NO_ACCESS_PATH };
 
 /** A signed-in admin, with the client carrying their JWT (Row Level Security sees them). */
 export type PanelAdmin = { email: string; supabase: SupabaseClient };
