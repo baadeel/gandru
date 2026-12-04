@@ -1,27 +1,10 @@
 import { POST_LOCALES, type Post, type PostLocale } from "../domain/post";
-import {
-  DEFAULT_PAGE_SIZE,
-  type ListPublishedQuery,
-  type PostPage,
-  type PostRepository,
-} from "../domain/post-repository";
-
-/** Lowercases and strips diacritics so "Almacén" matches "almacen". */
-function normalize(text: string): string {
-  return text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
-}
-
-function newestFirst(a: Post, b: Post): number {
-  return Date.parse(b.publishedAt) - Date.parse(a.publishedAt);
-}
-
-function positiveInteger(value: number | undefined, fallback: number): number {
-  return value !== undefined && Number.isInteger(value) && value >= 1 ? value : fallback;
-}
+import { newestFirst, pagePublishedPosts } from "../domain/post-query";
+import { SlugInUseError, type ListPublishedQuery, type PostPage, type PostRepository } from "../domain/post-repository";
 
 /**
- * Process-local adapter used until the database adapter exists.
- * Stores and returns copies so callers cannot mutate its state.
+ * Process-local adapter: the fallback when Supabase is not configured (tests, local builds), seeded
+ * with the sample posts. Stores and returns copies so callers cannot mutate its state.
  */
 export class InMemoryPostRepository implements PostRepository {
   private posts: Post[];
@@ -37,24 +20,7 @@ export class InMemoryPostRepository implements PostRepository {
   }
 
   async listPublished(query: ListPublishedQuery): Promise<PostPage> {
-    const page = positiveInteger(query.page, 1);
-    const pageSize = positiveInteger(query.pageSize, DEFAULT_PAGE_SIZE);
-    const text = query.query ? normalize(query.query.trim()) : "";
-
-    const matches = this.published(query.locale).filter(
-      (post) =>
-        (!query.category || post.category === query.category) &&
-        (!text || normalize(`${post.title} ${post.excerpt}`).includes(text)),
-    );
-    const start = (page - 1) * pageSize;
-
-    return {
-      items: structuredClone(matches.slice(start, start + pageSize)),
-      page,
-      pageSize,
-      totalItems: matches.length,
-      totalPages: Math.ceil(matches.length / pageSize),
-    };
+    return structuredClone(pagePublishedPosts(this.published(query.locale), query));
   }
 
   async getBySlug(locale: PostLocale, slug: string): Promise<Post | null> {
@@ -83,7 +49,7 @@ export class InMemoryPostRepository implements PostRepository {
 
   async save(post: Post): Promise<void> {
     if (this.posts.some((item) => item.locale === post.locale && item.slug === post.slug && item.id !== post.id)) {
-      throw new Error(`Slug already in use: ${post.slug}`);
+      throw new SlugInUseError(post.slug);
     }
     const copy = structuredClone(post);
     const index = this.posts.findIndex((item) => item.id === post.id);

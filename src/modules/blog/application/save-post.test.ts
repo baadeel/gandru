@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Post } from "../domain/post";
+import { SlugInUseError } from "../domain/post-repository";
 import { InMemoryPostRepository } from "../infrastructure/in-memory-post-repository";
 import type { PostFormInput } from "./post-form";
 import { savePost } from "./save-post";
@@ -98,6 +99,20 @@ describe("savePost", () => {
     expect(result.status).toBe("invalid");
     expect(result.status === "invalid" && result.fieldErrors.slug).toBeTruthy();
     expect(await repository.listAll()).toHaveLength(1);
+  });
+
+  it("surfaces a slug taken between the check and the save (storage conflict) as a field error", async () => {
+    const { repository, deps } = setup();
+    repository.save = async () => {
+      throw new SlugInUseError("ayudas-para-regadio");
+    };
+
+    const result = await savePost(form, deps);
+
+    expect(result).toEqual({
+      status: "invalid",
+      fieldErrors: { slug: "Ya hay otro artículo con esta dirección en este idioma. Elige otra." },
+    });
   });
 
   it("returns field errors for invalid input without saving", async () => {

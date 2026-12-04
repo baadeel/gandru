@@ -6,7 +6,7 @@ import { editorValuesFromPost, statusLabels, translationOptions } from "@/compon
 import { postHref } from "@/content/blog";
 import { imageLibrary } from "@/content/images";
 import { assertPanelEnabled } from "@/lib/panel-guard";
-import { getPostRepository } from "@/modules/blog";
+import { getPanelPostRepository } from "@/modules/blog";
 import { savePostAction } from "../actions";
 
 export const metadata: Metadata = { title: "Editar artículo" };
@@ -19,7 +19,7 @@ const savedMessages: Record<string, string> = {
 export default async function EditPostPage({ params, searchParams }: PageProps<"/panel/[id]">) {
   await assertPanelEnabled();
   const [{ id }, { guardado }] = await Promise.all([params, searchParams]);
-  const repository = getPostRepository();
+  const repository = getPanelPostRepository();
   const [post, allPosts] = await Promise.all([repository.getById(id), repository.listAll()]);
   if (!post) {
     notFound();

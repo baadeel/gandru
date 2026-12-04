@@ -4,14 +4,14 @@ import { PostEditor } from "@/components/panel/PostEditor";
 import { emptyEditorValues, translationOptions } from "@/components/panel/post-editor-defaults";
 import { imageLibrary } from "@/content/images";
 import { assertPanelEnabled } from "@/lib/panel-guard";
-import { getPostRepository } from "@/modules/blog";
+import { getPanelPostRepository } from "@/modules/blog";
 import { savePostAction } from "../actions";
 
 export const metadata: Metadata = { title: "Nuevo artículo" };
 
 export default async function NewPostPage() {
   await assertPanelEnabled();
-  const allPosts = await getPostRepository().listAll();
+  const allPosts = await getPanelPostRepository().listAll();
 
   return (
     <PanelShell active="new">

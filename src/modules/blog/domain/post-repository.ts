@@ -39,7 +39,18 @@ export interface PostRepository {
   getById(id: string): Promise<Post | null>;
   /** Every post, drafts included, newest first. */
   listAll(): Promise<Post[]>;
-  /** Inserts or replaces the post with the same id. Rejects a slug used by another post of the same locale. */
+  /**
+   * Inserts or replaces the post with the same id. Rejects with {@link SlugInUseError} a slug used by
+   * another post of the same locale.
+   */
   save(post: Post): Promise<void>;
   delete(id: string): Promise<void>;
+}
+
+/** A post of the same locale already uses this slug (slugs are unique per locale). */
+export class SlugInUseError extends Error {
+  constructor(slug: string) {
+    super(`Slug already in use: ${slug}`);
+    this.name = "SlugInUseError";
+  }
 }

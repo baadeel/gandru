@@ -19,13 +19,20 @@ import { languageLinks, pageMetadata } from "@/i18n/metadata";
 import { href } from "@/i18n/routes";
 import { getPostRepository, type Post } from "@/modules/blog";
 
-/** Each language prerenders its own published posts. */
+/**
+ * Never a real slug (slugs have no underscores): stands in when a language has no published post yet,
+ * because Cache Components needs at least one param to validate the route. It renders the not-found UI.
+ */
+const PLACEHOLDER_SLUG = "__sin-articulos__";
+
+/** Each language prerenders its own published posts; posts published later render on first visit. */
 export async function generateStaticParams({ params }: { params: { lang: string } }) {
   const locale = resolveLocale(params.lang);
   const posts = await getPostRepository().listAll();
-  return posts
+  const slugs = posts
     .filter((post) => post.status === "published" && post.locale === locale)
     .map((post) => ({ slug: post.slug }));
+  return slugs.length > 0 ? slugs : [{ slug: PLACEHOLDER_SLUG }];
 }
 
 /** The post in `locale` with this slug, plus the paths of every published translation (itself included). */

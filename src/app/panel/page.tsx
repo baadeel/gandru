@@ -3,14 +3,14 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { PanelShell, PanelTopBar } from "@/components/panel/PanelShell";
 import { PostList } from "@/components/panel/PostList";
 import { assertPanelEnabled } from "@/lib/panel-guard";
-import { getPostRepository } from "@/modules/blog";
+import { getPanelPostRepository } from "@/modules/blog";
 import { deletePostAction } from "./actions";
 
 export const metadata: Metadata = { title: "Panel del blog" };
 
 export default async function PanelPostsPage({ searchParams }: PageProps<"/panel">) {
   await assertPanelEnabled();
-  const [{ eliminado }, posts] = await Promise.all([searchParams, getPostRepository().listAll()]);
+  const [{ eliminado }, posts] = await Promise.all([searchParams, getPanelPostRepository().listAll()]);
 
   return (
     <PanelShell active="posts">

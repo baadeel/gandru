@@ -18,7 +18,7 @@ The panel is gated by `PANEL_DEV_ENABLED` (dev only), and posts and leads live i
 ## Tasks
 - [x] T1 Schema + RLS for `posts`, `contact_messages`, `site_settings` (inline route; applied via MCP; advisors: 0 lints; anon cannot read leads — verified)
 - [x] T2 Supabase deps (pinned) + clients (public, server-with-cookies) + config detection (delegated writer; `@supabase/supabase-js@2.120.0`, `@supabase/ssr@0.12.7` exact; config test RED→GREEN 5/5; tsc clean)
-- [ ] T3 Supabase adapters: posts, contact messages (+ list/delete for the panel), site settings
+- [x] T3 Supabase adapters: posts, contact messages (+ list/delete for the panel), site settings (delegated writer; T2 commit `72e08ee`; row-mapping, contact in-memory list/delete, phone validation and `updateSitePhone` tests RED→GREEN; `bun run test` 148/148, lint clean, tsc clean, build passes with fallbacks)
 - [ ] T4 Auth: Proxy session refresh, `/panel/login`, logout, admin guard replacing `PANEL_DEV_ENABLED`
 - [ ] T5 Panel sections: nav (Posts · Leads · Ajustes · Salir), Leads list, Ajustes phone form
 - [ ] T6 Public site reads the phone from settings (fallback to `site.phone`)
@@ -40,3 +40,4 @@ Route: T1 inline (MCP). T2–T7 delegated to one writer (2+ non-trivial files).
 ## Progress
 - T1 done 2026-12-04.
 - T2 done 2026-12-04: `src/lib/supabase/{config,public-client,server-client}.ts`; secret keys (`sb_secret_`) are refused as configuration.
+- T3 done 2026-12-04: `SupabasePostRepository` / `SupabaseContactMessageRepository` / `SupabaseSiteSettingsRepository`; public post reads go through `'use cache'` + `cacheTag('posts')` + `cacheLife('hours')`, phone through `getSitePhone()` (`cacheTag('site-settings')`, falls back to `site.phone`); panel saves call `updateTag('posts')`. A slug conflict from storage (`posts_locale_slug_key`) maps to `SlugInUseError` → slug field error. Blog `generateStaticParams` returns a placeholder slug when a language has no published post (Cache Components rejects empty params).

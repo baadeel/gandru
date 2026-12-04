@@ -1,5 +1,5 @@
 import { estimateReadingMinutes, type Post, type PostLocale } from "../domain/post";
-import type { PostRepository } from "../domain/post-repository";
+import { SlugInUseError, type PostRepository } from "../domain/post-repository";
 import { validatePostForm, type PostFormErrors, type PostFormInput, type PostFormOptions } from "./post-form";
 
 export type SavePostDeps = PostFormOptions & {
@@ -13,6 +13,8 @@ export type SavePostResult =
   | { status: "saved"; post: Post; previousSlug?: string }
   | { status: "invalid"; fieldErrors: PostFormErrors }
   | { status: "not_found" };
+
+const SLUG_IN_USE_ERROR = "Ya hay otro artículo con esta dirección en este idioma. Elige otra.";
 
 /** Publication time for a date picked in the panel (midday UTC stays on the same day in Canary time). */
 function publicationTime(publishedOn: string, existing: Post | null): string {
@@ -63,7 +65,7 @@ export async function savePost(input: PostFormInput, deps: SavePostDeps): Promis
   const all = await deps.repository.listAll();
   const fieldErrors: PostFormErrors = {};
   if (all.some((post) => post.locale === fields.locale && post.slug === fields.slug && post.id !== postId)) {
-    fieldErrors.slug = "Ya hay otro artículo con esta dirección en este idioma. Elige otra.";
+    fieldErrors.slug = SLUG_IN_USE_ERROR;
   }
   const translation = resolveTranslation(all, postId, fields.locale, input.translationOf?.trim() ?? "");
   if (translation.kind === "invalid") {
@@ -82,6 +84,14 @@ export async function savePost(input: PostFormInput, deps: SavePostDeps): Promis
     publishedAt: publicationTime(publishedOn, existing),
     readingMinutes: estimateReadingMinutes(fields.body),
   };
-  await deps.repository.save(post);
+  try {
+    await deps.repository.save(post);
+  } catch (error) {
+    // Another save took the slug after the check above (storage enforces it per locale).
+    if (error instanceof SlugInUseError) {
+      return { status: "invalid", fieldErrors: { slug: SLUG_IN_USE_ERROR } };
+    }
+    throw error;
+  }
   return { status: "saved", post, ...(existing && { previousSlug: existing.slug }) };
 }

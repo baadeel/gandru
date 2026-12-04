@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Post } from "../domain/post";
+import { SlugInUseError } from "../domain/post-repository";
 import { InMemoryPostRepository } from "./in-memory-post-repository";
 
 function makePost(overrides: Partial<Post> & Pick<Post, "id">): Post {
@@ -207,7 +208,7 @@ describe("InMemoryPostRepository", () => {
     it("save rejects a slug already used by another post", async () => {
       const repository = new InMemoryPostRepository(seed);
 
-      await expect(repository.save(makePost({ id: "7", slug: "post-2" }))).rejects.toThrow(/slug/i);
+      await expect(repository.save(makePost({ id: "7", slug: "post-2" }))).rejects.toBeInstanceOf(SlugInUseError);
     });
 
     it("delete removes the post", async () => {

@@ -1,13 +1,13 @@
 "use server";
 
 import { randomUUID } from "node:crypto";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import type { DeletePostState, PostEditorState, PostEditorValues } from "@/components/panel/panel-action-state";
 import { imageLibrarySources } from "@/content/images";
 import { site } from "@/content/site";
 import { isPanelEnabled } from "@/lib/panel-guard";
-import { getPostRepository, savePost, type PostFormInput, type SavePostResult } from "@/modules/blog";
+import { getPanelPostRepository, POSTS_CACHE_TAG, savePost, type PostFormInput, type SavePostResult } from "@/modules/blog";
 
 const EDITOR_FIELDS = [
   "title",
@@ -35,11 +35,12 @@ function today(): string {
 }
 
 /**
- * Every public page in both languages: home and blog lists, the post, the posts it is (or was) a
- * translation of (their `hreflang` alternates and language switcher change) and the sitemap.
+ * Every public post read is cached under {@link POSTS_CACHE_TAG} (home and blog lists, the post, its
+ * translations' `hreflang` alternates, the sitemap): expire it so the next visit shows the change.
+ * The sitemap route is also revalidated by path, as it is a route handler of its own.
  */
 function revalidateBlog() {
-  revalidatePath("/[lang]", "layout");
+  updateTag(POSTS_CACHE_TAG);
   revalidatePath("/sitemap.xml");
 }
 
@@ -55,7 +56,7 @@ export async function savePostAction(state: PostEditorState, formData: FormData)
   let result: SavePostResult;
   try {
     result = await savePost(input, {
-      repository: getPostRepository(),
+      repository: getPanelPostRepository(),
       imageSources: imageLibrarySources,
       today: today(),
       author: site.engineerName,
@@ -84,7 +85,7 @@ export async function deletePostAction(_state: DeletePostState, formData: FormDa
 
   const id = text(formData, "id");
   try {
-    const repository = getPostRepository();
+    const repository = getPanelPostRepository();
     const post = await repository.getById(id);
     if (post) {
       await repository.delete(id);
