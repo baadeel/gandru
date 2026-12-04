@@ -22,7 +22,7 @@ export const aboutContent: Record<Locale, AboutContent> = {
     intro:
       "[Presentación en primera persona, 3 o 4 líneas: quién eres, de dónde eres, por qué te dedicas a los proyectos en suelo rústico y qué te diferencia.]",
     facts: [
-      { term: "Colegiación", value: "[Colegio] nº [—]" },
+      { term: "Colegiación", value: `${site.professionalBody}, nº ${site.licenseNumber}` },
       { term: "Formación", value: "[Titulación y universidad]" },
       { term: "Respuesta", value: `Te respondo en ${site.responseTime}` },
       { term: "Ámbito", value: "Toda la isla de Tenerife" },
@@ -58,7 +58,7 @@ export const aboutContent: Record<Locale, AboutContent> = {
     intro:
       "[First-person introduction, 3 or 4 lines: who you are, where you are from, why you work on projects on rural land and what sets you apart.]",
     facts: [
-      { term: "Registration", value: "[Association] no. [—]" },
+      { term: "Registration", value: `${site.professionalBody}, no. ${site.licenseNumber}` },
       { term: "Education", value: "[Degree and university]" },
       { term: "Reply time", value: `I reply within ${site.responseTime}` },
       { term: "Area", value: "The whole island of Tenerife" },

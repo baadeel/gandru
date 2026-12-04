@@ -8,7 +8,9 @@ export const site = {
   /** Public origin (no trailing slash): `NEXT_PUBLIC_SITE_URL` or the production domain. */
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://proyectosrusticos.com").replace(/\/+$/, ""),
   engineerName: "[Nombre]",
-  licenseNumber: "[—]",
+  licenseNumber: "1150",
+  /** Official name of the professional association; kept in Spanish in every language (proper noun). */
+  professionalBody: "Colegio Oficial de Ingenieros Técnicos Agrícolas de Santa Cruz de Tenerife",
   phone: "[Teléfono]",
   email: "[Email]",
   hours: "[Horario de atención]",

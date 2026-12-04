@@ -26,7 +26,7 @@ export const homeContent: Record<Locale, HomeContent> = {
       { term: "Estudio previo", detail: "Sabes si es viable antes de invertir" },
     ],
     aboutFacts: [
-      { term: "Colegio profesional", detail: "[Colegio y nº]" },
+      { term: "Colegio profesional", detail: `${site.professionalBody}, nº ${site.licenseNumber}` },
       { term: "Formación", detail: "[Titulación]" },
     ],
     steps: [
@@ -86,7 +86,7 @@ export const homeContent: Record<Locale, HomeContent> = {
       { term: "Preliminary study", detail: "Know whether it is feasible before you invest" },
     ],
     aboutFacts: [
-      { term: "Professional association", detail: "[Association and no.]" },
+      { term: "Professional association", detail: `${site.professionalBody}, no. ${site.licenseNumber}` },
       { term: "Education", detail: "[Degree]" },
     ],
     steps: [
