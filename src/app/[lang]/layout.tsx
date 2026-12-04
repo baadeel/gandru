@@ -17,6 +17,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     metadataBase: new URL(site.url),
     title: { default: site.name, template: `%s · ${site.name}` },
     description: dict.meta.siteDescription,
+    ...(site.indexing ? {} : { robots: { index: false, follow: false } }),
     openGraph: {
       type: "website",
       locale: openGraphLocales[locale],

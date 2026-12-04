@@ -16,6 +16,11 @@ export const site = {
   hours: "[Horario de atención]",
   studyPrice: "[precio]",
   responseTime: "[plazo]",
+  /**
+   * Search engines may index the site only when `SITE_INDEXING=true` (set it on launch day). Until then
+   * robots.txt disallows everything and every page carries `noindex`, so placeholder copy never reaches Google.
+   */
+  indexing: process.env.SITE_INDEXING === "true",
   features: {
     /** Home "Del blog" section. Off while the blog only holds sample posts; turn on when real articles exist. */
     homeLatestPosts: false,
