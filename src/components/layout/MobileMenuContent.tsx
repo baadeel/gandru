@@ -45,7 +45,7 @@ export function MobileMenuContent({ locale, dict, languageLinks, activeKey, acti
   ];
 
   return (
-    <div className="site-container flex flex-1 flex-col gap-8 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+    <div className="site-container flex flex-1 flex-col gap-8 pt-0 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
       <nav aria-label={dict.nav.label}>
         <ul>
           <li>
