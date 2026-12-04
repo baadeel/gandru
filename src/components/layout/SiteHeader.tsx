@@ -46,7 +46,7 @@ export async function SiteHeader({ locale, languageLinks, variant = "solid", act
         )}
       >
         <Link href={href(locale, "home")} aria-label={site.name} className="no-underline">
-          <Logo name={site.name} tone={isOverlay ? "header" : "ink"} />
+          <Logo name={site.name} tagline={dict.common.logoTagline} tone={isOverlay ? "header" : "ink"} />
         </Link>
 
         <div className="hidden items-center gap-7 lg:flex">
@@ -94,6 +94,7 @@ export async function SiteHeader({ locale, languageLinks, variant = "solid", act
 
         <MobileMenu
           siteName={site.name}
+          siteTagline={dict.common.logoTagline}
           homeHref={href(locale, "home")}
           variant={variant}
           labels={{

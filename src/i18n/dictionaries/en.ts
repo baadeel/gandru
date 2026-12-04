@@ -13,6 +13,7 @@ export const en: Dictionary = {
     breadcrumbLabel: "Breadcrumb",
     primaryCta: "Request a preliminary study",
     tagline: "Agricultural engineering in Tenerife",
+    logoTagline: "Agricultural engineering",
     engineerRole: "Agricultural Engineer",
     studyFrom: "Preliminary study from {price}",
     orCall: "Or call {phone}",

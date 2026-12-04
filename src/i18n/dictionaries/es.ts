@@ -15,6 +15,8 @@ export const es = {
     breadcrumbLabel: "Ruta",
     primaryCta: "Pedir estudio previo",
     tagline: "Ingeniería agrícola en Tenerife",
+    /** Second line of the logo, kept short so it fits under the name. */
+    logoTagline: "Ingeniería agrícola",
     engineerRole: "Ingeniero Agrícola",
     studyFrom: "Estudio previo desde {price}",
     orCall: "O llama al {phone}",
