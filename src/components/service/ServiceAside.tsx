@@ -6,8 +6,10 @@ import { site } from "@/content/site";
 import { format, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { href } from "@/i18n/routes";
+import { getSitePhone } from "@/modules/settings";
 
-export function ServiceAside({ locale, dict, service }: { locale: Locale; dict: Dictionary; service: Service }) {
+export async function ServiceAside({ locale, dict, service }: { locale: Locale; dict: Dictionary; service: Service }) {
+  const phone = await getSitePhone();
   const otherServices = getServices(locale).filter((item) => item.id !== service.id);
   const cta = primaryCta(locale, dict);
   return (
@@ -18,7 +20,7 @@ export function ServiceAside({ locale, dict, service }: { locale: Locale; dict: 
         </strong>
         <span className="leading-normal">{dict.service.asideText}</span>
         <ButtonLink href={cta.href}>{cta.label}</ButtonLink>
-        <span>{format(dict.common.orCall, { phone: site.phone })}</span>
+        <span>{format(dict.common.orCall, { phone })}</span>
       </div>
 
       <div className="flex flex-col gap-2.5">

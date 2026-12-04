@@ -6,10 +6,10 @@ import { whatsappHref } from "@/content/site";
  * message without scrolling to the form. `z-20`: under the header (`z-30`), whose full-screen mobile
  * menu therefore covers it while open.
  */
-export function WhatsAppButton({ label }: { label: string }) {
+export function WhatsAppButton({ label, phone }: { label: string; phone: string }) {
   return (
     <a
-      href={whatsappHref()}
+      href={whatsappHref(phone)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}

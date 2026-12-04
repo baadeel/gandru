@@ -11,6 +11,7 @@ export const site = {
   licenseNumber: "1150",
   /** Official name of the professional association; kept in Spanish in every language (proper noun). */
   professionalBody: "Colegio Oficial de Ingenieros Técnicos Agrícolas de Santa Cruz de Tenerife",
+  /** Default phone, shown until one is saved in the panel (Ajustes). Read it through `getSitePhone()`. */
   phone: "[Teléfono]",
   email: "[Email]",
   hours: "[Horario de atención]",
@@ -27,15 +28,19 @@ export const site = {
   },
 } as const;
 
-/** Digits (and a leading +) of the phone number, for `tel:` and WhatsApp links. */
-function phoneDigits(): string {
-  return site.phone.replace(/[^\d+]/g, "");
+/** Digits (and a leading +) of a phone number, for `tel:` and WhatsApp links. */
+function phoneDigits(phone: string): string {
+  return phone.replace(/[^\d+]/g, "");
 }
 
-export function phoneHref(): string {
-  return `tel:${phoneDigits()}`;
+/**
+ * Links for the site phone. Pass the resolved number (`getSitePhone()` from `@/modules/settings`:
+ * the one saved in the panel, or `site.phone` by default).
+ */
+export function phoneHref(phone: string): string {
+  return `tel:${phoneDigits(phone)}`;
 }
 
-export function whatsappHref(): string {
-  return `https://wa.me/${phoneDigits().replace("+", "")}`;
+export function whatsappHref(phone: string): string {
+  return `https://wa.me/${phoneDigits(phone).replace("+", "")}`;
 }

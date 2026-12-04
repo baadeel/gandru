@@ -18,6 +18,8 @@ type MobileMenuContentProps = {
   activeKey?: NavKey;
   /** Service page being viewed, to mark its row as current. */
   activeServiceId?: ServiceId;
+  /** Site phone (resolved by the header). */
+  phone: string;
 };
 
 type MenuLink = { key: string; label: string; href: string; isActive: boolean };
@@ -27,7 +29,7 @@ type MenuLink = { key: string; label: string; href: string; isActive: boolean };
  * a collapsible "Servicios" row with the services, the other main links as large text rows, a collapsible
  * "Idioma" row, then the contact block.
  */
-export function MobileMenuContent({ locale, dict, languageLinks, activeKey, activeServiceId }: MobileMenuContentProps) {
+export function MobileMenuContent({ locale, dict, languageLinks, activeKey, activeServiceId, phone }: MobileMenuContentProps) {
   const copy = dict.mobileMenu;
   const cta = primaryCta(locale, dict);
   const serviceLinks: MenuLink[] = getServices(locale).map((service) => ({
@@ -75,11 +77,11 @@ export function MobileMenuContent({ locale, dict, languageLinks, activeKey, acti
           {cta.label}
         </ButtonLink>
         <div className="grid grid-cols-2 gap-3">
-          <a href={phoneHref()} className={buttonClassName("secondary", "gap-2")}>
+          <a href={phoneHref(phone)} className={buttonClassName("secondary", "gap-2")}>
             <PhoneIcon size={20} />
             {copy.call}
           </a>
-          <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className={buttonClassName("secondary", "gap-2")}>
+          <a href={whatsappHref(phone)} target="_blank" rel="noopener noreferrer" className={buttonClassName("secondary", "gap-2")}>
             <WhatsAppIcon size={20} />
             {copy.whatsapp}
           </a>

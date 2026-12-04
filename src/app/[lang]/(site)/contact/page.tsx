@@ -8,6 +8,7 @@ import { contactWorkTypes } from "@/content/contact";
 import { site } from "@/content/site";
 import { format, resolveLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { getSitePhone } from "@/modules/settings";
 import { languageLinks, pageMetadata } from "@/i18n/metadata";
 import { alternates, href } from "@/i18n/routes";
 import { sendContactMessage } from "./actions";
@@ -26,12 +27,12 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/contact">)
 
 export default async function ContactPage({ params }: PageProps<"/[lang]/contact">) {
   const locale = resolveLocale((await params).lang);
-  const dict = await getDictionary(locale);
+  const [dict, phone] = await Promise.all([getDictionary(locale), getSitePhone()]);
   const { workTypeUnsure, ...form } = dict.contact.form;
   // Only the strings the form needs reach the client, with business data already filled in.
   const copy: ContactFormCopy = {
     ...form,
-    errorSummary: format(form.errorSummary, { phone: site.phone }),
+    errorSummary: format(form.errorSummary, { phone }),
     sentText: format(form.sentText, { responseTime: site.responseTime[locale] }),
   };
 
@@ -62,7 +63,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
             workTypes={contactWorkTypes(locale, workTypeUnsure)}
             privacyHref={href(locale, "privacy")}
           />
-          <ContactAside dict={dict} />
+          <ContactAside dict={dict} phone={phone} />
         </div>
       </main>
     </>

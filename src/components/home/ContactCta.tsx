@@ -4,9 +4,11 @@ import { primaryCta } from "@/content/navigation";
 import { site } from "@/content/site";
 import { format, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { getSitePhone } from "@/modules/settings";
 
-export function ContactCta({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+export async function ContactCta({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const cta = primaryCta(locale, dict);
+  const phone = await getSitePhone();
   return (
     <section
       aria-labelledby="cta-titulo"
@@ -28,7 +30,7 @@ export function ContactCta({ locale, dict }: { locale: Locale; dict: Dictionary 
           <p className="text-intro text-on-dark-muted">
             {format(dict.home.ctaText, { responseTime: site.responseTime[locale] })}
           </p>
-          <p className="text-on-dark-muted">{format(dict.common.orCall, { phone: site.phone })}</p>
+          <p className="text-on-dark-muted">{format(dict.common.orCall, { phone })}</p>
         </div>
         <ButtonLink href={cta.href}>{cta.label}</ButtonLink>
       </div>

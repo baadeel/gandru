@@ -5,6 +5,7 @@ import { footerServiceIds, getService } from "@/content/services";
 import { site } from "@/content/site";
 import { format, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { getSitePhone } from "@/modules/settings";
 import { href } from "@/i18n/routes";
 
 /** Links get a 44px tap height on touch layouts; desktop keeps the compact list. */
@@ -12,7 +13,7 @@ const linkClass = "inline-flex min-h-11 items-center self-start text-on-dark-mut
 const columnClass = "flex flex-col gap-1 lg:gap-2";
 
 export async function SiteFooter({ locale }: { locale: Locale }) {
-  const dict = await getDictionary(locale);
+  const [dict, phone] = await Promise.all([getDictionary(locale), getSitePhone()]);
   const cta = primaryCta(locale, dict);
 
   return (
@@ -37,7 +38,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
 
         <div className={columnClass}>
           <strong className="text-on-dark">{dict.footer.contact}</strong>
-          <span>{site.phone}</span>
+          <span>{phone}</span>
           <span>{site.email}</span>
           <Link href={cta.href} className={linkClass}>
             {cta.label}

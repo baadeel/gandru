@@ -39,15 +39,16 @@ function ContactRow({ icon, label, value, href }: ContactRowProps) {
   );
 }
 
-export function ContactAside({ dict }: { dict: Dictionary }) {
+/** `phone`: the resolved site phone (`getSitePhone()`). */
+export function ContactAside({ dict, phone }: { dict: Dictionary; phone: string }) {
   const copy = dict.contact.aside;
   return (
     <aside className="flex min-w-0 flex-[1_1_320px] flex-col gap-7">
       <div className="flex flex-col gap-3 rounded-card bg-surface-sand p-7">
         <h2 className="text-2xl font-bold">{copy.callHeading}</h2>
         <ul className="flex flex-col">
-          <ContactRow icon={<PhoneIcon />} label={copy.phone} value={site.phone} href={phoneHref()} />
-          <ContactRow icon={<WhatsAppIcon />} label={copy.whatsapp} value={copy.whatsappValue} href={whatsappHref()} />
+          <ContactRow icon={<PhoneIcon />} label={copy.phone} value={phone} href={phoneHref(phone)} />
+          <ContactRow icon={<WhatsAppIcon />} label={copy.whatsapp} value={copy.whatsappValue} href={whatsappHref(phone)} />
           <ContactRow icon={<EmailIcon />} label={copy.email} value={site.email} href={`mailto:${site.email}`} />
           <ContactRow icon={<ClockIcon />} label={copy.hours} value={site.hours} />
         </ul>

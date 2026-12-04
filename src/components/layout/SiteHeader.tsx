@@ -5,6 +5,7 @@ import { PhoneIcon } from "@/components/ui/icons";
 import { mainNav, primaryCta, type NavKey } from "@/content/navigation";
 import type { ServiceId } from "@/content/services";
 import { phoneHref, site } from "@/content/site";
+import { getSitePhone } from "@/modules/settings";
 import { format, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { href } from "@/i18n/routes";
@@ -33,7 +34,7 @@ type SiteHeaderProps = {
 };
 
 export async function SiteHeader({ locale, languageLinks, variant = "solid", activeKey, activeServiceId }: SiteHeaderProps) {
-  const dict = await getDictionary(locale);
+  const [dict, phone] = await Promise.all([getDictionary(locale), getSitePhone()]);
   const isOverlay = variant === "overlay";
   const cta = primaryCta(locale, dict);
 
@@ -78,15 +79,15 @@ export async function SiteHeader({ locale, languageLinks, variant = "solid", act
             })}
           </nav>
           <a
-            href={phoneHref()}
-            aria-label={format(dict.nav.callPhone, { phone: site.phone })}
+            href={phoneHref(phone)}
+            aria-label={format(dict.nav.callPhone, { phone })}
             className={cn(
               "inline-flex min-h-11 items-center gap-2 font-semibold no-underline",
               isOverlay ? "text-(--header-fg)" : "text-ink",
             )}
           >
             <PhoneIcon size={18} />
-            {site.phone}
+            {phone}
           </a>
           <ButtonLink href={cta.href}>{cta.label}</ButtonLink>
           <HeaderLanguageSwitcher locale={locale} links={languageLinks} label={dict.language.label} variant={variant} />
@@ -109,6 +110,7 @@ export async function SiteHeader({ locale, languageLinks, variant = "solid", act
             languageLinks={languageLinks}
             activeKey={activeKey}
             activeServiceId={activeServiceId}
+            phone={phone}
           />
         </MobileMenu>
       </div>
