@@ -17,7 +17,7 @@ const savedMessages: Record<string, string> = {
 };
 
 export default async function EditPostPage({ params, searchParams }: PageProps<"/panel/[id]">) {
-  const { supabase } = await requirePanelAdmin();
+  const { supabase, email } = await requirePanelAdmin();
   const [{ id }, { guardado }] = await Promise.all([params, searchParams]);
   const repository = getPanelPostRepository(supabase);
   const [post, allPosts] = await Promise.all([repository.getById(id), repository.listAll()]);
@@ -26,7 +26,7 @@ export default async function EditPostPage({ params, searchParams }: PageProps<"
   }
 
   return (
-    <PanelShell>
+    <PanelShell email={email}>
       <h1 className="sr-only">Editar «{post.title}»</h1>
       <PostEditor
         // Remount after each save so the form shows the stored values.

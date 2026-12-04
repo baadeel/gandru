@@ -10,11 +10,11 @@ import { savePostAction } from "../actions";
 export const metadata: Metadata = { title: "Nuevo artículo" };
 
 export default async function NewPostPage() {
-  const { supabase } = await requirePanelAdmin();
+  const { supabase, email } = await requirePanelAdmin();
   const allPosts = await getPanelPostRepository(supabase).listAll();
 
   return (
-    <PanelShell active="new">
+    <PanelShell active="new" email={email}>
       <h1 className="sr-only">Nuevo artículo</h1>
       <PostEditor
         action={savePostAction}

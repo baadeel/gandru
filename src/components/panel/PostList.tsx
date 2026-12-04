@@ -2,14 +2,14 @@ import Link from "next/link";
 import { formatPostDate, postHref } from "@/content/blog";
 import { cn } from "@/lib/cn";
 import type { Post } from "@/modules/blog";
-import { DeletePostButton } from "./DeletePostButton";
-import type { DeletePostAction } from "./panel-action-state";
+import { DeleteButton } from "./DeleteButton";
+import type { DeleteAction } from "./panel-action-state";
 import { statusLabels } from "./post-editor-defaults";
 import { localeLabels } from "./post-editor-labels";
 
 type PostListProps = {
   posts: Post[];
-  deleteAction: DeletePostAction;
+  deleteAction: DeleteAction;
 };
 
 /** Every post, drafts included, with its status and edit/delete actions. */
@@ -47,7 +47,7 @@ export function PostList({ posts, deleteAction }: PostListProps) {
                 Ver<span className="sr-only"> «{post.title}» en la web</span>
               </Link>
             )}
-            <DeletePostButton action={deleteAction} postId={post.id} postTitle={post.title} />
+            <DeleteButton action={deleteAction} id={post.id} itemLabel={post.title} />
           </div>
         </li>
       ))}

@@ -6,7 +6,7 @@ import { buttonClassName } from "@/components/ui/ButtonLink";
 import { cn } from "@/lib/cn";
 import { POST_FORM_LIMITS, type PostFormField } from "@/modules/blog/application/post-form";
 import { POST_CATEGORIES, POST_LOCALES, type PostImage } from "@/modules/blog/domain/post";
-import { PanelTopBar } from "./PanelShell";
+import { PanelTopBar } from "./PanelTopBar";
 import {
   initialPostEditorState,
   type PostEditorAction,

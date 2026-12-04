@@ -1,14 +1,18 @@
 import Link from "next/link";
+import { signOutAction } from "@/app/panel/session-actions";
 import { defaultLocale } from "@/i18n/config";
 import { href } from "@/i18n/routes";
 import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
+import { SignOutButton } from "./SignOutButton";
 
-export type PanelSection = "posts" | "new";
+export type PanelSection = "posts" | "new" | "leads" | "settings";
 
 const sections: Array<{ key: PanelSection; label: string; href: string }> = [
   { key: "posts", label: "Artículos", href: "/panel" },
   { key: "new", label: "Nuevo artículo", href: "/panel/nuevo" },
+  { key: "leads", label: "Solicitudes", href: "/panel/leads" },
+  { key: "settings", label: "Ajustes", href: "/panel/ajustes" },
 ];
 
 const linkClass =
@@ -17,11 +21,13 @@ const linkClass =
 type PanelShellProps = {
   /** Sidebar item to mark as the current page. */
   active?: PanelSection;
+  /** Signed-in admin, shown above "Salir". */
+  email: string;
   children: React.ReactNode;
 };
 
-/** Blog panel frame ("Panel del blog" mockup): dark sidebar plus a sand work area. */
-export function PanelShell({ active, children }: PanelShellProps) {
+/** Admin panel frame ("Panel del blog" mockup): dark sidebar plus a sand work area. */
+export function PanelShell({ active, email, children }: PanelShellProps) {
   return (
     <div className="flex flex-1 flex-col bg-surface-sand lg:flex-row">
       <nav
@@ -47,33 +53,19 @@ export function PanelShell({ active, children }: PanelShellProps) {
             Ver la web
           </Link>
         </div>
+        <div className="mt-4 flex flex-wrap items-center gap-x-1 gap-y-2 border-t border-on-dark/20 pt-4 lg:mt-auto lg:flex-col lg:items-stretch">
+          {email && (
+            <span className="min-w-0 px-3.5 text-caption break-all text-on-dark-muted">
+              <span className="sr-only">Sesión iniciada como </span>
+              {email}
+            </span>
+          )}
+          <SignOutButton action={signOutAction} className={cn(linkClass, "w-full bg-transparent")} />
+        </div>
       </nav>
       <main id="contenido" className="flex min-w-0 flex-1 flex-col">
         {children}
       </main>
-    </div>
-  );
-}
-
-type PanelTopBarProps = {
-  /** Breadcrumb-like trail, e.g. "Artículos / Nuevo artículo". */
-  trail: React.ReactNode;
-  /** Short save status announced to screen readers. */
-  status?: string;
-  actions?: React.ReactNode;
-};
-
-/** White bar above the work area with the trail, save status and main actions. */
-export function PanelTopBar({ trail, status, actions }: PanelTopBarProps) {
-  return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface px-5 py-4 sm:px-8">
-      <span className="text-ink-muted">
-        {trail}
-        <span role="status" className="ml-2.5 font-bold text-ink">
-          {status}
-        </span>
-      </span>
-      {actions && <div className="flex flex-wrap gap-2.5">{actions}</div>}
     </div>
   );
 }

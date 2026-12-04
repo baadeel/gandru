@@ -34,6 +34,17 @@ export const initialPostEditorState: PostEditorState = { status: "idle", attempt
 
 export type PostEditorAction = (state: PostEditorState, formData: FormData) => Promise<PostEditorState>;
 
-export type DeletePostState = { status: "idle" | "rejected" | "error" };
+/** Result of a delete form (posts, contact requests). `rejected`: not signed in as an admin. */
+export type DeleteState = { status: "idle" | "rejected" | "error" };
 
-export type DeletePostAction = (state: DeletePostState, formData: FormData) => Promise<DeletePostState>;
+export type DeleteAction = (state: DeleteState, formData: FormData) => Promise<DeleteState>;
+
+/** Settings form for the site phone. `saved` echoes the stored value (`""` = default number). */
+export type SitePhoneFormState = {
+  status: "idle" | "saved" | "invalid" | "error" | "rejected";
+  attempt: number;
+  value: string;
+  error?: "too_long" | "invalid";
+};
+
+export type SitePhoneAction = (state: SitePhoneFormState, formData: FormData) => Promise<SitePhoneFormState>;

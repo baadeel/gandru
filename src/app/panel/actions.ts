@@ -3,7 +3,7 @@
 import { randomUUID } from "node:crypto";
 import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
-import type { DeletePostState, PostEditorState, PostEditorValues } from "@/components/panel/panel-action-state";
+import type { DeleteState, PostEditorState, PostEditorValues } from "@/components/panel/panel-action-state";
 import { imageLibrarySources } from "@/content/images";
 import { site } from "@/content/site";
 import { getPanelAdmin } from "@/lib/panel-guard";
@@ -79,7 +79,7 @@ export async function savePostAction(state: PostEditorState, formData: FormData)
   redirect(`/panel/${result.post.id}?guardado=${result.post.status}`);
 }
 
-export async function deletePostAction(_state: DeletePostState, formData: FormData): Promise<DeletePostState> {
+export async function deletePostAction(_state: DeleteState, formData: FormData): Promise<DeleteState> {
   const admin = await getPanelAdmin();
   if (!admin) {
     return { status: "rejected" };
