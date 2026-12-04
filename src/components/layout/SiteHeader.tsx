@@ -82,7 +82,6 @@ export async function SiteHeader({ locale, languageLinks, variant = "solid", act
               );
             })}
           </nav>
-          <HeaderLanguageSwitcher locale={locale} links={languageLinks} label={dict.language.label} variant={variant} />
           <a
             href={phoneHref()}
             aria-label={format(dict.nav.callPhone, { phone: site.phone })}
@@ -95,6 +94,7 @@ export async function SiteHeader({ locale, languageLinks, variant = "solid", act
             {site.phone}
           </a>
           <ButtonLink href={cta.href}>{cta.label}</ButtonLink>
+          <HeaderLanguageSwitcher locale={locale} links={languageLinks} label={dict.language.label} variant={variant} />
         </div>
 
         <MobileMenu

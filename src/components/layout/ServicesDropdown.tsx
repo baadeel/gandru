@@ -22,6 +22,12 @@ type ServicesDropdownProps = {
   isActive: boolean;
   /** Panel body (service links), rendered on the server. */
   children: ReactNode;
+  /** Optional icon before the label (e.g. a globe for the language picker). */
+  icon?: ReactNode;
+  /** Accessible name when the visible label alone is not enough ("Idioma: Español"). */
+  ariaLabel?: string;
+  /** Panel edge aligned with the button: `start` (default) or `end` for the right end of the header. */
+  align?: "start" | "end";
 };
 
 const HOVER_QUERY = "(hover: hover)";
@@ -33,7 +39,7 @@ const HOVER_QUERY = "(hover: hover)";
  * button), a click outside, focus leaving the group, or any link followed.
  * The panel stays mounted (closed it is `display: none` + `inert`) and animates with `@starting-style`.
  */
-export function ServicesDropdown({ label, variant, isActive, children }: ServicesDropdownProps) {
+export function ServicesDropdown({ label, variant, isActive, children, icon, ariaLabel, align = "start" }: ServicesDropdownProps) {
   const [state, dispatch] = useReducer(dropdownReducer, closedDropdown);
   const panelId = useId();
   const groupRef = useRef<HTMLDivElement>(null);
@@ -101,9 +107,11 @@ export function ServicesDropdown({ label, variant, isActive, children }: Service
         type="button"
         aria-expanded={state.open}
         aria-controls={panelId}
+        aria-label={ariaLabel}
         onClick={() => dispatch("toggle")}
         className={cn("inline-flex min-h-11 cursor-pointer items-center gap-1.5", navLinkClass(variant, isActive))}
       >
+        {icon}
         {label}
         <ChevronDownIcon
           size={16}
@@ -121,7 +129,8 @@ export function ServicesDropdown({ label, variant, isActive, children }: Service
         inert={!state.open}
         onClick={onPanelClick}
         className={cn(
-          "absolute top-full -left-5 z-40 mt-2 hidden origin-top",
+          "absolute top-full z-40 mt-2 hidden",
+          align === "end" ? "right-0 origin-top-right" : "-left-5 origin-top",
           "rounded-card border border-border bg-surface p-2 text-ink shadow-[0_16px_40px_-16px_rgb(0_0_0/0.35)]",
           // The home header carries `.on-dark` (white focus rings); the panel is light, so restore the accent ring.
           "[&_:focus-visible]:outline-accent",

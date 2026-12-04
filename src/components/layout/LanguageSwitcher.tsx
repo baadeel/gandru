@@ -1,6 +1,8 @@
 import { localeNames, locales, type Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
-import { navLinkClass, type HeaderVariant } from "./navStyles";
+import { CheckIcon, GlobeIcon } from "@/components/ui/icons";
+import { type HeaderVariant } from "./navStyles";
+import { ServicesDropdown } from "./ServicesDropdown";
 
 type LanguageSwitcherProps = {
   locale: Locale;
@@ -23,29 +25,41 @@ function languageLinkProps(target: Locale, current: Locale, links: Record<Locale
   };
 }
 
-/** Compact "ES / EN" toggle for the desktop header; follows `--header-fg` on the home overlay. */
+/**
+ * Desktop language picker at the right end of the header: a globe button showing the current language
+ * that opens a small panel with both languages (same disclosure behaviour as the services dropdown).
+ */
 export function HeaderLanguageSwitcher({ locale, links, label, variant }: LanguageSwitcherProps & { variant: HeaderVariant }) {
   return (
-    <nav aria-label={label}>
-      <ul className="flex items-center gap-1.5">
-        {locales.map((target, index) => (
-          <li key={target} className="flex items-center gap-1.5">
-            {index > 0 && (
-              <span aria-hidden="true" className={variant === "overlay" ? "text-(--header-fg)" : "text-ink-muted"}>
-                /
-              </span>
-            )}
-            <a
-              {...languageLinkProps(target, locale, links)}
-              className={cn("inline-flex min-h-11 min-w-8 items-center justify-center", navLinkClass(variant, target === locale))}
-            >
-              <span aria-hidden="true">{target.toUpperCase()}</span>
-              <span className="sr-only">{localeNames[target]}</span>
-            </a>
-          </li>
-        ))}
+    <ServicesDropdown
+      label={localeNames[locale]}
+      ariaLabel={`${label}: ${localeNames[locale]}`}
+      icon={<GlobeIcon size={18} className="shrink-0" />}
+      variant={variant}
+      isActive={false}
+      align="end"
+    >
+      <ul className="w-48">
+        {locales.map((target) => {
+          const isCurrent = target === locale;
+          return (
+            <li key={target}>
+              <a
+                {...languageLinkProps(target, locale, links)}
+                className={cn(
+                  "flex min-h-11 items-center justify-between gap-3 rounded-md px-3 font-semibold no-underline",
+                  "transition-colors duration-160 ease-out-strong hover:bg-surface-sand motion-reduce:transition-none",
+                  isCurrent ? "bg-accent-soft text-accent hover:text-accent" : "text-ink hover:text-ink",
+                )}
+              >
+                {localeNames[target]}
+                {isCurrent && <CheckIcon size={18} className="shrink-0" />}
+              </a>
+            </li>
+          );
+        })}
       </ul>
-    </nav>
+    </ServicesDropdown>
   );
 }
 
