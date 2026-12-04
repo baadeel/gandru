@@ -38,6 +38,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...localizedEntries(alternates("home"), { changeFrequency: "monthly", priority: 1 }),
+    ...localizedEntries(alternates("services"), { changeFrequency: "monthly", priority: 0.8 }),
     ...serviceIds.flatMap((id) => localizedEntries(serviceAlternates(id), { changeFrequency: "monthly", priority: 0.8 })),
     ...localizedEntries(alternates("blog"), { changeFrequency: "weekly", priority: 0.7 }),
     ...postEntries.flat(),

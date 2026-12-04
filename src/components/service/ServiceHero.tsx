@@ -19,7 +19,7 @@ export function ServiceHero({ locale, dict, service }: { locale: Locale; dict: D
           label={dict.common.breadcrumbLabel}
           items={[
             { label: dict.common.home, href: href(locale, "home") },
-            { label: dict.service.breadcrumbServices },
+            { label: dict.service.breadcrumbServices, href: href(locale, "services") },
             { label: service.name },
           ]}
         />

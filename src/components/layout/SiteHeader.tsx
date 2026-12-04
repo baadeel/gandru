@@ -3,7 +3,6 @@ import { Logo } from "@/components/ui/Logo";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { PhoneIcon } from "@/components/ui/icons";
 import { mainNav, primaryCta, type NavKey } from "@/content/navigation";
-import type { ServiceId } from "@/content/services";
 import { phoneHref, site } from "@/content/site";
 import { getSitePhone } from "@/modules/settings";
 import { format, type Locale } from "@/i18n/config";
@@ -14,8 +13,6 @@ import { HeaderLanguageSwitcher } from "./LanguageSwitcher";
 import { MobileMenu } from "./MobileMenu";
 import { MobileMenuContent } from "./MobileMenuContent";
 import { navLinkClass, type HeaderVariant } from "./navStyles";
-import { ServicesDropdown } from "./ServicesDropdown";
-import { ServicesDropdownPanel } from "./ServicesDropdownPanel";
 import { StickyHeader } from "./StickyHeader";
 
 type SiteHeaderProps = {
@@ -27,13 +24,11 @@ type SiteHeaderProps = {
    * `solid`: white header with the toba top stripe for interior pages.
    */
   variant?: HeaderVariant;
-  /** Main navigation item to mark as the current page. */
+  /** Main navigation item to mark as the current page (`services` on the index and every service page). */
   activeKey?: NavKey;
-  /** Service page being viewed, marked as current in the services dropdown and the mobile menu. */
-  activeServiceId?: ServiceId;
 };
 
-export async function SiteHeader({ locale, languageLinks, variant = "solid", activeKey, activeServiceId }: SiteHeaderProps) {
+export async function SiteHeader({ locale, languageLinks, variant = "solid", activeKey }: SiteHeaderProps) {
   const [dict, phone] = await Promise.all([getDictionary(locale), getSitePhone()]);
   const isOverlay = variant === "overlay";
   const cta = primaryCta(locale, dict);
@@ -54,18 +49,6 @@ export async function SiteHeader({ locale, languageLinks, variant = "solid", act
           <nav aria-label={dict.nav.label} className="flex items-center gap-7">
             {mainNav(locale, dict).map((item) => {
               const isActive = item.key === activeKey;
-              if (item.key === "services") {
-                return (
-                  <ServicesDropdown key={item.key} label={item.label} variant={variant} isActive={isActive}>
-                    <ServicesDropdownPanel
-                      locale={locale}
-                      allServicesLabel={dict.nav.allServices}
-                      allServicesHref={item.href}
-                      activeServiceId={activeServiceId}
-                    />
-                  </ServicesDropdown>
-                );
-              }
               return (
                 <Link
                   key={item.key}
@@ -109,7 +92,6 @@ export async function SiteHeader({ locale, languageLinks, variant = "solid", act
             dict={dict}
             languageLinks={languageLinks}
             activeKey={activeKey}
-            activeServiceId={activeServiceId}
             phone={phone}
           />
         </MobileMenu>

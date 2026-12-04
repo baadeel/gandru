@@ -7,6 +7,7 @@ import { locales, type Locale } from "./config";
  */
 const PUBLIC_PATTERNS = {
   home: { es: "", en: "" },
+  services: { es: "servicios", en: "services" },
   service: { es: "servicios/:slug", en: "services/:slug" },
   about: { es: "quien-soy", en: "about" },
   contact: { es: "contacto", en: "contact" },
@@ -20,6 +21,7 @@ const PUBLIC_PATTERNS = {
 /** Folder of each route under `src/app/[lang]/(site)`. Proxy rewrites public paths to these. */
 const INTERNAL_PATTERNS: Record<RouteKey, string> = {
   home: "",
+  services: "services",
   service: "services/:slug",
   about: "about",
   contact: "contact",

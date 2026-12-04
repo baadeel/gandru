@@ -22,7 +22,7 @@ const pinnedOpen: DropdownState = { open: true, pinned: true };
 const hoverOpen: DropdownState = { open: true, pinned: false };
 
 /**
- * Pure open/close logic of the desktop "Servicios" disclosure. A click on a hover-opened panel pins it
+ * Pure open/close logic of the desktop header disclosures (`HeaderDropdown`). A click on a hover-opened panel pins it
  * (instead of closing it right after the hover opened it); a second click closes it.
  * Returns the same object when the state does not change, so React can skip the re-render.
  */

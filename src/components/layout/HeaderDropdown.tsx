@@ -13,14 +13,14 @@ import {
 import { ChevronDownIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 import { navLinkClass, type HeaderVariant } from "./navStyles";
-import { closedDropdown, dropdownReducer, HOVER_CLOSE_DELAY_MS } from "./servicesDropdownState";
+import { closedDropdown, dropdownReducer, HOVER_CLOSE_DELAY_MS } from "./dropdownState";
 
-type ServicesDropdownProps = {
+type HeaderDropdownProps = {
   label: string;
   variant: HeaderVariant;
-  /** Marks the button with the active underline (service pages). */
+  /** Marks the button with the active underline. */
   isActive: boolean;
-  /** Panel body (service links), rendered on the server. */
+  /** Panel body (e.g. the language links), rendered on the server. */
   children: ReactNode;
   /** Optional icon before the label (e.g. a globe for the language picker). */
   icon?: ReactNode;
@@ -33,13 +33,13 @@ type ServicesDropdownProps = {
 const HOVER_QUERY = "(hover: hover)";
 
 /**
- * Desktop "Servicios" disclosure: a button (`aria-expanded`/`aria-controls`) and a panel of links, not an
+ * Desktop header disclosure (the language picker): a button (`aria-expanded`/`aria-controls`) and a panel of links, not an
  * ARIA menu, so Tab walks the links naturally. Opens on click, or on mouse hover on hover-capable devices
  * (closing after `HOVER_CLOSE_DELAY_MS` once the pointer leaves). Closes on Escape (focus back to the
  * button), a click outside, focus leaving the group, or any link followed.
  * The panel stays mounted (closed it is `display: none` + `inert`) and animates with `@starting-style`.
  */
-export function ServicesDropdown({ label, variant, isActive, children, icon, ariaLabel, align = "start" }: ServicesDropdownProps) {
+export function HeaderDropdown({ label, variant, isActive, children, icon, ariaLabel, align = "start" }: HeaderDropdownProps) {
   const [state, dispatch] = useReducer(dropdownReducer, closedDropdown);
   const panelId = useId();
   const groupRef = useRef<HTMLDivElement>(null);

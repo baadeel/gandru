@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { closedDropdown, dropdownReducer, type DropdownState } from "./servicesDropdownState";
+import { closedDropdown, dropdownReducer, type DropdownState } from "./dropdownState";
 
 const hoverOpen: DropdownState = { open: true, pinned: false };
 const pinnedOpen: DropdownState = { open: true, pinned: true };

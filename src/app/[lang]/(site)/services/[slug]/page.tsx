@@ -50,7 +50,6 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
         languageLinks={languageLinks(serviceAlternates(service.id))}
         variant="solid"
         activeKey="services"
-        activeServiceId={service.id}
       />
       <main id="contenido" className="flex-1">
         <ServiceHero locale={locale} dict={dict} service={service} />

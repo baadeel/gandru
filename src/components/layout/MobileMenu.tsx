@@ -18,7 +18,7 @@ type MobileMenuProps = {
   /** Button and dialog names in the current language. */
   labels: { openMenu: string; closeMenu: string; dialogLabel: string };
   variant: HeaderVariant;
-  /** Menu body (service links, main links, contact block), rendered on the server. */
+  /** Menu body (main links, language row, contact block), rendered on the server. */
   children: ReactNode;
 };
 
@@ -36,7 +36,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
  */
 export function MobileMenu({ siteName, siteTagline, homeHref, labels: copy, variant, children }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
-  // Bumped on every open so the body remounts and the services group starts collapsed.
+  // Bumped on every open so the body remounts and the language group starts collapsed.
   const [generation, setGeneration] = useState(0);
   const dialogId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -88,7 +88,7 @@ export function MobileMenu({ siteName, siteTagline, homeHref, labels: copy, vari
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key !== "Tab" || !dialogRef.current) return;
-    // Links inside the collapsed services group are `inert`, so they are skipped.
+    // Links inside a collapsed group are `inert`, so they are skipped.
     const focusable = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
       (element) => !element.closest("[inert]"),
     );
@@ -99,7 +99,7 @@ export function MobileMenu({ siteName, siteTagline, homeHref, labels: copy, vari
     focusable[target].focus();
   };
 
-  // Any link inside the menu (service rows, main links, contact buttons) closes it.
+  // Any link inside the menu (main links, language rows, contact buttons) closes it.
   const onClick = (event: MouseEvent<HTMLDivElement>) => {
     if ((event.target as Element).closest("a")) close();
   };

@@ -4,9 +4,9 @@ import { useId, useState, type ReactNode } from "react";
 import { ChevronDownIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 
-type MobileServicesGroupProps = {
+type MobileMenuGroupProps = {
   label: string;
-  /** Rows revealed when expanded (services, languages…), rendered on the server. */
+  /** Rows revealed when expanded (e.g. the languages), rendered on the server. */
   children: ReactNode;
   /** Current value shown before the chevron, e.g. "Español" on the language row. */
   value?: ReactNode;
@@ -15,11 +15,11 @@ type MobileServicesGroupProps = {
 };
 
 /**
- * Collapsible "Servicios" row of the mobile menu: a disclosure button styled like the other rows that
- * expands the service rows below it. Always collapsed when the menu opens. Height animates with
+ * Collapsible row of the mobile menu (the language picker): a disclosure button styled like the other rows that
+ * expands the rows below it. Always collapsed when the menu opens. Height animates with
  * `grid-template-rows: 0fr → 1fr`; collapsed content is `inert`, so its links are not focusable.
  */
-export function MobileServicesGroup({ label, children, value, icon }: MobileServicesGroupProps) {
+export function MobileMenuGroup({ label, children, value, icon }: MobileMenuGroupProps) {
   const [open, setOpen] = useState(false);
   const regionId = useId();
 

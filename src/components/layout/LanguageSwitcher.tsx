@@ -2,8 +2,8 @@ import { localeNames, locales, type Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
 import { CheckIcon, GlobeIcon } from "@/components/ui/icons";
 import { type HeaderVariant } from "./navStyles";
-import { MobileServicesGroup } from "./MobileServicesGroup";
-import { ServicesDropdown } from "./ServicesDropdown";
+import { HeaderDropdown } from "./HeaderDropdown";
+import { MobileMenuGroup } from "./MobileMenuGroup";
 
 type LanguageSwitcherProps = {
   locale: Locale;
@@ -28,11 +28,11 @@ function languageLinkProps(target: Locale, current: Locale, links: Record<Locale
 
 /**
  * Desktop language picker at the right end of the header: a globe button showing the current language
- * that opens a small panel with both languages (same disclosure behaviour as the services dropdown).
+ * that opens a small panel with both languages (a `HeaderDropdown` disclosure).
  */
 export function HeaderLanguageSwitcher({ locale, links, label, variant }: LanguageSwitcherProps & { variant: HeaderVariant }) {
   return (
-    <ServicesDropdown
+    <HeaderDropdown
       label={localeNames[locale]}
       ariaLabel={`${label}: ${localeNames[locale]}`}
       icon={<GlobeIcon size={18} className="shrink-0" />}
@@ -60,7 +60,7 @@ export function HeaderLanguageSwitcher({ locale, links, label, variant }: Langua
           );
         })}
       </ul>
-    </ServicesDropdown>
+    </HeaderDropdown>
   );
 }
 
@@ -70,7 +70,7 @@ export function HeaderLanguageSwitcher({ locale, links, label, variant }: Langua
  */
 export function MenuLanguageSwitcher({ locale, links, label }: LanguageSwitcherProps) {
   return (
-    <MobileServicesGroup label={label} value={localeNames[locale]} icon={<GlobeIcon size={24} className="shrink-0 text-accent" />}>
+    <MobileMenuGroup label={label} value={localeNames[locale]} icon={<GlobeIcon size={24} className="shrink-0 text-accent" />}>
       <ul>
         {locales.map((target) => {
           const isCurrent = target === locale;
@@ -91,6 +91,6 @@ export function MenuLanguageSwitcher({ locale, links, label }: LanguageSwitcherP
           );
         })}
       </ul>
-    </MobileServicesGroup>
+    </MobileMenuGroup>
   );
 }

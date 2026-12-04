@@ -24,6 +24,7 @@ describe("routeRequest", () => {
   it("permanently redirects legacy unprefixed URLs to Spanish", () => {
     expect(route("/servicios/ayudas")).toEqual({ type: "redirect", pathname: "/es/servicios/ayudas", status: 308 });
     expect(route("/blog")).toEqual({ type: "redirect", pathname: "/es/blog", status: 308 });
+    expect(route("/servicios")).toEqual({ type: "redirect", pathname: "/es/servicios", status: 308 });
     expect(route("/quien-soy", { acceptLanguage: "en" })).toEqual({
       type: "redirect",
       pathname: "/es/quien-soy",
@@ -34,6 +35,8 @@ describe("routeRequest", () => {
   it("serves Spanish paths from the app folders and English ones as they are", () => {
     expect(route("/es/servicios/ayudas")).toEqual({ type: "rewrite", pathname: "/es/services/ayudas" });
     expect(route("/es/contacto")).toEqual({ type: "rewrite", pathname: "/es/contact" });
+    expect(route("/es/servicios")).toEqual({ type: "rewrite", pathname: "/es/services" });
+    expect(route("/en/services")).toEqual({ type: "next" });
     expect(route("/es/blog/cualquier-cosa")).toEqual({ type: "next" });
     expect(route("/en/services/grants")).toEqual({ type: "next" });
     expect(route("/en")).toEqual({ type: "next" });
@@ -43,6 +46,8 @@ describe("routeRequest", () => {
     expect(route("/fr")).toEqual({ type: "notFound", locale: "es" });
     expect(route("/en/servicios/ayudas")).toEqual({ type: "notFound", locale: "en" });
     expect(route("/es/services/ayudas")).toEqual({ type: "notFound", locale: "es" });
+    expect(route("/es/services")).toEqual({ type: "notFound", locale: "es" });
+    expect(route("/en/servicios")).toEqual({ type: "notFound", locale: "en" });
     expect(route("/en/services/ayudas")).toEqual({ type: "notFound", locale: "en" });
     expect(route("/servicios/no-existe")).toEqual({ type: "notFound", locale: "es" });
     expect(route("/no-existe")).toEqual({ type: "notFound", locale: "es" });

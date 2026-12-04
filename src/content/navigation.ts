@@ -13,7 +13,7 @@ export type NavItem = {
 
 export function mainNav(locale: Locale, dict: Dictionary): NavItem[] {
   return [
-    { key: "services", label: dict.nav.services, href: sectionHref(locale, "services") },
+    { key: "services", label: dict.nav.services, href: href(locale, "services") },
     { key: "process", label: dict.nav.process, href: sectionHref(locale, "process") },
     { key: "about", label: dict.nav.about, href: href(locale, "about") },
     { key: "blog", label: dict.nav.blog, href: href(locale, "blog") },

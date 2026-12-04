@@ -25,7 +25,6 @@ export const en: Dictionary = {
     about: "About me",
     blog: "Blog",
     contact: "Contact",
-    allServices: "See all services",
     callPhone: "Call {phone}",
   },
   language: {
@@ -80,6 +79,14 @@ export const en: Dictionary = {
     ctaImageAlt: "Anaga coastline with the Atlantic, mountains and a village",
     ctaHeading: "Do you have a plot or a building to legalise?",
     ctaText: "First assessment at no cost. I reply within {responseTime}.",
+  },
+  services: {
+    metaTitle: "Services",
+    metaDescription:
+      "Building projects and permits, grants and subsidies, expert valuations, surveying and tree care for rural properties in Tenerife.",
+    heading: "Services for rural properties in Tenerife",
+    intro:
+      "From the building project and permit to grants, valuations or surveying. Each service has a defined scope: before we start, you know what you will receive and what I need from you.",
   },
   service: {
     metaDescriptionFallback: "{name} in Tenerife.",

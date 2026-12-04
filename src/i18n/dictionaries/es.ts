@@ -28,7 +28,6 @@ export const es = {
     about: "Quién soy",
     blog: "Blog",
     contact: "Contacto",
-    allServices: "Ver todos los servicios",
     callPhone: "Llamar al {phone}",
   },
   language: {
@@ -83,6 +82,14 @@ export const es = {
     ctaImageAlt: "Costa de Anaga con el Atlántico, montañas y un pueblo",
     ctaHeading: "¿Tienes una parcela o una obra que legalizar?",
     ctaText: "Primera valoración sin coste. Te respondo en {responseTime}.",
+  },
+  services: {
+    metaTitle: "Servicios",
+    metaDescription:
+      "Proyectos y legalizaciones, ayudas y subvenciones, peritaciones, topografía y arbolado para fincas rústicas en Tenerife.",
+    heading: "Servicios para fincas rústicas en Tenerife",
+    intro:
+      "Del proyecto y la licencia a las ayudas, las peritaciones o la topografía. Cada servicio tiene un alcance cerrado: antes de empezar sabes qué vas a recibir y qué necesito de ti.",
   },
   service: {
     metaDescriptionFallback: "{name} en Tenerife.",

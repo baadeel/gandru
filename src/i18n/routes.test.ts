@@ -9,6 +9,8 @@ describe("href", () => {
     expect(href("en", "about")).toBe("/en/about");
     expect(href("es", "contact")).toBe("/es/contacto");
     expect(href("en", "legalNotice")).toBe("/en/legal-notice");
+    expect(href("es", "services")).toBe("/es/servicios");
+    expect(href("en", "services")).toBe("/en/services");
   });
 
   it("fills and encodes the slug", () => {
@@ -26,6 +28,7 @@ describe("href", () => {
 describe("alternates", () => {
   it("lists every locale for routes without parameters", () => {
     expect(alternates("contact")).toEqual({ es: "/es/contacto", en: "/en/contact" });
+    expect(alternates("services")).toEqual({ es: "/es/servicios", en: "/en/services" });
   });
 
   it("lists only the locales with parameters for slug routes", () => {
@@ -42,6 +45,8 @@ describe("matchPublicPath", () => {
     expect(matchPublicPath("/es")).toEqual({ locale: "es", route: "home", slug: undefined });
     expect(matchPublicPath("/en/about")).toEqual({ locale: "en", route: "about", slug: undefined });
     expect(matchPublicPath("/es/servicios/ayudas")).toEqual({ locale: "es", route: "service", slug: "ayudas" });
+    expect(matchPublicPath("/es/servicios")).toEqual({ locale: "es", route: "services", slug: undefined });
+    expect(matchPublicPath("/en/services")).toEqual({ locale: "en", route: "services", slug: undefined });
     expect(matchPublicPath("/en/blog/my-post")).toEqual({ locale: "en", route: "post", slug: "my-post" });
     expect(matchPublicPath("/es/blog/caf%C3%A9")).toEqual({ locale: "es", route: "post", slug: "café" });
   });
@@ -50,6 +55,8 @@ describe("matchPublicPath", () => {
     expect(matchPublicPath("/en/servicios/ayudas")).toBeNull();
     expect(matchPublicPath("/es/services/ayudas")).toBeNull();
     expect(matchPublicPath("/en/quien-soy")).toBeNull();
+    expect(matchPublicPath("/es/services")).toBeNull();
+    expect(matchPublicPath("/en/servicios")).toBeNull();
     expect(matchPublicPath("/fr")).toBeNull();
     expect(matchPublicPath("/es/blog/a/b")).toBeNull();
     expect(matchPublicPath("/es/servicios/%E0")).toBeNull();
@@ -61,6 +68,7 @@ describe("internalPath", () => {
   it("maps public routes to the app folders", () => {
     expect(internalPath({ locale: "es", route: "service", slug: "ayudas" })).toBe("/es/services/ayudas");
     expect(internalPath({ locale: "es", route: "about" })).toBe("/es/about");
+    expect(internalPath({ locale: "es", route: "services" })).toBe("/es/services");
     expect(internalPath({ locale: "en", route: "home" })).toBe("/en");
   });
 });
