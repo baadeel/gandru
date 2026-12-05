@@ -9,7 +9,7 @@ const PUBLIC_PATTERNS = {
   home: { es: "", en: "" },
   services: { es: "servicios", en: "services" },
   service: { es: "servicios/:slug", en: "services/:slug" },
-  about: { es: "quien-soy", en: "about" },
+  about: { es: "quienes-somos", en: "about" },
   contact: { es: "contacto", en: "contact" },
   blog: { es: "blog", en: "blog" },
   post: { es: "blog/:slug", en: "blog/:slug" },

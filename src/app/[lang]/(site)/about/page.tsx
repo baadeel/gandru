@@ -119,7 +119,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
           </div>
         </section>
 
-        <CtaBand id="cta-quien-soy" cta={primaryCta(locale, dict)}>
+        <CtaBand id="cta-quienes-somos" cta={primaryCta(locale, dict)}>
           {dict.about.cta}
         </CtaBand>
       </main>

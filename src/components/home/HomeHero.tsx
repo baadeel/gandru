@@ -2,8 +2,7 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { PhotoBackdrop } from "@/components/ui/PhotoBackdrop";
 import { TextLink } from "@/components/ui/TextLink";
 import { primaryCta } from "@/content/navigation";
-import { site } from "@/content/site";
-import { format, type Locale } from "@/i18n/config";
+import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { sectionHref } from "@/i18n/routes";
 
@@ -27,9 +26,6 @@ export function HomeHero({ locale, dict }: { locale: Locale; dict: Dictionary })
             {dict.nav.process}
           </TextLink>
         </div>
-        <p className="-mt-2 text-meta font-semibold text-on-dark-muted">
-          {format(dict.home.heroPromise, { responseTime: site.responseTime[locale] })}
-        </p>
       </div>
     </section>
   );

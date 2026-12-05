@@ -25,9 +25,9 @@ describe("routeRequest", () => {
     expect(route("/servicios/ayudas")).toEqual({ type: "redirect", pathname: "/es/servicios/ayudas", status: 308 });
     expect(route("/blog")).toEqual({ type: "redirect", pathname: "/es/blog", status: 308 });
     expect(route("/servicios")).toEqual({ type: "redirect", pathname: "/es/servicios", status: 308 });
-    expect(route("/quien-soy", { acceptLanguage: "en" })).toEqual({
+    expect(route("/quienes-somos", { acceptLanguage: "en" })).toEqual({
       type: "redirect",
-      pathname: "/es/quien-soy",
+      pathname: "/es/quienes-somos",
       status: 308,
     });
   });

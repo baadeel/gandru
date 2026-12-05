@@ -8,7 +8,7 @@ import { href } from "@/i18n/routes";
 
 export function AboutSection({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
-    <section id="sobre-mi" aria-labelledby="sobre-mi-titulo" className="bg-surface-sand">
+    <section id="sobre-nosotros" aria-labelledby="sobre-nosotros-titulo" className="bg-surface-sand">
       <div className="site-container flex flex-wrap items-center gap-16 py-20 md:py-28">
         {/* Placeholder until the client provides a real portrait. */}
         <div className="flex h-[500px] max-w-[440px] min-w-0 flex-[1_1_320px] items-center justify-center rounded-card border-2 border-dashed border-border-field bg-surface p-4 text-center text-meta text-ink-muted">
@@ -16,7 +16,7 @@ export function AboutSection({ locale, dict }: { locale: Locale; dict: Dictionar
         </div>
 
         <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-5">
-          <SectionHeading id="sobre-mi-titulo">{dict.home.aboutHeading}</SectionHeading>
+          <SectionHeading id="sobre-nosotros-titulo">{dict.home.aboutHeading}</SectionHeading>
           <p className="font-display text-2xl font-bold">
             {format(dict.home.aboutNameLine, { name: site.engineerName, role: dict.common.engineerRole })}
           </p>

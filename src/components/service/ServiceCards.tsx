@@ -40,7 +40,7 @@ function ServiceCard({ locale, service, outcomeTemplate, className }: CardProps)
 
 /**
  * Every service as a card linking to its page: "Proyectos y legalizaciones" as a full-width photo card,
- * then the other four. Shared by the home "Qué hago" section and the services index.
+ * then the other four. Shared by the home "Qué hacemos" section and the services index.
  */
 export function ServiceCards({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const featured = getService(locale, featuredId);

@@ -11,7 +11,7 @@ type HomeContent = {
   /** "Quién firma tus proyectos" facts. */
   aboutFacts: Array<{ term: string; detail: string }>;
   steps: Array<{ title: string; description: string; duration: string }>;
-  /** "Qué necesito de ti", in the order of the section's icons. */
+  /** "Qué necesitamos de ti", in the order of the section's icons. */
   requirements: [string, string, string, string];
   regions: Array<{ name: string; municipalities: string }>;
   faqs: Array<{ question: string; answer: string }>;
@@ -22,7 +22,7 @@ export const homeContent: Record<Locale, HomeContent> = {
     credentials: [
       { term: "Colegiado", detail: `Ingeniero Agrícola nº ${site.licenseNumber}` },
       { term: "Ámbito", detail: "Tenerife y resto de Canarias" },
-      { term: "Respuesta rápida", detail: `Te respondo en ${site.responseTime.es}` },
+      { term: "Respuesta rápida", detail: `Te respondemos en ${site.responseTime.es}` },
       { term: "Estudio previo", detail: "Sabes si es viable antes de invertir" },
     ],
     aboutFacts: [
@@ -43,7 +43,7 @@ export const homeContent: Record<Locale, HomeContent> = {
       { title: "Proyecto", description: "Memoria, planos y presupuesto, firmados.", duration: "[2–4 semanas]" },
       {
         title: "Tramitación",
-        description: "Presento y sigo el expediente hasta la resolución.",
+        description: "Presentamos y seguimos el expediente hasta la resolución.",
         duration: "[Según Ayuntamiento y Cabildo]",
       },
     ],
@@ -82,7 +82,7 @@ export const homeContent: Record<Locale, HomeContent> = {
     credentials: [
       { term: "Registered", detail: `Agricultural Engineer no. ${site.licenseNumber}` },
       { term: "Area", detail: "Tenerife and the rest of the Canary Islands" },
-      { term: "Fast replies", detail: `I reply within ${site.responseTime.en}` },
+      { term: "Fast replies", detail: `We reply within ${site.responseTime.en}` },
       { term: "Preliminary study", detail: "Know whether it is feasible before you invest" },
     ],
     aboutFacts: [
@@ -103,7 +103,7 @@ export const homeContent: Record<Locale, HomeContent> = {
       { title: "Project", description: "Signed report, drawings and budget.", duration: "[2–4 weeks]" },
       {
         title: "Permit application",
-        description: "I submit the application and follow it through to a decision.",
+        description: "We submit the application and follow it through to a decision.",
         duration: "[Depends on the Town Council and the Cabildo]",
       },
     ],

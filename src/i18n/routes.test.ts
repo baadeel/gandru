@@ -5,7 +5,7 @@ describe("href", () => {
   it("builds locale-prefixed paths with translated segments", () => {
     expect(href("es", "home")).toBe("/es");
     expect(href("en", "home")).toBe("/en");
-    expect(href("es", "about")).toBe("/es/quien-soy");
+    expect(href("es", "about")).toBe("/es/quienes-somos");
     expect(href("en", "about")).toBe("/en/about");
     expect(href("es", "contact")).toBe("/es/contacto");
     expect(href("en", "legalNotice")).toBe("/en/legal-notice");
@@ -54,7 +54,7 @@ describe("matchPublicPath", () => {
   it("rejects segments of another locale, unknown paths and bad encodings", () => {
     expect(matchPublicPath("/en/servicios/ayudas")).toBeNull();
     expect(matchPublicPath("/es/services/ayudas")).toBeNull();
-    expect(matchPublicPath("/en/quien-soy")).toBeNull();
+    expect(matchPublicPath("/en/quienes-somos")).toBeNull();
     expect(matchPublicPath("/es/services")).toBeNull();
     expect(matchPublicPath("/en/servicios")).toBeNull();
     expect(matchPublicPath("/fr")).toBeNull();

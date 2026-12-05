@@ -15,7 +15,7 @@ export const site = {
   phone: "[Teléfono]",
   email: "[Email]",
   hours: "[Horario de atención]",
-  /** Reply promise, per language ("Te respondo en …" / "I reply within …"). */
+  /** Reply promise, per language ("Te respondemos en …" / "We reply within …"). */
   responseTime: { es: "menos de 24 horas", en: "24 hours" },
   /**
    * Search engines may index the site only when `SITE_INDEXING=true` (set it on launch day). Until then

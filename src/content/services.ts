@@ -24,7 +24,7 @@ export type ServiceDetail = {
   /** "Cómo lo hacemos" steps with their estimated duration. */
   steps: Array<{ title: string; duration: string }>;
   faqs: Array<{ question: string; answer: string }>;
-  /** "Qué necesito de ti" checklist. */
+  /** "Qué necesitamos de ti" checklist. */
   requirements: string[];
 };
 
@@ -97,7 +97,7 @@ const entries = [
         outcome: "proyecto firmado y licencia tramitada hasta la resolución.",
         heroAlt: "Bancales de Anaga con construcciones agrícolas sobre el océano",
         detail: {
-          lead: "Para construir o regularizar naves, almacenes, invernaderos, balsas o caminos en tu finca de Tenerife. Primero te digo si se puede; después lo tramito hasta la licencia.",
+          lead: "Para construir o regularizar naves, almacenes, invernaderos, balsas o caminos en tu finca de Tenerife. Primero te decimos si se puede; después lo tramitamos hasta la licencia.",
           includes: [
             { title: "Estudio del terreno", description: "Qué tipo de terreno es y qué permite el planeamiento antes de que inviertas" },
             { title: "Proyecto técnico", description: "Memoria con sus anejos, planos y pliego de condiciones, firmados" },
@@ -136,7 +136,7 @@ const entries = [
         outcome: "a signed project and the permit application handled through to a decision.",
         heroAlt: "Terraced fields in Anaga with farm buildings above the ocean",
         detail: {
-          lead: "For building or regularising farm buildings, storehouses, greenhouses, reservoirs or tracks on your farm in Tenerife. First I tell you whether it can be done; then I handle the application all the way to the permit.",
+          lead: "For building or regularising farm buildings, storehouses, greenhouses, reservoirs or tracks on your farm in Tenerife. First we tell you whether it can be done; then we handle the application all the way to the permit.",
           includes: [
             { title: "Site study", description: "What kind of land it is and what planning rules allow before you invest" },
             { title: "Technical project", description: "Signed report with its annexes, drawings and specifications" },
