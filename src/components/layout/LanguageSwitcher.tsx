@@ -33,7 +33,7 @@ function languageLinkProps(target: Locale, current: Locale, links: Record<Locale
 export function HeaderLanguageSwitcher({ locale, links, label, variant }: LanguageSwitcherProps & { variant: HeaderVariant }) {
   return (
     <HeaderDropdown
-      label={localeNames[locale]}
+      label={locale.toUpperCase()}
       ariaLabel={`${label}: ${localeNames[locale]}`}
       icon={<GlobeIcon size={18} className="shrink-0" />}
       variant={variant}

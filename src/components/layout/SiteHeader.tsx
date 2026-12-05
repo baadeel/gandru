@@ -37,7 +37,7 @@ export async function SiteHeader({ locale, languageLinks, variant = "solid", act
     <StickyHeader variant={variant}>
       <div
         className={cn(
-          "site-container flex items-center justify-between gap-4",
+          "mx-auto flex w-full max-w-[1600px] items-center justify-between gap-4 px-5 sm:px-8 xl:gap-8 xl:px-12",
           isOverlay ? "py-6" : "py-[18px]",
         )}
       >
@@ -45,8 +45,8 @@ export async function SiteHeader({ locale, languageLinks, variant = "solid", act
           <Logo name={site.name} tagline={dict.common.logoTagline} tone={isOverlay ? "header" : "ink"} />
         </Link>
 
-        <div className="hidden items-center gap-7 lg:flex">
-          <nav aria-label={dict.nav.label} className="flex items-center gap-7">
+        <div className="hidden items-center gap-12 xl:flex">
+          <nav aria-label={dict.nav.label} className="flex items-center gap-8">
             {mainNav(locale, dict).map((item) => {
               const isActive = item.key === activeKey;
               return (
@@ -61,19 +61,18 @@ export async function SiteHeader({ locale, languageLinks, variant = "solid", act
               );
             })}
           </nav>
-          <a
-            href={phoneHref(phone)}
-            aria-label={format(dict.nav.callPhone, { phone })}
-            className={cn(
-              "inline-flex min-h-11 items-center gap-2 font-semibold no-underline",
-              isOverlay ? "text-(--header-fg)" : "text-ink",
-            )}
-          >
-            <PhoneIcon size={18} />
-            {phone}
-          </a>
-          <ButtonLink href={cta.href}>{cta.label}</ButtonLink>
-          <HeaderLanguageSwitcher locale={locale} links={languageLinks} label={dict.language.label} variant={variant} />
+          <div className="flex items-center gap-5">
+            <a
+              href={phoneHref(phone)}
+              aria-label={format(dict.nav.callPhone, { phone })}
+              className={cn("inline-flex min-h-11 items-center gap-2", navLinkClass(variant, false))}
+            >
+              <PhoneIcon size={18} className="shrink-0" />
+              {phone}
+            </a>
+            <ButtonLink href={cta.href}>{cta.label}</ButtonLink>
+            <HeaderLanguageSwitcher locale={locale} links={languageLinks} label={dict.language.label} variant={variant} />
+          </div>
         </div>
 
         <MobileMenu

@@ -110,7 +110,7 @@ export function MobileMenu({ siteName, siteTagline, homeHref, labels: copy, vari
         ref={openButtonRef}
         type="button"
         className={cn(
-          "inline-flex size-12 items-center justify-center rounded-md lg:hidden",
+          "inline-flex size-12 items-center justify-center rounded-md xl:hidden",
           variant === "overlay" ? "text-(--header-fg)" : "text-ink",
         )}
         aria-expanded={open}
@@ -135,7 +135,7 @@ export function MobileMenu({ siteName, siteTagline, homeHref, labels: copy, vari
           "fixed inset-0 z-40 hidden h-dvh flex-col overflow-y-auto overscroll-contain bg-surface text-ink",
           // The home header carries `.on-dark` (white focus rings); the menu is light, so restore the accent ring.
           "[&_:focus-visible]:outline-accent",
-          "max-lg:data-[state=open]:flex",
+          "max-xl:data-[state=open]:flex",
           // Open values are the base so the single-class `starting:` rules (same specificity, later in the
           // stylesheet) win on entry; a `[data-state=open]` selector would outrank them.
           "data-[state=closed]:opacity-0 motion-safe:data-[state=closed]:translate-y-2",
