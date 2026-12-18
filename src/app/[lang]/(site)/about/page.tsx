@@ -62,21 +62,6 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
           </div>
         </section>
 
-        <section aria-labelledby="historia-titulo">
-          <div className="site-container flex flex-wrap gap-16 py-20 md:py-28">
-            <div className="flex max-w-[460px] min-w-0 flex-[1_1_360px] flex-col gap-3.5">
-              <h2 id="historia-titulo" className={headingClass}>
-                {dict.about.storyHeading}
-              </h2>
-              <p className="leading-[1.6] text-ink-muted">{dict.about.storyIntro}</p>
-            </div>
-            <div className="flex max-w-[720px] min-w-0 flex-[999_1_520px] flex-col gap-[18px] text-lead leading-[1.7]">
-              {about.story.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-          </div>
-        </section>
 
         <section aria-labelledby="trabajo-titulo" className="bg-surface-sand">
           <div className="site-container flex flex-col gap-10 py-20 md:py-28">
@@ -94,30 +79,6 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
           </div>
         </section>
 
-        <section aria-labelledby="trayectoria-titulo">
-          <div className="site-container flex flex-wrap items-center gap-16 py-20 md:py-28">
-            <div className="flex min-w-0 flex-[999_1_480px] flex-col gap-6">
-              <h2 id="trayectoria-titulo" className={headingClass}>
-                {dict.about.timelineHeading}
-              </h2>
-              <ol className="flex flex-col gap-[22px]">
-                {about.timeline.map((item, index) => (
-                  <li key={`${item.title}-${index}`} className="grid grid-cols-[72px_1fr] gap-5 sm:grid-cols-[96px_1fr]">
-                    <span className="font-display text-[22px] font-extrabold text-accent">{item.year}</span>
-                    <span>
-                      <strong>{item.title}</strong>
-                      <br />
-                      <span className="text-ink-muted">{item.text}</span>
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <ImagePlaceholder variant="dashed" className="h-[420px] min-w-0 flex-[1_1_360px]">
-              {about.workPhotoPlaceholder}
-            </ImagePlaceholder>
-          </div>
-        </section>
 
         <CtaBand id="cta-quienes-somos" cta={primaryCta(locale, dict)}>
           {dict.about.cta}

@@ -104,10 +104,7 @@ export const en: Dictionary = {
     metaTitle: "About us",
     metaDescription: "{role} in Tenerife: building projects, legalisation and permit applications on rural land across the island.",
     roleLine: "{role} in Tenerife",
-    storyHeading: "Our story",
-    storyIntro: "Why we do what we do.",
     principlesHeading: "How we work with you",
-    timelineHeading: "Education and career",
     cta: "Shall we talk about your farm?",
   },
   contact: {
@@ -183,7 +180,7 @@ export const en: Dictionary = {
   post: {
     authorLine: "{author}, {role}",
     authorLicensed: "Registered {role} no. {number}",
-    bioPlaceholder: "[Short bio, 1 or 2 lines]",
+    bio: "Projects, legalisations and permit applications on rural land in Tenerife. We tell you whether your project is feasible before you invest.",
     avatarPlaceholder: "photo",
     summaryHeading: "In short",
     ctaText: "Is your farm in this situation? We will tell you whether it is feasible before you invest.",

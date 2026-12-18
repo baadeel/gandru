@@ -176,7 +176,7 @@ export default async function PostPage({ params }: PageProps<"/[lang]/blog/[slug
                   <span>
                     {format(dict.post.authorLicensed, { role: dict.common.engineerRole, number: site.licenseNumber })}
                   </span>
-                  <span className="text-ink-muted">{dict.post.bioPlaceholder}</span>
+                  <span className="text-ink-muted">{dict.post.bio}</span>
                 </span>
               </div>
 

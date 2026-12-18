@@ -107,10 +107,7 @@ export const es = {
     metaTitle: "Quiénes somos",
     metaDescription: "{role} en Tenerife: proyectos, legalizaciones y tramitación en suelo rústico en toda la isla.",
     roleLine: "{role} en Tenerife",
-    storyHeading: "Nuestra historia",
-    storyIntro: "Por qué hacemos lo que hacemos.",
     principlesHeading: "Cómo trabajamos contigo",
-    timelineHeading: "Formación y trayectoria",
     cta: "¿Hablamos de tu finca?",
   },
   contact: {
@@ -186,7 +183,7 @@ export const es = {
   post: {
     authorLine: "{author}, {role}",
     authorLicensed: "{role} colegiado nº {number}",
-    bioPlaceholder: "[Bio corta, 1 o 2 líneas]",
+    bio: "Proyectos, legalizaciones y tramitación en suelo rústico en Tenerife. Te decimos si tu proyecto es viable antes de que inviertas.",
     avatarPlaceholder: "foto",
     summaryHeading: "En resumen",
     ctaText: "¿Te encuentras en esta situación con tu finca? Te decimos si es viable antes de que inviertas.",
