@@ -50,7 +50,7 @@ export function ServiceContent({ dict, service }: { dict: Dictionary; service: S
             <li key={`${step.title}-${index}`} className="flex flex-col gap-1.5">
               <span className="font-display text-5xl leading-none font-extrabold text-accent">{index + 1}</span>
               <strong>{step.title}</strong>
-              <span className="text-ink-muted">{step.duration}</span>
+              {step.duration && <span className="text-ink-muted">{step.duration}</span>}
             </li>
           ))}
         </ol>

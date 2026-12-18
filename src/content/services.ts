@@ -21,8 +21,8 @@ export type ServiceDetail = {
   includesNote: string;
   /** "Cuándo lo necesitas" cards. */
   situations: Array<{ title: string; text: string }>;
-  /** "Cómo lo hacemos" steps with their estimated duration. */
-  steps: Array<{ title: string; duration: string }>;
+  /** "Cómo lo hacemos" steps, optionally with a timing note. */
+  steps: Array<{ title: string; duration?: string }>;
   faqs: Array<{ question: string; answer: string }>;
   /** "Qué necesitamos de ti" checklist. */
   requirements: string[];
@@ -64,7 +64,7 @@ const placeholderCopy: Record<Locale, Omit<ServiceDetail, "hero" | "includesNote
     lead: "[Entradilla del servicio: para quién es y qué resuelve, en una o dos frases.]",
     includes: [1, 2, 3, 4].map((n) => ({ title: `[Elemento incluido ${n}]`, description: "[Qué recibe el cliente]" })),
     situations: [1, 2, 3].map((n) => ({ title: `[Situación ${n}]`, text: "[Caso en el que lo necesitas]" })),
-    steps: [1, 2, 3, 4].map((n) => ({ title: `[Paso ${n}]`, duration: "[Plazo]" })),
+    steps: [1, 2, 3, 4].map((n) => ({ title: `[Paso ${n}]` })),
     faqs: [1, 2, 3].map((n) => ({ question: `[Pregunta frecuente ${n}]`, answer: "[Respuesta]" })),
     requirements: ["[Documento o dato necesario]", "[Documento o dato necesario]", "[Documento o dato necesario]"],
   },
@@ -72,7 +72,7 @@ const placeholderCopy: Record<Locale, Omit<ServiceDetail, "hero" | "includesNote
     lead: "[Service introduction: who it is for and what it solves, in one or two sentences.]",
     includes: [1, 2, 3, 4].map((n) => ({ title: `[Included item ${n}]`, description: "[What the client receives]" })),
     situations: [1, 2, 3].map((n) => ({ title: `[Situation ${n}]`, text: "[Case in which you need it]" })),
-    steps: [1, 2, 3, 4].map((n) => ({ title: `[Step ${n}]`, duration: "[Timeframe]" })),
+    steps: [1, 2, 3, 4].map((n) => ({ title: `[Step ${n}]` })),
     faqs: [1, 2, 3].map((n) => ({ question: `[Frequently asked question ${n}]`, answer: "[Answer]" })),
     requirements: ["[Document or information needed]", "[Document or information needed]", "[Document or information needed]"],
   },
@@ -115,14 +115,20 @@ const entries = [
             { title: "Vas a comprar", text: "[Caso: comprobar la finca antes de invertir]" },
           ],
           steps: [
-            { title: "Visita a la finca", duration: "[1 semana]" },
-            { title: "Estudio de planeamiento", duration: "[1–2 semanas]" },
-            { title: "Redacción del proyecto", duration: "[2–4 semanas]" },
-            { title: "Tramitación", duration: "[Según Ayuntamiento]" },
+            { title: "Visita a la finca" },
+            { title: "Estudio de planeamiento" },
+            { title: "Redacción del proyecto" },
+            { title: "Tramitación", duration: "Según Ayuntamiento" },
           ],
           faqs: [
-            { question: "¿Se puede legalizar una construcción antigua en suelo rústico?", answer: "[Respuesta]" },
-            { question: "¿Cuánto tarda la licencia de una nave agrícola?", answer: "[Respuesta]" },
+            {
+              question: "¿Se puede legalizar una construcción antigua en suelo rústico?",
+              answer: "Depende de cuándo se terminó y de en qué suelo está. Si la obra lleva terminada más de cuatro años, en general ya no se puede ordenar su derribo y queda «fuera de ordenación»: puedes repararla y conservarla, pero no ampliarla. En suelo rústico de protección ambiental, en dominio público o en bienes catalogados no hay plazo. Legalizarla del todo exige una licencia compatible con el planeamiento actual. Estudiamos tu caso y te decimos qué vía tiene (Ley 4/2017 de Canarias, arts. 361 y 362).",
+            },
+            {
+              question: "¿Cuánto tarda la licencia de una nave agrícola?",
+              answer: "La ley da al Ayuntamiento tres meses para resolver y notificar la licencia (art. 343 de la Ley 4/2017). Si no contesta en ese plazo, en suelo rústico no se entiende concedida, así que no puedes empezar la obra. Si te piden subsanar documentación, o si la finca está en un espacio natural protegido o necesita informes de otras administraciones, el plazo real se alarga. Por eso entregamos el proyecto completo desde el principio.",
+            },
             { question: "¿Qué pasa si el planeamiento no lo permite?", answer: "[Respuesta]" },
           ],
           requirements: ["Referencia catastral", "Nota simple del Registro", "Fotos de la finca", "Qué quieres hacer"],
@@ -154,14 +160,20 @@ const entries = [
             { title: "You are going to buy", text: "[Case: checking the property before investing]" },
           ],
           steps: [
-            { title: "Visit to the farm", duration: "[1 week]" },
-            { title: "Planning study", duration: "[1–2 weeks]" },
-            { title: "Drafting the project", duration: "[2–4 weeks]" },
-            { title: "Permit application", duration: "[Depends on the Town Council]" },
+            { title: "Visit to the farm" },
+            { title: "Planning study" },
+            { title: "Drafting the project" },
+            { title: "Permit application", duration: "Depends on the Town Council" },
           ],
           faqs: [
-            { question: "Can an old building on rural land be legalised?", answer: "[Answer]" },
-            { question: "How long does a permit for a farm building take?", answer: "[Answer]" },
+            {
+              question: "Can an old building on rural land be legalised?",
+              answer: "It depends on when it was finished and on the type of land. If the work was completed more than four years ago, demolition can generally no longer be ordered and the building becomes “fuera de ordenación” (non-conforming): you may repair and maintain it, but not extend it. On environmentally protected rural land, public land or listed heritage there is no time limit. Full legalisation requires a permit that complies with current planning. We study your case and tell you which route is open (Canary Islands Law 4/2017, arts. 361 and 362).",
+            },
+            {
+              question: "How long does a permit for a farm building take?",
+              answer: "The law gives the Town Council three months to decide and notify the permit (art. 343 of Law 4/2017). If it does not answer in time, on rural land the permit is not deemed granted, so you cannot start the work. If you are asked to correct documents, or if the property lies in a protected natural area or needs reports from other authorities, it takes longer. That is why we hand in a complete project from the start.",
+            },
             { question: "What happens if planning rules do not allow it?", answer: "[Answer]" },
           ],
           requirements: [

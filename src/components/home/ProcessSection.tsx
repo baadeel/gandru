@@ -50,7 +50,7 @@ export function ProcessSection({ locale, dict }: { locale: Locale; dict: Diction
               </span>
               <strong className="font-display text-[21px]">{step.title}</strong>
               <span className="leading-[1.55]">{step.description}</span>
-              <span className="text-ink-muted">{step.duration}</span>
+              {step.duration && <span className="text-ink-muted">{step.duration}</span>}
             </li>
           ))}
         </ol>
