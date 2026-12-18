@@ -6,7 +6,12 @@ import { localizeContactErrors } from "@/components/contact/contact-errors";
 import { contactWorkTypeValues } from "@/content/contact";
 import { resolveLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { getContactMessageRepository, submitContactMessage, type ContactMessageInput } from "@/modules/contact";
+import {
+  getContactMessageNotifier,
+  getContactMessageRepository,
+  submitContactMessage,
+  type ContactMessageInput,
+} from "@/modules/contact";
 
 function readInput(formData: FormData): ContactMessageInput {
   const text = (key: string) => {
@@ -40,7 +45,7 @@ function echo(input: ContactMessageInput): ContactFormValues {
 /**
  * Server action behind the "Pedir estudio previo" form, bound to the page's locale so field errors
  * come back in the visitor's language. Logs at most the generated id: never the message contents or
- * personal data.
+ * personal data. A stored request also e-mails the business; that alert never fails the submission.
  */
 export async function sendContactMessage(
   lang: string,
@@ -53,6 +58,7 @@ export async function sendContactMessage(
   try {
     const result = await submitContactMessage(input, {
       repository: getContactMessageRepository(),
+      notifier: getContactMessageNotifier(),
       workTypes: contactWorkTypeValues,
       generateId: randomUUID,
       now: () => new Date(),

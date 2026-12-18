@@ -27,6 +27,11 @@ Copy `.env.example` to `.env.local`:
 - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` — Supabase project URL and
   publishable key (`sb_publishable_…`; secret keys are refused). Inlined at build time. Without them the
   site uses the in-memory adapters and `/admin` answers 404.
+- `RESEND_API_KEY`, `RESEND_FROM_EMAIL` — server-only. Each request sent through the contact form is
+  e-mailed to `site.email` (`src/content/site.ts`) through [Resend](https://resend.com), with the
+  visitor's e-mail as reply-to. `RESEND_FROM_EMAIL` is the sender (e.g. `Web <avisos@proyectosrusticos.es>`)
+  and its domain must be verified in Resend first. Without either variable alerts are off: requests are
+  still stored and shown in the panel. A failed e-mail is logged (by request id) and never loses the request.
 
 ## Legal pages
 
