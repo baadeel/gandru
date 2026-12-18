@@ -57,7 +57,7 @@ export const en: Dictionary = {
     credentialsLabel: "Guarantees",
     servicesHeading: "What we do",
     servicesIntro:
-      "Five services for anyone who owns, is buying or works a rural property. With each one you know from the start what you will receive.",
+      "Six services for anyone who owns, is buying or works a rural property, or runs an agri-food business. With each one you know from the start what you will receive.",
     featuredImageAlt: "Row of banana plants on red soil on a farm",
     outcome: "You get: {outcome}",
     viewService: "See the service",
@@ -82,10 +82,10 @@ export const en: Dictionary = {
   services: {
     metaTitle: "Services",
     metaDescription:
-      "Building projects and permits, grants and subsidies, expert valuations, surveying and tree care for rural properties in Tenerife.",
+      "Building projects and permits, grants and subsidies, expert valuations, surveying, tree care and the agri-food industry in Tenerife.",
     heading: "Services for rural properties in Tenerife",
     intro:
-      "From the building project and permit to grants, valuations or surveying. Each service has a defined scope: before we start, you know what you will receive and what we need from you.",
+      "From the building project and permit to grants, valuations, surveying or the agri-food industry. Each service has a defined scope: before we start, you know what you will receive and what we need from you.",
   },
   service: {
     metaDescriptionFallback: "{name} in Tenerife.",

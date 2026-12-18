@@ -685,6 +685,131 @@ const entries = [
       },
     },
   },
+  {
+    slug: "industria-agroalimentaria",
+    slugEn: "agri-food-industry",
+    heroSrc: "/images/vina-picon-palmeras.jpg",
+    text: {
+      es: {
+        title: "Industria agroalimentaria",
+        name: "Industria agroalimentaria",
+        shortTitle: "Agroalimentaria",
+        summary: "Licencias de actividad para bodegas, queserías u obradores, registro sanitario, plan APPCC y proyectos de la industria.",
+        outcome: "documentación técnica firmada, actividad tramitada en el Ayuntamiento e inscripción sanitaria.",
+        heroAlt: "Viña joven sobre picón con palmeras canarias y una casa de campo",
+        detail: {
+          lead: "Para abrir, ampliar o reformar una bodega, una quesería, un obrador, una almazara o una central de empaquetado en Tenerife. Preparamos la documentación técnica y la tramitamos ante el Ayuntamiento y Salud Pública, para que empieces a trabajar en regla.",
+          includes: [
+            { title: "Proyecto de la instalación", description: "Memoria, planos y presupuesto de la industria nueva o de su reforma, firmados" },
+            { title: "Licencia de actividad", description: "Comunicación previa o licencia ante el Ayuntamiento, con la documentación técnica y la certificación final" },
+            { title: "Registro sanitario", description: "Comunicación previa o autorización sanitaria para inscribir la industria en el registro de empresas alimentarias" },
+            { title: "Plan APPCC", description: "Análisis de peligros y puntos críticos de control adaptado a tu proceso, con sus registros" },
+          ],
+          includesNote:
+            "Licencias de actividad para bodegas, queserías, obradores y almazaras, registro sanitario (RGSEAA), plan APPCC, proyectos de instalación o reforma de la industria y centrales de empaquetado hortofrutícola.",
+          situations: [
+            {
+              title: "Vas a abrir una industria",
+              text: "Quieres elaborar vino, queso o aceite, o abrir un obrador, para vender lo que produces. Antes de invertir vemos qué permite el planeamiento en el local o la finca y qué trámites hacen falta.",
+            },
+            {
+              title: "Vas a reformar o ampliar",
+              text: "Cambias la maquinaria, amplías la sala de elaboración o añades un producto nuevo. Vemos qué cambios tienes que comunicar al Ayuntamiento y a Salud Pública, y preparamos el proyecto.",
+            },
+            {
+              title: "Vas a empaquetar fruta o verdura",
+              text: "Una explotación o una cooperativa que quiere clasificar y envasar su producción: proyectamos la central de empaquetado y sus instalaciones y tramitamos la actividad.",
+            },
+          ],
+          steps: [
+            { title: "Visita a la instalación" },
+            { title: "Estudio de la actividad y del planeamiento" },
+            { title: "Proyecto y documentación técnica" },
+            { title: "Tramitación ante el Ayuntamiento y Salud Pública" },
+          ],
+          faqs: [
+            {
+              question: "¿Necesito licencia para abrir una bodega o una quesería?",
+              answer: "En Canarias, la mayoría de las actividades se abren con una comunicación previa al Ayuntamiento, acompañada de la documentación técnica firmada por un técnico competente. En general puedes empezar desde el día en que la presentas, y el Ayuntamiento lo comprueba después. Solo las actividades que un decreto del Gobierno de Canarias señala por su riesgo necesitan licencia previa (Ley 7/2011, arts. 5, 13 y 35). Te decimos cuál es tu caso antes de empezar.",
+            },
+            {
+              question: "¿Qué es el registro sanitario y quién lo lleva?",
+              answer: "Es la inscripción de tu industria como empresa alimentaria. En Canarias lo lleva la Dirección General de Salud Pública del Servicio Canario de la Salud, y el registro canario se completa con el Registro General Sanitario de Empresas Alimentarias y Alimentos (RGSEAA, Real Decreto 191/2011). La mayoría de las industrias presentan una comunicación previa, que basta para empezar la actividad. Las que trabajan con productos de origen animal, como la leche en una quesería, en general necesitan autorización sanitaria antes de abrir (Orden de 23 de junio de 2021, arts. 4 y 15).",
+            },
+            {
+              question: "¿Qué es el plan APPCC y es obligatorio?",
+              answer: "Es el sistema con el que controlas los peligros para la seguridad de los alimentos en tu proceso: identificas los peligros, fijas los puntos críticos y sus límites, los vigilas, corriges cuando algo falla y guardas registros. Toda empresa alimentaria que no sea de producción primaria tiene que aplicarlo (Reglamento (CE) 852/2004, art. 5). En una industria pequeña puede ser más sencillo, siempre que demuestre que tus alimentos son seguros. Lo adaptamos a tu proceso real.",
+            },
+          ],
+          requirements: [
+            "Ubicación y referencia catastral del local o la finca",
+            "Qué vas a elaborar o envasar",
+            "Planos o fotos de la instalación, si ya existe",
+            "Licencias o registros que ya tengas",
+          ],
+        },
+      },
+      en: {
+        title: "Agri-food industry",
+        name: "Agri-food industry",
+        shortTitle: "Agri-food",
+        summary: "Activity permits for wineries, cheese dairies or food workshops, food business registration, HACCP plans and projects.",
+        outcome: "signed technical documents, activity filed with the Town Council and food business registration.",
+        heroAlt: "Young vineyard on volcanic gravel with Canary palms and a country house",
+        detail: {
+          lead: "For opening, extending or refurbishing a winery, cheese dairy, food workshop, olive oil mill or packing house in Tenerife. We prepare the technical documents and file them with the Town Council and Public Health, so you start working with everything in order.",
+          includes: [
+            { title: "Installation project", description: "Signed report, plans and budget for the new food business or its refurbishment" },
+            { title: "Activity permit", description: "Prior notification or permit with the Town Council, with the technical documents and final certificate" },
+            { title: "Food business registration", description: "Prior notification or health authorisation to enter the business in the food business register" },
+            { title: "HACCP plan", description: "Hazard analysis and critical control points adapted to your process, with its records" },
+          ],
+          includesNote:
+            "Activity permits for wineries, cheese dairies, food workshops and olive oil mills, food business registration (RGSEAA), HACCP plans, projects to install or refurbish the business, and fruit and vegetable packing houses.",
+          situations: [
+            {
+              title: "You are opening a food business",
+              text: "You want to make wine, cheese or oil, or open a food workshop, to sell what you produce. Before you invest, we check what planning rules allow on the premises or the farm and which applications are needed.",
+            },
+            {
+              title: "You are refurbishing or extending",
+              text: "You are changing machinery, enlarging the production room or adding a new product. We check which changes you must report to the Town Council and Public Health, and draw up the project.",
+            },
+            {
+              title: "You are going to pack fruit or vegetables",
+              text: "A farm or a cooperative that wants to grade and pack its produce: we design the packing house and its installations and handle the activity filing.",
+            },
+          ],
+          steps: [
+            { title: "Visit to the premises" },
+            { title: "Study of the activity and planning rules" },
+            { title: "Project and technical documents" },
+            { title: "Applications to the Town Council and Public Health" },
+          ],
+          faqs: [
+            {
+              question: "Do I need a permit to open a winery or a cheese dairy?",
+              answer: "In the Canary Islands, most activities open with a prior notification (comunicación previa) to the Town Council, together with technical documents signed by a qualified professional. In general you can start from the day you file it, and the Town Council checks afterwards. Only activities that a Canary Islands Government decree lists because of their risk need a permit beforehand (Law 7/2011, arts. 5, 13 and 35). We tell you which case applies to you before you start.",
+            },
+            {
+              question: "What is food business registration and who handles it?",
+              answer: "It is the entry of your business in the register of food businesses. In the Canary Islands it is run by the Directorate-General for Public Health of the Canary Islands Health Service, and the Canarian register is completed by the national General Health Register of Food Companies and Foodstuffs (RGSEAA, Royal Decree 191/2011). Most businesses file a prior notification, which is enough to start trading. Those that handle products of animal origin, such as milk in a cheese dairy, generally need a health authorisation before they open (Order of 23 June 2021, arts. 4 and 15).",
+            },
+            {
+              question: "What is a HACCP plan and is it compulsory?",
+              answer: "It is the system you use to control food safety hazards in your process: you identify the hazards, set the critical points and their limits, monitor them, correct anything that goes wrong and keep records. Every food business other than primary production must apply it (Regulation (EC) 852/2004, art. 5). In a small business it can be simpler, as long as it shows that your food is safe. We adapt it to the way you actually work.",
+            },
+          ],
+          requirements: [
+            "Location and cadastral reference of the premises or farm",
+            "What you are going to make or pack",
+            "Plans or photos of the installation, if it already exists",
+            "Permits or registrations you already have",
+          ],
+        },
+      },
+    },
+  },
 ] as const satisfies readonly ServiceEntry[];
 
 export type ServiceId = (typeof entries)[number]["slug"];
@@ -737,4 +862,5 @@ export const footerServiceIds: ServiceId[] = [
   "ayudas-y-subvenciones",
   "peritaciones-y-tasaciones",
   "topografia-catastro-y-registro",
+  "industria-agroalimentaria",
 ];

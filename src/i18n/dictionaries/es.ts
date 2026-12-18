@@ -60,7 +60,7 @@ export const es = {
     credentialsLabel: "Garantías",
     servicesHeading: "Qué hacemos",
     servicesIntro:
-      "Cinco servicios para quien tiene, compra o trabaja una finca rústica. En cada uno sabes desde el principio qué vas a recibir.",
+      "Seis servicios para quien tiene, compra o trabaja una finca rústica, o tiene una industria agroalimentaria. En cada uno sabes desde el principio qué vas a recibir.",
     featuredImageAlt: "Fila de plataneras sobre tierra roja en una finca",
     outcome: "Obtienes: {outcome}",
     viewService: "Ver el servicio",
@@ -85,10 +85,10 @@ export const es = {
   services: {
     metaTitle: "Servicios",
     metaDescription:
-      "Proyectos y legalizaciones, ayudas y subvenciones, peritaciones, topografía y arbolado para fincas rústicas en Tenerife.",
+      "Proyectos y legalizaciones, ayudas y subvenciones, peritaciones, topografía, arbolado e industria agroalimentaria en Tenerife.",
     heading: "Servicios para fincas rústicas en Tenerife",
     intro:
-      "Del proyecto y la licencia a las ayudas, las peritaciones o la topografía. Cada servicio tiene un alcance cerrado: antes de empezar sabes qué vas a recibir y qué necesitamos de ti.",
+      "Del proyecto y la licencia a las ayudas, las peritaciones, la topografía o la industria agroalimentaria. Cada servicio tiene un alcance cerrado: antes de empezar sabes qué vas a recibir y qué necesitamos de ti.",
   },
   service: {
     metaDescriptionFallback: "{name} en Tenerife.",
