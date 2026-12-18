@@ -7,14 +7,15 @@ export const site = {
   name: "Proyectos Rústicos",
   /** Public origin (no trailing slash): `NEXT_PUBLIC_SITE_URL` or the production domain. */
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://proyectosrusticos.com").replace(/\/+$/, ""),
-  engineerName: "[Nombre]",
+  engineerName: "Alejandro Rodríguez Afonso",
   licenseNumber: "1150",
   /** Official name of the professional association; kept in Spanish in every language (proper noun). */
   professionalBody: "Colegio Oficial de Ingenieros Técnicos Agrícolas de Santa Cruz de Tenerife",
   /** Default phone, shown until one is saved in the panel (Ajustes). Read it through `getSitePhone()`. */
-  phone: "[Teléfono]",
-  email: "[Email]",
-  hours: "[Horario de atención]",
+  phone: "+34 727 75 28 41",
+  email: "alejandro@proyectosrusticos.es",
+  /** Opening hours, per language. */
+  hours: { es: "Lunes a viernes, 9:00 – 18:00", en: "Monday to Friday, 9:00 – 18:00" },
   /** Reply promise, per language ("Te respondemos en …" / "We reply within …"). */
   responseTime: { es: "menos de 24 horas", en: "24 hours" },
   /**

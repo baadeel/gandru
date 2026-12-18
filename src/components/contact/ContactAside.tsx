@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ClockIcon, EmailIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { phoneHref, site, whatsappHref } from "@/content/site";
+import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
 type ContactRowProps = {
@@ -40,7 +41,7 @@ function ContactRow({ icon, label, value, href }: ContactRowProps) {
 }
 
 /** `phone`: the resolved site phone (`getSitePhone()`). */
-export function ContactAside({ dict, phone }: { dict: Dictionary; phone: string }) {
+export function ContactAside({ locale, dict, phone }: { locale: Locale; dict: Dictionary; phone: string }) {
   const copy = dict.contact.aside;
   return (
     <aside className="flex min-w-0 flex-[1_1_320px] flex-col gap-7">
@@ -50,7 +51,7 @@ export function ContactAside({ dict, phone }: { dict: Dictionary; phone: string 
           <ContactRow icon={<PhoneIcon />} label={copy.phone} value={phone} href={phoneHref(phone)} />
           <ContactRow icon={<WhatsAppIcon />} label={copy.whatsapp} value={copy.whatsappValue} href={whatsappHref(phone)} />
           <ContactRow icon={<EmailIcon />} label={copy.email} value={site.email} href={`mailto:${site.email}`} />
-          <ContactRow icon={<ClockIcon />} label={copy.hours} value={site.hours} />
+          <ContactRow icon={<ClockIcon />} label={copy.hours} value={site.hours[locale]} />
         </ul>
       </div>
       <div className="flex flex-col gap-2.5">

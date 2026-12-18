@@ -63,7 +63,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
             workTypes={contactWorkTypes(locale, workTypeUnsure)}
             privacyHref={href(locale, "privacy")}
           />
-          <ContactAside dict={dict} phone={phone} />
+          <ContactAside locale={locale} dict={dict} phone={phone} />
         </div>
       </main>
     </>

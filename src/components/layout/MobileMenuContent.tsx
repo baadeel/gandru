@@ -67,7 +67,7 @@ export function MobileMenuContent({ locale, dict, languageLinks, activeKey, phon
         </div>
         <p className="flex items-center justify-center gap-2 text-meta text-ink-muted">
           <ClockIcon size={18} />
-          {site.hours}
+          {site.hours[locale]}
         </p>
       </div>
     </div>
